@@ -1,0 +1,39 @@
+{
+  "program": "DELACC",
+  "case": "boundary_negative_balance",
+  "commarea_out": {
+    "DELACC-EYE": "ACCT",
+    "DELACC-CUSTNO": "0000000002",
+    "DELACC-SCODE": "987654",
+    "DELACC-ACCNO": "00000055",
+    "DELACC-ACC-TYPE": "CURRENT ",
+    "DELACC-INT-RATE": "0000.00",
+    "DELACC-OPENED": "15062019",
+    "DELACC-OVERDRAFT": "00001000",
+    "DELACC-LAST-STMT-DT": "15122019",
+    "DELACC-NEXT-STMT-DT": "14012020",
+    "DELACC-AVAIL-BAL": "-0000000050.00",
+    "DELACC-ACTUAL-BAL": "-0000000050.00",
+    "DELACC-SUCCESS": " ",
+    "DELACC-FAIL-CD": " ",
+    "DELACC-DEL-SUCCESS": "Y",
+    "DELACC-DEL-FAIL-CD": " "
+  },
+  "datastore_after": {
+    "ACCOUNT": [],
+    "PROCTRAN": [
+      {
+        "PROCTRAN_EYECATCHER": "PRTR",
+        "PROCTRAN_SORTCODE": "987654",
+        "PROCTRAN_NUMBER": "00000055",
+        "PROCTRAN_DATE": "01.01.2020",
+        "PROCTRAN_TIME": "000000",
+        "PROCTRAN_REF": "000000000001",
+        "PROCTRAN_TYPE": "ODA",
+        "PROCTRAN_DESC": "0000000002CURRENT 1512201914012020DELETE",
+        "PROCTRAN_AMOUNT": "-0000000050.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Negative actual balance flows through ACCOUNT-ACT-BAL-STORE into PROCTRAN_AMOUNT (signed). Dates reformatted from seeded DB2 ISO dates: opened 15062019, last 15122019, next 14012020."
+}

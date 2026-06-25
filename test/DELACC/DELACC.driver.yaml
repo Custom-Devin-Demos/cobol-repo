@@ -1,0 +1,32 @@
+# Characterization-test driver for DELACC (declarative).
+# The concrete runner is owned by the harness session (test/harness/). This file
+# only declares the program under test, how it is invoked, and the
+# fixture -> golden pairings. Each fixture is replayed and its actual
+# commarea_out + datastore_after are diffed against the matching golden.
+program: DELACC
+source: src/base/cobol_src/DELACC.cbl
+invocation:
+  type: cics-link
+  commarea_copybook: src/base/cobol_copy/DELACC.cpy
+  # ABNDPROC is stubbed for the abend cases.
+  stubbed_links: [ABNDPROC]
+  datastores: [ACCOUNT, PROCTRAN]
+cases:
+  - case: happy_path
+    fixture: fixtures/DELACC__happy_path.json
+    golden: ../golden/DELACC/DELACC__happy_path.golden.json
+  - case: boundary_negative_balance
+    fixture: fixtures/DELACC__boundary_negative_balance.json
+    golden: ../golden/DELACC/DELACC__boundary_negative_balance.golden.json
+  - case: account_not_found
+    fixture: fixtures/DELACC__account_not_found.json
+    golden: ../golden/DELACC/DELACC__account_not_found.golden.json
+  - case: fail_code_3_delete_failure
+    fixture: fixtures/DELACC__fail_code_3_delete_failure.json
+    golden: ../golden/DELACC/DELACC__fail_code_3_delete_failure.golden.json
+  - case: abend_hrac_account_read_error
+    fixture: fixtures/DELACC__abend_hrac_account_read_error.json
+    golden: ../golden/DELACC/DELACC__abend_hrac_account_read_error.golden.json
+  - case: abend_hwpt_proctran_insert_failure
+    fixture: fixtures/DELACC__abend_hwpt_proctran_insert_failure.json
+    golden: ../golden/DELACC/DELACC__abend_hwpt_proctran_insert_failure.golden.json

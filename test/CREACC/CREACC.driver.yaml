@@ -1,0 +1,51 @@
+# Characterization-test driver for CREACC (declarative).
+# The concrete runner is owned by the harness session (test/harness/). This file
+# only declares the program under test, how it is invoked, and the
+# fixture -> golden pairings. Each fixture is replayed and its actual
+# commarea_out + datastore_after are diffed against the matching golden.
+program: CREACC
+source: src/base/cobol_src/CREACC.cbl
+invocation:
+  type: cics-link
+  commarea_copybook: src/base/cobol_copy/CREACC.cpy
+  # CREACC LINKs to INQCUST and INQACCCU; the harness must stub these using each
+  # fixture's `linked_program_stubs`. ABNDPROC is stubbed for the abend cases.
+  stubbed_links: [INQCUST, INQACCCU, ABNDPROC]
+  datastores: [CONTROL, ACCOUNT, PROCTRAN]
+cases:
+  - case: happy_path
+    fixture: fixtures/CREACC__happy_path.json
+    golden: ../golden/CREACC/CREACC__happy_path.golden.json
+  - case: boundary_max_balance
+    fixture: fixtures/CREACC__boundary_max_balance.json
+    golden: ../golden/CREACC/CREACC__boundary_max_balance.golden.json
+  - case: boundary_max_account_number
+    fixture: fixtures/CREACC__boundary_max_account_number.json
+    golden: ../golden/CREACC/CREACC__boundary_max_account_number.golden.json
+  - case: fail_code_1_customer_not_found
+    fixture: fixtures/CREACC__fail_code_1_customer_not_found.json
+    golden: ../golden/CREACC/CREACC__fail_code_1_customer_not_found.golden.json
+  - case: fail_code_9_account_count_error
+    fixture: fixtures/CREACC__fail_code_9_account_count_error.json
+    golden: ../golden/CREACC/CREACC__fail_code_9_account_count_error.golden.json
+  - case: fail_code_8_too_many_accounts
+    fixture: fixtures/CREACC__fail_code_8_too_many_accounts.json
+    golden: ../golden/CREACC/CREACC__fail_code_8_too_many_accounts.golden.json
+  - case: fail_code_a_invalid_acc_type
+    fixture: fixtures/CREACC__fail_code_a_invalid_acc_type.json
+    golden: ../golden/CREACC/CREACC__fail_code_a_invalid_acc_type.golden.json
+  - case: fail_code_3_enq_failure
+    fixture: fixtures/CREACC__fail_code_3_enq_failure.json
+    golden: ../golden/CREACC/CREACC__fail_code_3_enq_failure.golden.json
+  - case: fail_code_5_deq_failure
+    fixture: fixtures/CREACC__fail_code_5_deq_failure.json
+    golden: ../golden/CREACC/CREACC__fail_code_5_deq_failure.golden.json
+  - case: fail_code_7_account_insert_failure
+    fixture: fixtures/CREACC__fail_code_7_account_insert_failure.json
+    golden: ../golden/CREACC/CREACC__fail_code_7_account_insert_failure.golden.json
+  - case: abend_hncs_control_failure
+    fixture: fixtures/CREACC__abend_hncs_control_failure.json
+    golden: ../golden/CREACC/CREACC__abend_hncs_control_failure.golden.json
+  - case: abend_hwpt_proctran_insert_failure
+    fixture: fixtures/CREACC__abend_hwpt_proctran_insert_failure.json
+    golden: ../golden/CREACC/CREACC__abend_hwpt_proctran_insert_failure.golden.json

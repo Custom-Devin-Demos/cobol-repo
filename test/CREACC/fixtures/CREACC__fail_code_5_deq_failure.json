@@ -1,0 +1,37 @@
+{
+  "program": "CREACC",
+  "case": "fail_code_5_deq_failure",
+  "description": "All inserts succeed but the final EXEC CICS DEQ of the named counter returns a RESP other than NORMAL. DEQ-NAMED-COUNTER sets FAIL=5 and returns before the success COMMAREA fields are filled. ACCOUNT + CONTROL + PROCTRAN are all written/committed.",
+  "commarea_in": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000000",
+    "COMM-ACC-TYPE": "CURRENT ",
+    "COMM-INT-RT": "0001.50",
+    "COMM-OVERDR-LIM": "00000500",
+    "COMM-AVAIL-BAL": "0000001000.00",
+    "COMM-ACT-BAL": "0000001000.00",
+    "COMM-SUCCESS": " ",
+    "COMM-FAIL-CODE": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "force_cics_resp": { "operation": "DEQ", "resp": "DISASTER" }
+  },
+  "linked_program_stubs": {
+    "INQCUST": { "INQCUST-INQ-SUCCESS": "Y" },
+    "INQACCCU": { "COMM-SUCCESS": "Y", "NUMBER-OF-ACCOUNTS": "2" }
+  },
+  "datastore_seed": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "100", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "5", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [],
+    "PROCTRAN": []
+  }
+}

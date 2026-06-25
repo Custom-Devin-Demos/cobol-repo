@@ -1,0 +1,56 @@
+{
+  "program": "CREACC",
+  "case": "fail_code_5_deq_failure",
+  "commarea_out": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000101",
+    "COMM-ACC-TYPE": "CURRENT ",
+    "COMM-INT-RT": "0001.50",
+    "COMM-OPENED": "00000000",
+    "COMM-OVERDR-LIM": "00000500",
+    "COMM-LAST-STMT-DT": "00000000",
+    "COMM-NEXT-STMT-DT": "00000000",
+    "COMM-AVAIL-BAL": "0000001000.00",
+    "COMM-ACT-BAL": "0000001000.00",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "5"
+  },
+  "datastore_after": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "101", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "6", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000101",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "0001.50",
+        "ACCOUNT_OPENED": "01.01.2020",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "01.01.2020",
+        "ACCOUNT_NEXT_STATEMENT": "31.01.2020",
+        "ACCOUNT_AVAILABLE_BALANCE": "0000001000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "0000001000.00"
+      }
+    ],
+    "PROCTRAN": [
+      {
+        "PROCTRAN_EYECATCHER": "PRTR",
+        "PROCTRAN_SORTCODE": "987654",
+        "PROCTRAN_NUMBER": "00000101",
+        "PROCTRAN_DATE": "01.01.2020",
+        "PROCTRAN_TIME": "000000",
+        "PROCTRAN_REF": "000000000001",
+        "PROCTRAN_TYPE": "OCA",
+        "PROCTRAN_DESC": "0000000001CURRENT 0101202031012020      ",
+        "PROCTRAN_AMOUNT": "0000000000.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The account is fully created (ACCOUNT + CONTROL + PROCTRAN written) but the trailing DEQ fails, so DEQ-NAMED-COUNTER sets COMM-SUCCESS='N', FAIL='5' and returns before the success-path COMMAREA fields (COMM-SORTCODE/COMM-OPENED/dates/COMM-SUCCESS='Y') are populated. COMM-NUMBER already holds 00000101 from FIND-NEXT-ACCOUNT. Datastores reflect the committed writes."
+}

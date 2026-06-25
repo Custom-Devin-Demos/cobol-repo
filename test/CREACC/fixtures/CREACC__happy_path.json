@@ -1,0 +1,36 @@
+{
+  "program": "CREACC",
+  "case": "happy_path",
+  "description": "Existing customer with < 10 accounts, valid CURRENT type, all Db2 ops succeed. New account 00000101 allocated from CONTROL; ACCOUNT + CONTROL(x2) + PROCTRAN written.",
+  "commarea_in": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000000",
+    "COMM-ACC-TYPE": "CURRENT ",
+    "COMM-INT-RT": "0001.50",
+    "COMM-OVERDR-LIM": "00000500",
+    "COMM-AVAIL-BAL": "0000001000.00",
+    "COMM-ACT-BAL": "0000001000.00",
+    "COMM-SUCCESS": " ",
+    "COMM-FAIL-CODE": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "linked_program_stubs": {
+    "INQCUST": { "INQCUST-INQ-SUCCESS": "Y" },
+    "INQACCCU": { "COMM-SUCCESS": "Y", "NUMBER-OF-ACCOUNTS": "2" }
+  },
+  "datastore_seed": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "100", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "5", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [],
+    "PROCTRAN": []
+  }
+}
