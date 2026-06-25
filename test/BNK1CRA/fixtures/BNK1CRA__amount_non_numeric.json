@@ -1,0 +1,18 @@
+{
+  "program": "BNK1CRA",
+  "case": "amount_non_numeric",
+  "description": "Validation error -> 'Please supply a numeric amount.'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "ACCNOI": "00000001",
+    "SIGNI": "+",
+    "AMTI": "10x0"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

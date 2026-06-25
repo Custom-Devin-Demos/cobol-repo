@@ -1,0 +1,36 @@
+{
+  "program": "BNK1UAC",
+  "case": "update_happy_path",
+  "description": "PF5 + valid fields; UPDACC success -> 'update successfully applied.'",
+  "commarea_in": {
+    "_EIBAID": "DFHPF5",
+    "ACCNOI": "00000001",
+    "ACTYPEI": "CURRENT ",
+    "INTRTI": "0001.50",
+    "OVERDRI": "00000000",
+    "LSTMTDDI": "01",
+    "LSTMTMMI": "01",
+    "LSTMTYYI": "2020",
+    "NSTMTDDI": "01",
+    "NSTMTMMI": "02",
+    "NSTMTYYI": "2020",
+    "STUB-UPDACC": {
+      "COMM-SUCCESS": "Y",
+      "COMM-CUSTNO": "0000000001",
+      "COMM-SCODE": "987654",
+      "COMM-ACCNO": "00000001",
+      "COMM-ACC-TYPE": "CURRENT ",
+      "COMM-INT-RATE": "0001.50",
+      "COMM-OVERDRAFT": "00000000",
+      "COMM-AVAIL-BAL": "0000001000.00",
+      "COMM-ACTUAL-BAL": "0000001000.00"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

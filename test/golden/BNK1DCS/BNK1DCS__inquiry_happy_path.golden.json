@@ -1,0 +1,23 @@
+{
+  "program": "BNK1DCS",
+  "case": "inquiry_happy_path",
+  "commarea_out": {
+    "MESSAGEO": "Customer lookup successful. <PF5> to Delete. <PF10> to Update.                       ",
+    "SORTCO": "987654",
+    "CUSTNO2O": "0000000001",
+    "CUSTNAMO": "Mr John Q Public",
+    "CREDSCO": "500",
+    "DOBDDO": "10",
+    "DOBMMO": "05",
+    "DOBYYO": "1980"
+  },
+  "datastore_after": {
+    "INQCUST-COMMAREA-SENT": {
+      "INQCUST-COMMAREA-SENT": {
+        "INQCUST-CUSTNO": "0000000001",
+        "INQCUST-PCB-POINTER": "NULL"
+      }
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

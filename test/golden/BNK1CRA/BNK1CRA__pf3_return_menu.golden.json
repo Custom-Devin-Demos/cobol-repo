@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CRA",
+  "case": "pf3_return_menu",
+  "commarea_out": {
+    "RETURN-TRANSID": "OMEN"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

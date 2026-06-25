@@ -1,0 +1,21 @@
+{
+  "program": "BNK1DAC",
+  "case": "delete_fail_other",
+  "description": "PF5; DELACC SUCCESS='N' FAIL-CD='X' -> error.",
+  "commarea_in": {
+    "_EIBAID": "DFHPF5",
+    "ACCNO2I": "00000001",
+    "STUB-DELACC": {
+      "PARMS-SUBPGM-DEL-SUCCESS": "N",
+      "PARMS-SUBPGM-DEL-FAIL-CD": "X",
+      "PARMS-SUBPGM-SCODE": "987654"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

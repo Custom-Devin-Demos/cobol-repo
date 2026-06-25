@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CCS",
+  "case": "dob_mm_non_numeric",
+  "commarea_out": {
+    "MESSAGEO": "Non numeric Date of Birth MM entered      "
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

@@ -1,0 +1,20 @@
+{
+  "program": "BNK1DCS",
+  "case": "update_address_all_spaces",
+  "description": "Amended address all spaces -> 'Address must not be all spaces - please reenter'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNO2I": "0000000001",
+    "CUSTNAMI": "Mr John Q Public",
+    "CUSTAD1I": "                    ",
+    "CUSTAD2I": "                    ",
+    "CUSTAD3I": "                    "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

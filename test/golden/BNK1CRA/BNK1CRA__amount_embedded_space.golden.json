@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CRA",
+  "case": "amount_embedded_space",
+  "commarea_out": {
+    "MESSAGEO": "Please supply a numeric amount without embedded spaces."
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

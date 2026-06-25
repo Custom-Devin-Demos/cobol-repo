@@ -1,0 +1,58 @@
+# Declarative characterization-test driver (see doc/SAFETY_NET_CONVENTIONS.md sec 6).
+# Minimal + declarative: the harness session owns the concrete runner.
+program: BNK1UAC
+role: presentation (BMS)
+links_to: INQACC
+invocation: Driven by txn OUAC; RECEIVE MAP BNK1UA/BNK1UAM; ENTER -> LINK INQACC (fetch); PF5 -> validate then LINK UPDACC.
+cases:
+  - case: inquiry_happy_path
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__inquiry_happy_path.json
+    golden: test/golden/BNK1UAC/BNK1UAC__inquiry_happy_path.golden.json
+  - case: inquiry_account_not_found
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__inquiry_account_not_found.json
+    golden: test/golden/BNK1UAC/BNK1UAC__inquiry_account_not_found.golden.json
+  - case: validation_non_numeric_account
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__validation_non_numeric_account.json
+    golden: test/golden/BNK1UAC/BNK1UAC__validation_non_numeric_account.golden.json
+  - case: update_invalid_acctype
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_invalid_acctype.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_invalid_acctype.golden.json
+  - case: update_intrate_non_numeric
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_intrate_non_numeric.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_intrate_non_numeric.golden.json
+  - case: update_intrate_negative
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_intrate_negative.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_intrate_negative.golden.json
+  - case: update_intrate_too_large
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_intrate_too_large.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_intrate_too_large.golden.json
+  - case: update_loan_zero_interest
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_loan_zero_interest.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_loan_zero_interest.golden.json
+  - case: update_overdraft_non_numeric
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_overdraft_non_numeric.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_overdraft_non_numeric.golden.json
+  - case: update_last_stmt_non_numeric
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_last_stmt_non_numeric.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_last_stmt_non_numeric.golden.json
+  - case: update_next_stmt_non_numeric
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_next_stmt_non_numeric.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_next_stmt_non_numeric.golden.json
+  - case: update_last_stmt_bad_date
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_last_stmt_bad_date.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_last_stmt_bad_date.golden.json
+  - case: update_next_stmt_bad_date
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_next_stmt_bad_date.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_next_stmt_bad_date.golden.json
+  - case: update_happy_path
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_happy_path.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_happy_path.golden.json
+  - case: update_link_failure
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__update_link_failure.json
+    golden: test/golden/BNK1UAC/BNK1UAC__update_link_failure.golden.json
+  - case: pf3_return_menu
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__pf3_return_menu.json
+    golden: test/golden/BNK1UAC/BNK1UAC__pf3_return_menu.golden.json
+  - case: invalid_key
+    fixture: test/BNK1UAC/fixtures/BNK1UAC__invalid_key.json
+    golden: test/golden/BNK1UAC/BNK1UAC__invalid_key.golden.json

@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CAC",
+  "case": "intrate_non_numeric",
+  "commarea_out": {
+    "MESSAGEO": "Please supply a numeric interest rate"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

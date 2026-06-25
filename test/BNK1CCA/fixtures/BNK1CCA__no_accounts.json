@@ -1,0 +1,23 @@
+{
+  "program": "BNK1CCA",
+  "case": "no_accounts",
+  "description": "Customer found but zero accounts -> 'No accounts found for customer'.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "0000000002",
+    "STUB-INQACCCU": {
+      "CUSTOMER-FOUND": "Y",
+      "COMM-SUCCESS": "Y",
+      "NUMBER-OF-ACCOUNTS": "000",
+      "CUSTOMER-NUMBER": "0000000001",
+      "ACCOUNTS": []
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

@@ -1,0 +1,16 @@
+{
+  "program": "BNK1DCS",
+  "case": "customer_not_found",
+  "commarea_out": {
+    "MESSAGEO": "Sorry, but that customer number was not found."
+  },
+  "datastore_after": {
+    "INQCUST-COMMAREA-SENT": {
+      "INQCUST-COMMAREA-SENT": {
+        "INQCUST-CUSTNO": "0000000009",
+        "INQCUST-PCB-POINTER": "NULL"
+      }
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

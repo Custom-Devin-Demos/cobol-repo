@@ -1,0 +1,21 @@
+{
+  "program": "BNK1DAC",
+  "case": "inquiry_happy_path",
+  "commarea_out": {
+    "MESSAGEO": "If you wish to delete the Account press <PF5>.",
+    "SORTCO": "987654",
+    "CUSTNOO": "0000000001",
+    "ACCNO2O": "00000001",
+    "ACTYPEO": "CURRENT ",
+    "AVBALO": "0000001000.00",
+    "ACTBALO": "0000001000.00"
+  },
+  "datastore_after": {
+    "INQACC-COMMAREA-SENT": {
+      "INQACC-COMMAREA-SENT": {
+        "INQACC-ACCNO": "00000001"
+      }
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

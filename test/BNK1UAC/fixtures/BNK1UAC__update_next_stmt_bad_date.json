@@ -1,0 +1,25 @@
+{
+  "program": "BNK1UAC",
+  "case": "update_next_stmt_bad_date",
+  "description": "PF5 validation error -> 'Incorrect date for NEXT STATEMENT.'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHPF5",
+    "ACCNOI": "00000001",
+    "ACTYPEI": "CURRENT ",
+    "INTRTI": "0001.50",
+    "OVERDRI": "00000000",
+    "LSTMTDDI": "01",
+    "LSTMTMMI": "01",
+    "LSTMTYYI": "2020",
+    "NSTMTDDI": "31",
+    "NSTMTMMI": "02",
+    "NSTMTYYI": "2020"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

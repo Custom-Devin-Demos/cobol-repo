@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CCS",
+  "case": "dob_yyyy_blank",
+  "commarea_out": {
+    "MESSAGEO": "Please supply a valid Date of Birth YYYY"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

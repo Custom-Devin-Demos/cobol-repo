@@ -1,0 +1,18 @@
+{
+  "program": "BNK1CCS",
+  "case": "fail_generic",
+  "commarea_out": {
+    "MESSAGEO": "Sorry but unable to create Customer record "
+  },
+  "datastore_after": {
+    "CRECUST-COMMAREA-SENT": {
+      "SUBPGM-EYECATCHER": "CUST",
+      "SUBPGM-NAME": "Mr John Q Public",
+      "SUBPGM-ADDRESS": "1 High Street Anytown County",
+      "SUBPGM-BIRTH-DAY": "10",
+      "SUBPGM-BIRTH-MONTH": "05",
+      "SUBPGM-BIRTH-YEAR": "1980"
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

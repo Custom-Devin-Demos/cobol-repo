@@ -1,0 +1,30 @@
+{
+  "program": "BNK1DAC",
+  "case": "inquiry_happy_path",
+  "description": "ENTER + valid account; INQACC returns data -> details shown + 'press <PF5>' prompt.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "ACCNOI": "00000001",
+    "STUB-INQACC": {
+      "INQACC-SUCCESS": "Y",
+      "INQACC-SCODE": "987654",
+      "INQACC-CUSTNO": "0000000001",
+      "INQACC-ACCNO": "00000001",
+      "INQACC-ACC-TYPE": "CURRENT ",
+      "INQACC-INT-RATE": "0001.50",
+      "INQACC-OPENED": "01012020",
+      "INQACC-OVERDRAFT": "00000000",
+      "INQACC-LAST-STMT-DT": "01012020",
+      "INQACC-NEXT-STMT-DT": "01022020",
+      "INQACC-AVAIL-BAL": "0000001000.00",
+      "INQACC-ACTUAL-BAL": "0000001000.00"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

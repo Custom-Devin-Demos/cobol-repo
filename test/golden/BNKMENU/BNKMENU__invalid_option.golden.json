@@ -1,0 +1,11 @@
+{
+  "program": "BNKMENU",
+  "case": "invalid_option",
+  "commarea_out": {
+    "MESSAGEO": "You must enter a valid value (1-7 or A).",
+    "ACTIONO": "9",
+    "RETURN-TRANSID": "OMEN"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

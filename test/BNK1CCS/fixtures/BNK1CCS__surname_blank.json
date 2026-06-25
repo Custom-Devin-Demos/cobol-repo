@@ -1,0 +1,26 @@
+{
+  "program": "BNK1CCS",
+  "case": "surname_blank",
+  "description": "Validation error -> 'Please supply a valid Surname'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNO2I": "",
+    "CUSTTITI": "Mr        ",
+    "CHRISTNI": "John                ",
+    "CUSTINSI": "Q         ",
+    "CUSTSNI": "____________________",
+    "CUSTAD1I": "1 High Street       ",
+    "CUSTAD2I": "Anytown             ",
+    "CUSTAD3I": "County              ",
+    "DOBDDI": "10",
+    "DOBMMI": "05",
+    "DOBYYI": "1980"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

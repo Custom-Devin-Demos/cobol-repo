@@ -1,0 +1,82 @@
+# Declarative characterization-test driver (see doc/SAFETY_NET_CONVENTIONS.md sec 6).
+# Minimal + declarative: the harness session owns the concrete runner.
+program: BNK1CAC
+role: presentation (BMS)
+links_to: CREACC
+invocation: Driven by txn OCAC; RECEIVE MAP BNK1CA/BNK1CAM; validates fields; EXEC CICS LINK PROGRAM('CREACC') COMMAREA(SUBPGM-PARMS).
+cases:
+  - case: happy_path
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__happy_path.json
+    golden: test/golden/BNK1CAC/BNK1CAC__happy_path.golden.json
+  - case: custno_blank
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__custno_blank.json
+    golden: test/golden/BNK1CAC/BNK1CAC__custno_blank.golden.json
+  - case: custno_non_numeric
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__custno_non_numeric.json
+    golden: test/golden/BNK1CAC/BNK1CAC__custno_non_numeric.golden.json
+  - case: acctype_blank
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__acctype_blank.json
+    golden: test/golden/BNK1CAC/BNK1CAC__acctype_blank.golden.json
+  - case: acctype_invalid
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__acctype_invalid.json
+    golden: test/golden/BNK1CAC/BNK1CAC__acctype_invalid.golden.json
+  - case: intrate_blank
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__intrate_blank.json
+    golden: test/golden/BNK1CAC/BNK1CAC__intrate_blank.golden.json
+  - case: intrate_non_numeric
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__intrate_non_numeric.json
+    golden: test/golden/BNK1CAC/BNK1CAC__intrate_non_numeric.golden.json
+  - case: intrate_two_points
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__intrate_two_points.json
+    golden: test/golden/BNK1CAC/BNK1CAC__intrate_two_points.golden.json
+  - case: intrate_too_many_decimals
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__intrate_too_many_decimals.json
+    golden: test/golden/BNK1CAC/BNK1CAC__intrate_too_many_decimals.golden.json
+  - case: intrate_negative
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__intrate_negative.json
+    golden: test/golden/BNK1CAC/BNK1CAC__intrate_negative.golden.json
+  - case: intrate_too_large
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__intrate_too_large.json
+    golden: test/golden/BNK1CAC/BNK1CAC__intrate_too_large.golden.json
+  - case: overdraft_not_positive_int
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__overdraft_not_positive_int.json
+    golden: test/golden/BNK1CAC/BNK1CAC__overdraft_not_positive_int.golden.json
+  - case: fail_code_1
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_1.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_1.golden.json
+  - case: fail_code_2
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_2.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_2.golden.json
+  - case: fail_code_3
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_3.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_3.golden.json
+  - case: fail_code_4
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_4.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_4.golden.json
+  - case: fail_code_5
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_5.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_5.golden.json
+  - case: fail_code_6
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_6.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_6.golden.json
+  - case: fail_code_7
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_7.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_7.golden.json
+  - case: fail_code_8
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_8.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_8.golden.json
+  - case: fail_code_9
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_9.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_9.golden.json
+  - case: fail_code_a
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_a.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_a.golden.json
+  - case: fail_code_other
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__fail_code_other.json
+    golden: test/golden/BNK1CAC/BNK1CAC__fail_code_other.golden.json
+  - case: pf3_return_menu
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__pf3_return_menu.json
+    golden: test/golden/BNK1CAC/BNK1CAC__pf3_return_menu.golden.json
+  - case: invalid_key
+    fixture: test/BNK1CAC/fixtures/BNK1CAC__invalid_key.json
+    golden: test/golden/BNK1CAC/BNK1CAC__invalid_key.golden.json

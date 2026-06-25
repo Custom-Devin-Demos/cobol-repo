@@ -1,0 +1,27 @@
+{
+  "program": "BNK1DCS",
+  "case": "inquiry_happy_path",
+  "description": "ENTER + valid customer; INQCUST returns data -> details + '<PF5> to Delete. <PF10> to Update.'",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "0000000001",
+    "STUB-INQCUST": {
+      "INQCUST-SCODE": "987654",
+      "INQCUST-CUSTNO": "0000000001",
+      "INQCUST-NAME": "Mr John Q Public",
+      "INQCUST-ADDR": "1 High Street Anytown County",
+      "INQCUST-DOB": "19800510",
+      "INQCUST-CREDIT-SCORE": "500",
+      "INQCUST-CS-REVIEW-DD": "01",
+      "INQCUST-CS-REVIEW-MM": "03",
+      "INQCUST-CS-REVIEW-YYYY": "2020"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

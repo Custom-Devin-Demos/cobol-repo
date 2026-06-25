@@ -1,0 +1,25 @@
+{
+  "program": "BNK1TFN",
+  "case": "fail_code_other",
+  "description": "XFRFUN returns SUCCESS='N' FAIL-CODE='X' -> error.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "FACCNOI": "00000001",
+    "TACCNOI": "00000002",
+    "AMTI": "100.00",
+    "STUB-XFRFUN": {
+      "COMM-SUCCESS": "N",
+      "COMM-FAIL-CODE": "X",
+      "COMM-FACCNO": "00000001",
+      "COMM-TACCNO": "00000002",
+      "COMM-AMT": "+0000000100.00"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

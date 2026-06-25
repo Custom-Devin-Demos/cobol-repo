@@ -1,0 +1,26 @@
+{
+  "program": "BNK1CCS",
+  "case": "dob_yyyy_non_numeric",
+  "description": "Validation error -> 'Non numeric Date of Birth YYYY entered'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNO2I": "",
+    "CUSTTITI": "Mr        ",
+    "CHRISTNI": "John                ",
+    "CUSTINSI": "Q         ",
+    "CUSTSNI": "Public              ",
+    "CUSTAD1I": "1 High Street       ",
+    "CUSTAD2I": "Anytown             ",
+    "CUSTAD3I": "County              ",
+    "DOBDDI": "10",
+    "DOBMMI": "05",
+    "DOBYYI": "aaaa"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

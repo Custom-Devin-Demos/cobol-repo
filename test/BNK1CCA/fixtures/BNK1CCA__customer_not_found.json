@@ -1,0 +1,22 @@
+{
+  "program": "BNK1CCA",
+  "case": "customer_not_found",
+  "description": "INQACCCU returns CUSTOMER-FOUND='N' -> 'Unable to find customer'.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "0000000009",
+    "STUB-INQACCCU": {
+      "CUSTOMER-FOUND": "N",
+      "COMM-SUCCESS": "Y",
+      "CUSTOMER-NUMBER": "0000000009",
+      "NUMBER-OF-ACCOUNTS": "000"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

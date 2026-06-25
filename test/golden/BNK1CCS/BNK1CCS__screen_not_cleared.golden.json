@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CCS",
+  "case": "screen_not_cleared",
+  "commarea_out": {
+    "MESSAGEO": "Please clear screen before creating new user"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}
