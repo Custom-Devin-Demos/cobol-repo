@@ -1,0 +1,17 @@
+{
+  "program": "BNK1CRA",
+  "case": "fail_code_1",
+  "commarea_out": {
+    "MESSAGEO": "Sorry but the ACCOUNT no was not found for SORTCODE 987654 . Amount not applied. ",
+    "ACCNOO": "00000001",
+    "SORTCO": "987654"
+  },
+  "datastore_after": {
+    "DBCRFUN-COMMAREA-SENT": {
+      "SUBPGM-ACCNO": "00000001",
+      "SUBPGM-AMT": "+0000000100.00",
+      "SUBPGM-APPLID": "CICSTEST"
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

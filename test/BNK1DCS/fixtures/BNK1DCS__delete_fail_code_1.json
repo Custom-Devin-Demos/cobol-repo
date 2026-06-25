@@ -1,0 +1,21 @@
+{
+  "program": "BNK1DCS",
+  "case": "delete_fail_code_1",
+  "description": "PF5; DELCUS SUCCESS='N' FAIL-CD='1' -> error.",
+  "commarea_in": {
+    "_EIBAID": "DFHPF5",
+    "CUSTNO2I": "0000000001",
+    "STUB-DELCUS": {
+      "COMM-DEL-SUCCESS": "N",
+      "COMM-DEL-FAIL-CD": "1",
+      "COMM-SCODE": "987654"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

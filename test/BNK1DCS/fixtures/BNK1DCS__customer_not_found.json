@@ -1,0 +1,20 @@
+{
+  "program": "BNK1DCS",
+  "case": "customer_not_found",
+  "description": "INQCUST returns blank name+addr -> 'customer number was not found'.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "0000000009",
+    "STUB-INQCUST": {
+      "INQCUST-NAME": "",
+      "INQCUST-ADDR": ""
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

@@ -1,0 +1,30 @@
+{
+  "program": "BNK1CAC",
+  "case": "happy_path",
+  "description": "Valid customer/type/rate; CREACC returns success -> account created, details shown.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "0000000001",
+    "ACCTYPI": "CURRENT ",
+    "INTRTI": "0001.50",
+    "OVERDRI": "0000000000",
+    "STUB-CREACC": {
+      "SUBPGM-SUCCESS": "Y",
+      "SUBPGM-FAIL-CODE": " ",
+      "SUBPGM-SORTCODE": "987654",
+      "SUBPGM-NUMBER": "00000123",
+      "SUBPGM-OPENED": "01012020",
+      "SUBPGM-LAST-STMT-DT": "01012020",
+      "SUBPGM-NEXT-STMT-DT": "01022020",
+      "SUBPGM-AVAIL-BAL": "0000000000.00",
+      "SUBPGM-ACT-BAL": "0000000000.00"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

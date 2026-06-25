@@ -1,0 +1,11 @@
+{
+  "program": "BNKMENU",
+  "case": "option_5_update_account",
+  "commarea_out": {
+    "MESSAGEO": "",
+    "ACTIONO": "5",
+    "RETURN-TRANSID": "OUAC"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

@@ -1,0 +1,22 @@
+{
+  "program": "BNK1DCS",
+  "case": "delete_happy_path",
+  "description": "PF5; DELCUS success -> 'and associated accounts were successfully deleted.'",
+  "commarea_in": {
+    "_EIBAID": "DFHPF5",
+    "CUSTNO2I": "0000000001",
+    "STUB-DELCUS": {
+      "COMM-DEL-SUCCESS": "Y",
+      "COMM-DEL-FAIL-CD": " ",
+      "COMM-CUSTNO": "0000000001",
+      "COMM-SCODE": "987654"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

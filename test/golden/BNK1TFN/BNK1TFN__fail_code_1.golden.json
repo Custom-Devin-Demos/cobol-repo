@@ -1,0 +1,15 @@
+{
+  "program": "BNK1TFN",
+  "case": "fail_code_1",
+  "commarea_out": {
+    "MESSAGEO": "Sorry the FROM ACCOUNT no was not found. Transfer not applied. "
+  },
+  "datastore_after": {
+    "XFRFUN-COMMAREA-SENT": {
+      "COMM-FACCNO": "00000001",
+      "COMM-TACCNO": "00000002",
+      "COMM-AMT": "+0000000100.00"
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

@@ -1,0 +1,45 @@
+{
+  "program": "BNK1CCA",
+  "case": "error_accessing_accounts",
+  "description": "Accounts>0 but COMM-SUCCESS='N' -> 'Error accessing accounts'.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "0000000001",
+    "STUB-INQACCCU": {
+      "CUSTOMER-FOUND": "Y",
+      "COMM-SUCCESS": "N",
+      "NUMBER-OF-ACCOUNTS": "003",
+      "CUSTOMER-NUMBER": "0000000001",
+      "ACCOUNTS": [
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000001",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000002",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000003",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        }
+      ]
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

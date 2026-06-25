@@ -1,0 +1,16 @@
+{
+  "program": "BNK1DCS",
+  "case": "update_unlock_pf10",
+  "description": "PF10 -> fields unprotected, 'Amend data then press <ENTER>.' No LINK yet.",
+  "commarea_in": {
+    "_EIBAID": "DFHPF10",
+    "CUSTNO2I": "0000000001"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

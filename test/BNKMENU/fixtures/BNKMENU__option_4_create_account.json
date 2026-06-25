@@ -1,0 +1,17 @@
+{
+  "program": "BNKMENU",
+  "case": "option_4_create_account",
+  "description": "Operator types '4' + ENTER -> dispatch to OCAC.",
+  "commarea_in": {
+    "_EIBCALEN": "0001",
+    "_EIBAID": "DFHENTER",
+    "ACTIONI": "4"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

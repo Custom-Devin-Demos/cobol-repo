@@ -1,0 +1,16 @@
+{
+  "program": "BNK1CCA",
+  "case": "invalid_customer_non_numeric",
+  "description": "Non-numeric customer -> validation error, no LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "12345abcde"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

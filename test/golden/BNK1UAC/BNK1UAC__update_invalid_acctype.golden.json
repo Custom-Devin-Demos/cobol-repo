@@ -1,0 +1,9 @@
+{
+  "program": "BNK1UAC",
+  "case": "update_invalid_acctype",
+  "commarea_out": {
+    "MESSAGEO": "Account Type must be CURRENT, SAVING, LOAN, MORTGAGE or ISA"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

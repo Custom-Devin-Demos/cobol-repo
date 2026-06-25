@@ -1,0 +1,48 @@
+# Declarative characterization-test driver (see doc/SAFETY_NET_CONVENTIONS.md sec 6).
+# Minimal + declarative: the harness session owns the concrete runner.
+program: BNKMENU
+role: presentation (BMS)
+invocation: Driven by txn OMEN; reads BMS map BNK1ME/BNK1MAI; dispatches via EXEC CICS RETURN TRANSID. No business-logic LINK / COMMAREA.
+cases:
+  - case: first_entry
+    fixture: test/BNKMENU/fixtures/BNKMENU__first_entry.json
+    golden: test/golden/BNKMENU/BNKMENU__first_entry.golden.json
+  - case: option_1_display_customer
+    fixture: test/BNKMENU/fixtures/BNKMENU__option_1_display_customer.json
+    golden: test/golden/BNKMENU/BNKMENU__option_1_display_customer.golden.json
+  - case: option_2_display_account
+    fixture: test/BNKMENU/fixtures/BNKMENU__option_2_display_account.json
+    golden: test/golden/BNKMENU/BNKMENU__option_2_display_account.golden.json
+  - case: option_3_create_customer
+    fixture: test/BNKMENU/fixtures/BNKMENU__option_3_create_customer.json
+    golden: test/golden/BNKMENU/BNKMENU__option_3_create_customer.golden.json
+  - case: option_4_create_account
+    fixture: test/BNKMENU/fixtures/BNKMENU__option_4_create_account.json
+    golden: test/golden/BNKMENU/BNKMENU__option_4_create_account.golden.json
+  - case: option_5_update_account
+    fixture: test/BNKMENU/fixtures/BNKMENU__option_5_update_account.json
+    golden: test/golden/BNKMENU/BNKMENU__option_5_update_account.golden.json
+  - case: option_6_credit_debit
+    fixture: test/BNKMENU/fixtures/BNKMENU__option_6_credit_debit.json
+    golden: test/golden/BNKMENU/BNKMENU__option_6_credit_debit.golden.json
+  - case: option_7_transfer_funds
+    fixture: test/BNKMENU/fixtures/BNKMENU__option_7_transfer_funds.json
+    golden: test/golden/BNKMENU/BNKMENU__option_7_transfer_funds.golden.json
+  - case: option_a_list_accounts
+    fixture: test/BNKMENU/fixtures/BNKMENU__option_a_list_accounts.json
+    golden: test/golden/BNKMENU/BNKMENU__option_a_list_accounts.golden.json
+  - case: invalid_option
+    fixture: test/BNKMENU/fixtures/BNKMENU__invalid_option.json
+    golden: test/golden/BNKMENU/BNKMENU__invalid_option.golden.json
+  - case: pf3_exit
+    fixture: test/BNKMENU/fixtures/BNKMENU__pf3_exit.json
+    golden: test/golden/BNKMENU/BNKMENU__pf3_exit.golden.json
+  - case: pf12_exit
+    fixture: test/BNKMENU/fixtures/BNKMENU__pf12_exit.json
+    golden: test/golden/BNKMENU/BNKMENU__pf12_exit.golden.json
+  - case: clear_key
+    fixture: test/BNKMENU/fixtures/BNKMENU__clear_key.json
+    golden: test/golden/BNKMENU/BNKMENU__clear_key.golden.json
+  - case: invalid_key
+    fixture: test/BNKMENU/fixtures/BNKMENU__invalid_key.json
+    golden: test/golden/BNKMENU/BNKMENU__invalid_key.golden.json

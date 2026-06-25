@@ -1,0 +1,20 @@
+{
+  "program": "BNK1UAC",
+  "case": "update_happy_path",
+  "commarea_out": {
+    "MESSAGEO": "Account update successfully applied.     ",
+    "ACCNO2O": "00000001",
+    "ACTYPEO": "CURRENT "
+  },
+  "datastore_after": {
+    "INQACC-COMMAREA-SENT": {
+      "UPDACC-COMMAREA-SENT": {
+        "COMM-ACCNO": "00000001",
+        "COMM-ACC-TYPE": "CURRENT ",
+        "COMM-INT-RATE": "0001.50",
+        "COMM-OVERDRAFT": "00000000"
+      }
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

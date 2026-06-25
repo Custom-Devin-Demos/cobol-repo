@@ -1,0 +1,16 @@
+{
+  "program": "BNKMENU",
+  "case": "pf3_exit",
+  "description": "PF3 pressed -> termination message, session ends (no TRANSID).",
+  "commarea_in": {
+    "_EIBCALEN": "0001",
+    "_EIBAID": "DFHPF3"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

@@ -1,0 +1,20 @@
+{
+  "program": "BNK1DCS",
+  "case": "update_happy_path",
+  "commarea_out": {
+    "MESSAGEO": "Customer 0000000001 was updated successfully",
+    "SORTCO": "987654",
+    "CUSTNO2O": "0000000001",
+    "CUSTNAMO": "Mr John Q Public"
+  },
+  "datastore_after": {
+    "INQCUST-COMMAREA-SENT": {
+      "UPDCUST-COMMAREA-SENT": {
+        "COMM-CUSTNO": "0000000001",
+        "COMM-NAME": "Mr John Q Public",
+        "COMM-ADDR": "2 New Road Newtown Shire"
+      }
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

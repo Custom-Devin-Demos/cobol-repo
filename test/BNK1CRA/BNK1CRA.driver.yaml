@@ -1,0 +1,52 @@
+# Declarative characterization-test driver (see doc/SAFETY_NET_CONVENTIONS.md sec 6).
+# Minimal + declarative: the harness session owns the concrete runner.
+program: BNK1CRA
+role: presentation (BMS)
+links_to: DBCRFUN
+invocation: Driven by txn OCRA; RECEIVE MAP BNK1CD/BNK1CDM; validates account/sign/amount; EXEC CICS LINK PROGRAM('DBCRFUN').
+cases:
+  - case: happy_path
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__happy_path.json
+    golden: test/golden/BNK1CRA/BNK1CRA__happy_path.golden.json
+  - case: account_non_numeric
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__account_non_numeric.json
+    golden: test/golden/BNK1CRA/BNK1CRA__account_non_numeric.golden.json
+  - case: account_zero
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__account_zero.json
+    golden: test/golden/BNK1CRA/BNK1CRA__account_zero.golden.json
+  - case: sign_missing
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__sign_missing.json
+    golden: test/golden/BNK1CRA/BNK1CRA__sign_missing.golden.json
+  - case: amount_blank
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__amount_blank.json
+    golden: test/golden/BNK1CRA/BNK1CRA__amount_blank.golden.json
+  - case: amount_embedded_space
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__amount_embedded_space.json
+    golden: test/golden/BNK1CRA/BNK1CRA__amount_embedded_space.golden.json
+  - case: amount_non_numeric
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__amount_non_numeric.json
+    golden: test/golden/BNK1CRA/BNK1CRA__amount_non_numeric.golden.json
+  - case: amount_two_points
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__amount_two_points.json
+    golden: test/golden/BNK1CRA/BNK1CRA__amount_two_points.golden.json
+  - case: fail_code_1
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__fail_code_1.json
+    golden: test/golden/BNK1CRA/BNK1CRA__fail_code_1.golden.json
+  - case: fail_code_2
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__fail_code_2.json
+    golden: test/golden/BNK1CRA/BNK1CRA__fail_code_2.golden.json
+  - case: fail_code_3
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__fail_code_3.json
+    golden: test/golden/BNK1CRA/BNK1CRA__fail_code_3.golden.json
+  - case: fail_code_other
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__fail_code_other.json
+    golden: test/golden/BNK1CRA/BNK1CRA__fail_code_other.golden.json
+  - case: boundary_debit
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__boundary_debit.json
+    golden: test/golden/BNK1CRA/BNK1CRA__boundary_debit.golden.json
+  - case: pf3_return_menu
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__pf3_return_menu.json
+    golden: test/golden/BNK1CRA/BNK1CRA__pf3_return_menu.golden.json
+  - case: invalid_key
+    fixture: test/BNK1CRA/fixtures/BNK1CRA__invalid_key.json
+    golden: test/golden/BNK1CRA/BNK1CRA__invalid_key.golden.json

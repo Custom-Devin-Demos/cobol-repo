@@ -1,0 +1,20 @@
+{
+  "program": "BNK1DCS",
+  "case": "update_invalid_title",
+  "description": "Amended name without valid title -> titles error. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNO2I": "0000000001",
+    "CUSTNAMI": "King John Public",
+    "CUSTAD1I": "2 New Road          ",
+    "CUSTAD2I": "Newtown             ",
+    "CUSTAD3I": "Shire               "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

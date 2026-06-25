@@ -1,0 +1,17 @@
+{
+  "program": "BNK1CCA",
+  "case": "boundary_max_accounts",
+  "commarea_out": {
+    "MESSAGEO": "020 accounts found",
+    "ACCOUNTO-10": "987654      00000010         CURRENT        +0000001000.00  +0000001000.00"
+  },
+  "datastore_after": {
+    "INQACCCU-COMMAREA-SENT": {
+      "CUSTOMER-NUMBER": "0000000001",
+      "NUMBER-OF-ACCOUNTS": "020",
+      "COMM-SUCCESS": "N",
+      "COMM-PCB-POINTER": "NULL"
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

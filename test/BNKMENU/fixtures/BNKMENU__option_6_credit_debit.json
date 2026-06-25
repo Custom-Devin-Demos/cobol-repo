@@ -1,0 +1,17 @@
+{
+  "program": "BNKMENU",
+  "case": "option_6_credit_debit",
+  "description": "Operator types '6' + ENTER -> dispatch to OCRA.",
+  "commarea_in": {
+    "_EIBCALEN": "0001",
+    "_EIBAID": "DFHENTER",
+    "ACTIONI": "6"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

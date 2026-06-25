@@ -1,0 +1,15 @@
+{
+  "program": "BNK1TFN",
+  "case": "link_success_indeterminate",
+  "commarea_out": {
+    "MESSAGEO": "Sorry but the transfer could not be applied unable to determine success."
+  },
+  "datastore_after": {
+    "XFRFUN-COMMAREA-SENT": {
+      "COMM-FACCNO": "00000001",
+      "COMM-TACCNO": "00000002",
+      "COMM-AMT": "+0000000100.00"
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

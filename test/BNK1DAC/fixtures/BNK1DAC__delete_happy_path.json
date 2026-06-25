@@ -1,0 +1,22 @@
+{
+  "program": "BNK1DAC",
+  "case": "delete_happy_path",
+  "description": "PF5 + valid account; DELACC success -> 'was successfully deleted.'",
+  "commarea_in": {
+    "_EIBAID": "DFHPF5",
+    "ACCNO2I": "00000001",
+    "STUB-DELACC": {
+      "PARMS-SUBPGM-DEL-SUCCESS": "Y",
+      "PARMS-SUBPGM-DEL-FAIL-CD": " ",
+      "PARMS-SUBPGM-SCODE": "987654",
+      "PARMS-SUBPGM-ACCNO": "00000001"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

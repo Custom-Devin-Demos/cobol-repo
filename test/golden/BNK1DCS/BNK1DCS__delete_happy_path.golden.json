@@ -1,0 +1,15 @@
+{
+  "program": "BNK1DCS",
+  "case": "delete_happy_path",
+  "commarea_out": {
+    "MESSAGEO": "Customer 0000000001 and associated accounts were successfully deleted."
+  },
+  "datastore_after": {
+    "INQCUST-COMMAREA-SENT": {
+      "DELCUS-COMMAREA-SENT": {
+        "COMM-CUSTNO": "0000000001"
+      }
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

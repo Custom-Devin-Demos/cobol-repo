@@ -1,0 +1,19 @@
+{
+  "program": "BNK1CAC",
+  "case": "intrate_negative",
+  "description": "Input-validation error -> 'Please supply a zero or positive interest rate'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "0000000001",
+    "ACCTYPI": "CURRENT ",
+    "INTRTI": "-1.00",
+    "OVERDRI": "0000000000"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

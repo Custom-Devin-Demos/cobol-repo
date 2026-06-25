@@ -1,0 +1,16 @@
+{
+  "program": "BNK1DCS",
+  "case": "delete_fail_code_2",
+  "commarea_out": {
+    "MESSAGEO": "Sorry but a datastore error occurred. Action NOT applied.  ",
+    "SORTCO": "987654"
+  },
+  "datastore_after": {
+    "INQCUST-COMMAREA-SENT": {
+      "DELCUS-COMMAREA-SENT": {
+        "COMM-CUSTNO": "0000000001"
+      }
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

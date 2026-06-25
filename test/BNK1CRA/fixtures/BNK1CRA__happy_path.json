@@ -1,0 +1,26 @@
+{
+  "program": "BNK1CRA",
+  "case": "happy_path",
+  "description": "Valid credit; DBCRFUN returns success -> balances shown.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "ACCNOI": "00000001",
+    "SIGNI": "+",
+    "AMTI": "100.00",
+    "STUB-DBCRFUN": {
+      "SUBPGM-SUCCESS": "Y",
+      "SUBPGM-FAIL-CODE": " ",
+      "SUBPGM-ACCNO": "00000001",
+      "SUBPGM-SORTC": "987654",
+      "SUBPGM-ACT-BAL": "0000001100.00",
+      "SUBPGM-AV-BAL": "0000001100.00"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

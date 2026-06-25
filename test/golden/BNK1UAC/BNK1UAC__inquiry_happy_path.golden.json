@@ -1,0 +1,18 @@
+{
+  "program": "BNK1UAC",
+  "case": "inquiry_happy_path",
+  "commarea_out": {
+    "MESSAGEO": "Please amend fields and hit <pf5> to apply changes",
+    "ACCNO2O": "00000001",
+    "ACTYPEO": "CURRENT ",
+    "INTRTO": "0001.50"
+  },
+  "datastore_after": {
+    "INQACC-COMMAREA-SENT": {
+      "INQACC-COMMAREA-SENT": {
+        "INQACC-ACCNO": "00000001"
+      }
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

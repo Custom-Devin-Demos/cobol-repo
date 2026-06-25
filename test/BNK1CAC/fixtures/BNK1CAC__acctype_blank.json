@@ -1,0 +1,19 @@
+{
+  "program": "BNK1CAC",
+  "case": "acctype_blank",
+  "description": "Input-validation error -> 'Account Type should be ISA,CURRENT,LOAN,SAVING or MORTGAGE'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "0000000001",
+    "ACCTYPI": "________",
+    "INTRTI": "0001.50",
+    "OVERDRI": "0000000000"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

@@ -1,0 +1,15 @@
+{
+  "program": "BNK1CAC",
+  "case": "pf3_return_menu",
+  "description": "PF3 -> RETURN TRANSID('OMEN') back to main menu.",
+  "commarea_in": {
+    "_EIBAID": "DFHPF3"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

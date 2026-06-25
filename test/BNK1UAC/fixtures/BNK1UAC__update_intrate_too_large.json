@@ -1,0 +1,25 @@
+{
+  "program": "BNK1UAC",
+  "case": "update_intrate_too_large",
+  "description": "PF5 validation error -> 'Please supply an interest rate less than 9999.99%'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHPF5",
+    "ACCNOI": "00000001",
+    "ACTYPEI": "CURRENT ",
+    "INTRTI": "10000.00",
+    "OVERDRI": "00000000",
+    "LSTMTDDI": "01",
+    "LSTMTMMI": "01",
+    "LSTMTYYI": "2020",
+    "NSTMTDDI": "01",
+    "NSTMTMMI": "02",
+    "NSTMTYYI": "2020"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

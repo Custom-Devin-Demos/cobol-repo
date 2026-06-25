@@ -1,0 +1,9 @@
+{
+  "program": "BNK1DCS",
+  "case": "update_address_all_spaces",
+  "commarea_out": {
+    "MESSAGEO": "Address must not be all spaces - please reenter"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

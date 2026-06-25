@@ -1,0 +1,18 @@
+{
+  "program": "BNK1CAC",
+  "case": "fail_code_a",
+  "commarea_out": {
+    "MESSAGEO": "Account record creation failed,  account type unsupported."
+  },
+  "datastore_after": {
+    "CREACC-COMMAREA-SENT": {
+      "SUBPGM-EYECATCHER": "ACCT",
+      "SUBPGM-CUSTOMER-NO": "0000000001",
+      "SUBPGM-ACC-TYPE": "CURRENT ",
+      "SUBPGM-INTEREST-RATE": "0001.50",
+      "SUBPGM-OVERDRAFT-LIMIT": "0000000000",
+      "SUBPGM-FAIL-CODE": " "
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

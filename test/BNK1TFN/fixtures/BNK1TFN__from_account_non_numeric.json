@@ -1,0 +1,18 @@
+{
+  "program": "BNK1TFN",
+  "case": "from_account_non_numeric",
+  "description": "Validation error -> 'Please enter a FROM account no'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "FACCNOI": "1234abcd",
+    "TACCNOI": "00000002",
+    "AMTI": "100.00"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

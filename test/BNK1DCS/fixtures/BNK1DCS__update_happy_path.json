@@ -1,0 +1,33 @@
+{
+  "program": "BNK1DCS",
+  "case": "update_happy_path",
+  "description": "Amended data + ENTER; UPDCUST success -> 'was updated successfully'.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNO2I": "0000000001",
+    "CUSTNAMI": "Mr John Q Public",
+    "CUSTAD1I": "2 New Road          ",
+    "CUSTAD2I": "Newtown             ",
+    "CUSTAD3I": "Shire               ",
+    "STUB-UPDCUST": {
+      "COMM-UPD-SUCCESS": "Y",
+      "COMM-UPD-FAIL-CD": " ",
+      "COMM-SCODE": "987654",
+      "COMM-CUSTNO": "0000000001",
+      "COMM-NAME": "Mr John Q Public",
+      "COMM-ADDR": "2 New Road Newtown Shire",
+      "COMM-DOB": "19800510",
+      "COMM-CREDIT-SCORE": "500",
+      "COMM-CS-DAY": "01",
+      "COMM-CS-MONTH": "03",
+      "COMM-CS-YEAR": "2020"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

@@ -1,0 +1,31 @@
+# Declarative characterization-test driver (see doc/SAFETY_NET_CONVENTIONS.md sec 6).
+# Minimal + declarative: the harness session owns the concrete runner.
+program: BNK1CCA
+role: presentation (BMS)
+links_to: INQACCCU
+invocation: Driven by txn OCCA; RECEIVE MAP BNK1ACC/BNK1ACM; validates customer no; EXEC CICS LINK PROGRAM('INQACCCU').
+cases:
+  - case: happy_path
+    fixture: test/BNK1CCA/fixtures/BNK1CCA__happy_path.json
+    golden: test/golden/BNK1CCA/BNK1CCA__happy_path.golden.json
+  - case: invalid_customer_non_numeric
+    fixture: test/BNK1CCA/fixtures/BNK1CCA__invalid_customer_non_numeric.json
+    golden: test/golden/BNK1CCA/BNK1CCA__invalid_customer_non_numeric.golden.json
+  - case: customer_not_found
+    fixture: test/BNK1CCA/fixtures/BNK1CCA__customer_not_found.json
+    golden: test/golden/BNK1CCA/BNK1CCA__customer_not_found.golden.json
+  - case: no_accounts
+    fixture: test/BNK1CCA/fixtures/BNK1CCA__no_accounts.json
+    golden: test/golden/BNK1CCA/BNK1CCA__no_accounts.golden.json
+  - case: error_accessing_accounts
+    fixture: test/BNK1CCA/fixtures/BNK1CCA__error_accessing_accounts.json
+    golden: test/golden/BNK1CCA/BNK1CCA__error_accessing_accounts.golden.json
+  - case: boundary_max_accounts
+    fixture: test/BNK1CCA/fixtures/BNK1CCA__boundary_max_accounts.json
+    golden: test/golden/BNK1CCA/BNK1CCA__boundary_max_accounts.golden.json
+  - case: pf3_return_menu
+    fixture: test/BNK1CCA/fixtures/BNK1CCA__pf3_return_menu.json
+    golden: test/golden/BNK1CCA/BNK1CCA__pf3_return_menu.golden.json
+  - case: invalid_key
+    fixture: test/BNK1CCA/fixtures/BNK1CCA__invalid_key.json
+    golden: test/golden/BNK1CCA/BNK1CCA__invalid_key.golden.json
