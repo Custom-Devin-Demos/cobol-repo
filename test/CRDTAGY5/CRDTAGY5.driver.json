@@ -1,0 +1,33 @@
+{
+  "program": "CRDTAGY5",
+  "invocation": {
+    "kind": "channel/container (async credit-agency stub)",
+    "channel": "CIPCREDCHANN",
+    "container": "CIPE",
+    "transaction": "OCR5",
+    "description": "Driven async by CRECUST via EXEC CICS RUN TRANSID; the program GETs container CIPE on channel CIPCREDCHANN (WS-CONT-IN layout), fills the credit score, and PUTs it back. No COMMAREA, no datastore."
+  },
+  "cases": [
+    {
+      "case": "happy_path",
+      "fixture": "test/CRDTAGY5/fixtures/CRDTAGY5__happy_path.json",
+      "golden": "test/golden/CRDTAGY5/CRDTAGY5__happy_path.golden.json"
+    },
+    {
+      "case": "get_container_fail",
+      "fixture": "test/CRDTAGY5/fixtures/CRDTAGY5__get_container_fail.json",
+      "golden": "test/golden/CRDTAGY5/CRDTAGY5__get_container_fail.golden.json"
+    },
+    {
+      "case": "put_container_fail",
+      "fixture": "test/CRDTAGY5/fixtures/CRDTAGY5__put_container_fail.json",
+      "golden": "test/golden/CRDTAGY5/CRDTAGY5__put_container_fail.golden.json"
+    },
+    {
+      "case": "delay_abend",
+      "fixture": "test/CRDTAGY5/fixtures/CRDTAGY5__delay_abend.json",
+      "golden": "test/golden/CRDTAGY5/CRDTAGY5__delay_abend.golden.json"
+    }
+  ],
+  "notes": "Declarative driver. Concrete runner + container-stub contract owned by the harness session (test/harness/). The harness must support seeded FUNCTION RANDOM (seed=1, EIBTASKN=0000001), no-op DELAY, and injectable GET/PUT/DELAY RESP codes as declared in each fixture's 'harness' block."
+}
