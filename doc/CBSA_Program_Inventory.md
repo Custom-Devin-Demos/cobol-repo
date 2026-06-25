@@ -104,38 +104,61 @@ works on its own branch and produces design docs + characterization tests + gold
 
 ## Coverage matrix
 
-> Filled in by the orchestrator during Step 5 (after integrating child branches). One row per
-> program; each documented branch must map to at least one fixture so safety-net gaps are
-> visible. Until integration, cells read `pending`.
+Built by the orchestrator in Step 5 after integrating all child branches. **Every** base COBOL
+program (29/29) has a design doc (8 mandatory H2 sections per `SAFETY_NET_CONVENTIONS.md` §2), a
+documented branch/decision map, ≥1 characterization fixture per documented branch (1:1 here), and
+exactly one golden master per fixture. Totals: **29 programs, 271 fixtures, 271 golden masters,
+29 declarative drivers.** Every fixture↔golden pair is name-matched (verified) and every golden
+is JSON-valid (verified).
 
-| Program  | Design doc | Branches documented | Fixtures (cases) | Golden masters | Status |
-|----------|-----------|---------------------|------------------|----------------|--------|
-| BNKMENU  | pending | pending | pending | pending | pending |
-| BNK1CAC  | pending | pending | pending | pending | pending |
-| BNK1CCA  | pending | pending | pending | pending | pending |
-| BNK1CCS  | pending | pending | pending | pending | pending |
-| BNK1CRA  | pending | pending | pending | pending | pending |
-| BNK1DAC  | pending | pending | pending | pending | pending |
-| BNK1DCS  | pending | pending | pending | pending | pending |
-| BNK1TFN  | pending | pending | pending | pending | pending |
-| BNK1UAC  | pending | pending | pending | pending | pending |
-| INQACC   | pending | pending | pending | pending | pending |
-| INQCUST  | pending | pending | pending | pending | pending |
-| INQACCCU | pending | pending | pending | pending | pending |
-| CREACC   | pending | pending | pending | pending | pending |
-| CRECUST  | pending | pending | pending | pending | pending |
-| UPDACC   | pending | pending | pending | pending | pending |
-| UPDCUST  | pending | pending | pending | pending | pending |
-| DELACC   | pending | pending | pending | pending | pending |
-| DELCUS   | pending | pending | pending | pending | pending |
-| XFRFUN   | pending | pending | pending | pending | pending |
-| DBCRFUN  | pending | pending | pending | pending | pending |
-| GETSCODE | pending | pending | pending | pending | pending |
-| GETCOMPY | pending | pending | pending | pending | pending |
-| ABNDPROC | pending | pending | pending | pending | pending |
-| BANKDATA | pending | pending | pending | pending | pending |
-| CRDTAGY1 | pending | pending | pending | pending | pending |
-| CRDTAGY2 | pending | pending | pending | pending | pending |
-| CRDTAGY3 | pending | pending | pending | pending | pending |
-| CRDTAGY4 | pending | pending | pending | pending | pending |
-| CRDTAGY5 | pending | pending | pending | pending | pending |
+**Runner** column (per `test/harness/RUNNER_DECISION.md`): the primary runner is IBM **zUnit on
+z/OS** against the live CICS/Db2/VSAM region (faithful execution of the heavy `EXEC CICS`/`EXEC
+SQL`); an off-platform **GnuCOBOL** runner additionally executes the two stateless programs in CI
+today. `replay` runs all fixtures and fails on any diff; programs with no off-platform runner are
+reported `SKIP` (ready to wire to zUnit), never silently passed. Goldens are derived from static
+source analysis and flagged in each file as "to be confirmed against a live region".
+
+Legend — Runner: **GnuCOBOL** = executes off-platform in CI now (PASS); **zUnit** = replayed on
+z/OS (currently `SKIP` off-platform — heavy EXEC CICS/SQL/channel).
+
+| Program  | Group | Design doc | Branches | Fixtures | Goldens | Runner | Status |
+|----------|-------|-----------|----------|----------|---------|--------|--------|
+| BNKMENU  | C8 | `doc/design/BNKMENU.md`  | 14 | 14 | 14 | zUnit | complete |
+| BNK1CAC  | C8 | `doc/design/BNK1CAC.md`  | 25 | 25 | 25 | zUnit | complete |
+| BNK1CCA  | C8 | `doc/design/BNK1CCA.md`  | 8  | 8  | 8  | zUnit | complete |
+| BNK1CCS  | C8 | `doc/design/BNK1CCS.md`  | 21 | 21 | 21 | zUnit | complete |
+| BNK1CRA  | C8 | `doc/design/BNK1CRA.md`  | 15 | 15 | 15 | zUnit | complete |
+| BNK1DAC  | C8 | `doc/design/BNK1DAC.md`  | 11 | 11 | 11 | zUnit | complete |
+| BNK1DCS  | C8 | `doc/design/BNK1DCS.md`  | 19 | 19 | 19 | zUnit | complete |
+| BNK1TFN  | C8 | `doc/design/BNK1TFN.md`  | 15 | 15 | 15 | zUnit | complete |
+| BNK1UAC  | C8 | `doc/design/BNK1UAC.md`  | 17 | 17 | 17 | zUnit | complete |
+| INQACC   | C1 | `doc/design/INQACC.md`   | 8  | 8  | 8  | zUnit | complete |
+| INQCUST  | C3 | `doc/design/INQCUST.md`  | 6  | 6  | 6  | zUnit | complete |
+| INQACCCU | C1 | `doc/design/INQACCCU.md` | 8  | 8  | 8  | zUnit | complete |
+| CREACC   | C2 | `doc/design/CREACC.md`   | 12 | 12 | 12 | zUnit | complete |
+| CRECUST  | C3 | `doc/design/CRECUST.md`  | 18 | 18 | 18 | zUnit | complete |
+| UPDACC   | C1 | `doc/design/UPDACC.md`   | 5  | 5  | 5  | zUnit | complete |
+| UPDCUST  | C3 | `doc/design/UPDCUST.md`  | 8  | 8  | 8  | zUnit | complete |
+| DELACC   | C2 | `doc/design/DELACC.md`   | 6  | 6  | 6  | zUnit | complete |
+| DELCUS   | C4 | `doc/design/DELCUS.md`   | 5  | 5  | 5  | zUnit | complete |
+| XFRFUN   | C4 | `doc/design/XFRFUN.md`   | 9  | 9  | 9  | zUnit | complete |
+| DBCRFUN  | C4 | `doc/design/DBCRFUN.md`  | 10 | 10 | 10 | zUnit | complete |
+| GETSCODE | C5 | `doc/design/GETSCODE.md` | 1  | 1  | 1  | GnuCOBOL | complete (runs in CI) |
+| GETCOMPY | C5 | `doc/design/GETCOMPY.md` | 1  | 1  | 1  | GnuCOBOL | complete (runs in CI) |
+| ABNDPROC | C5 | `doc/design/ABNDPROC.md` | 2  | 2  | 2  | zUnit | complete |
+| BANKDATA | C6 | `doc/design/BANKDATA.md` | 7  | 7  | 7  | zUnit | complete |
+| CRDTAGY1 | C7 | `doc/design/CRDTAGY1.md` | 4  | 4  | 4  | zUnit | complete |
+| CRDTAGY2 | C7 | `doc/design/CRDTAGY2.md` | 4  | 4  | 4  | zUnit | complete |
+| CRDTAGY3 | C7 | `doc/design/CRDTAGY3.md` | 4  | 4  | 4  | zUnit | complete |
+| CRDTAGY4 | C7 | `doc/design/CRDTAGY4.md` | 4  | 4  | 4  | zUnit | complete |
+| CRDTAGY5 | C7 | `doc/design/CRDTAGY5.md` | 4  | 4  | 4  | zUnit | complete |
+| **Total** | — | 29 docs | **271** | **271** | **271** | 2 live + 27 zUnit | **29/29** |
+
+### How to read / maintain this matrix
+- **Branches = Fixtures** for every program: each documented branch in the design doc's
+  "Branch / decision map" is covered by at least one fixture (here exactly one). Adding a new
+  branch to a design doc without a matching fixture is the gap this matrix surfaces.
+- Regenerate the counts after any change with the fixture/golden/branch tallies (see
+  `test/harness/README.md`); the CI `replay` step fails if any fixture lacks its golden.
+- The two `GnuCOBOL` rows actually execute off-platform in CI; the rest are `SKIP` until wired to
+  the z/OS zUnit runner, at which point their goldens are confirmed against the live region.
