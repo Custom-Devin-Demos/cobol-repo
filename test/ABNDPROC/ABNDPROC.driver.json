@@ -1,0 +1,21 @@
+{
+  "program": "ABNDPROC",
+  "source": "src/base/cobol_src/ABNDPROC.cbl",
+  "invocation": "EXEC CICS LINK with COMMAREA copybook src/base/cobol_copy/ABNDINFO.cpy; writes one record to the ABNDFILE VSAM (KSDS) file, key = ABND-VSAM-KEY (12 bytes), record = full ABNDINFO layout (681 bytes).",
+  "commarea_copybook": "src/base/cobol_copy/ABNDINFO.cpy",
+  "datastores": ["ABNDFILE"],
+  "cases": [
+    {
+      "case": "happy_path",
+      "fixture": "test/ABNDPROC/fixtures/ABNDPROC__happy_path.json",
+      "golden": "test/golden/ABNDPROC/ABNDPROC__happy_path.golden.json",
+      "description": "WRITE returns NORMAL; abend record is appended to ABNDFILE."
+    },
+    {
+      "case": "write_failure",
+      "fixture": "test/ABNDPROC/fixtures/ABNDPROC__write_failure.json",
+      "golden": "test/golden/ABNDPROC/ABNDPROC__write_failure.golden.json",
+      "description": "Duplicate VSAM key -> WRITE returns DUPREC; no record written, early RETURN."
+    }
+  ]
+}

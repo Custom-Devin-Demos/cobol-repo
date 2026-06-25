@@ -1,0 +1,16 @@
+{
+  "program": "BNKMENU",
+  "case": "first_entry",
+  "description": "Cold start (EIBCALEN=0): send empty menu map erased, re-drive OMEN. No dispatch.",
+  "commarea_in": {
+    "_EIBCALEN": "0",
+    "_EIBAID": "DFHENTER"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

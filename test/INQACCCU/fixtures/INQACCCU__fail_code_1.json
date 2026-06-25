@@ -1,0 +1,21 @@
+{
+  "program": "INQACCCU",
+  "case": "fail_code_1",
+  "description": "Customer not found: INQCUST returns INQ-SUCCESS != 'Y' (no CUSTOMER row seeded). CUSTOMER-FOUND='N' -> COMM-SUCCESS='N', COMM-FAIL-CODE='1'; returns before touching the cursor.",
+  "commarea_in": {
+    "CUSTOMER-NUMBER": "0000000777",
+    "NUMBER-OF-ACCOUNTS": "00000000"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "eibtrnid": "OCCA"
+  },
+  "datastore_seed": {
+    "CUSTOMER": [],
+    "ACCOUNT": []
+  }
+}

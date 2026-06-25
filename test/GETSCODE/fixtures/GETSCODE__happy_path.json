@@ -1,0 +1,15 @@
+{
+  "program": "GETSCODE",
+  "case": "happy_path",
+  "description": "Returns the hard-coded bank sort code. No inputs are read; output is always the literal 987654.",
+  "commarea_in": {
+    "SORTCODE": "      "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

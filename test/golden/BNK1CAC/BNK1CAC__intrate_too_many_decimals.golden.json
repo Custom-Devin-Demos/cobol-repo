@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CAC",
+  "case": "intrate_too_many_decimals",
+  "commarea_out": {
+    "MESSAGEO": "Only up to two decimal places are supported"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

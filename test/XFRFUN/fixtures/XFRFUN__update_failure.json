@@ -1,0 +1,67 @@
+{
+  "program": "XFRFUN",
+  "case": "update_failure",
+  "description": "Both accounts exist, but a forced SQL error is injected on the FROM ACCOUNT UPDATE (account 00000001). The SELECT succeeds; the UPDATE returns a non-zero, non-+100 SQLCODE so COMM-FAIL-CODE='3'. Because the code is not '1', UAD010 issues EXEC CICS ABEND ABCODE('FROM'); the UOW is backed out and no datastore changes.",
+  "commarea_in": {
+    "COMM-FACCNO": "00000001",
+    "COMM-FSCODE": "987654",
+    "COMM-TACCNO": "00000002",
+    "COMM-TSCODE": "987654",
+    "COMM-AMT": "+0000000050.00",
+    "COMM-FAVBAL": "+0000000000.00",
+    "COMM-FACTBAL": "+0000000000.00",
+    "COMM-TAVBAL": "+0000000000.00",
+    "COMM-TACTBAL": "+0000000000.00",
+    "COMM-FAIL-CODE": " ",
+    "COMM-SUCCESS": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "random_seed": 1,
+    "force_sql_error": [
+      {
+        "program": "XFRFUN",
+        "datastore": "ACCOUNT",
+        "operation": "UPDATE",
+        "when": { "account_number": "00000001" },
+        "sqlcode": -911
+      }
+    ]
+  },
+  "datastore_seed": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000500.00",
+        "actual_balance": "+0000000500.00"
+      },
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000002000",
+        "sortcode": "987654",
+        "number": "00000002",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000100.00",
+        "actual_balance": "+0000000100.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

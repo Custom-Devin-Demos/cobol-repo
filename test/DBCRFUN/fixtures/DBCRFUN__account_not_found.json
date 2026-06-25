@@ -1,0 +1,47 @@
+{
+  "program": "DBCRFUN",
+  "case": "account_not_found",
+  "description": "Account 00000099 does not exist. The ACCOUNT SELECT returns SQLCODE +100, so COMM-FAIL-CODE='1' and the program exits before any UPDATE or PROCTRAN INSERT. No datastore change.",
+  "commarea_in": {
+    "COMM-ACCNO": "00000099",
+    "COMM-AMT": "+0000000100.00",
+    "COMM-SORTC": "987654",
+    "COMM-AV-BAL": "+0000000000.00",
+    "COMM-ACT-BAL": "+0000000000.00",
+    "COMM-ORIGIN": {
+      "COMM-APPLID": "CICSTEST",
+      "COMM-USERID": "USER0001",
+      "COMM-FACILITY-NAME": "PAYMENT ",
+      "COMM-NETWRK-ID": "        ",
+      "COMM-FACILTYPE": 496
+    },
+    "COMM-SUCCESS": " ",
+    "COMM-FAIL-CODE": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "random_seed": 1
+  },
+  "datastore_seed": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000500.00",
+        "actual_balance": "+0000000500.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

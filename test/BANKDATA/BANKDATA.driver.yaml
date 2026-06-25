@@ -1,0 +1,44 @@
+# Declarative characterization-test driver for BANKDATA.
+# Minimal + declarative: the concrete runner is owned by the harness session
+# (see test/harness/). This file only lists the program under test, how it is
+# invoked, and the fixture -> golden pairs.
+program: BANKDATA
+kind: batch            # JCL-driven, not a CICS transaction
+invocation:
+  # BANKDATA has no COMMAREA. It is invoked as a batch program with a JCL PARM
+  # (see etc/install/base/installjcl/BANKDATA.jcl). The harness supplies the PARM
+  # from each fixture's commarea_in.PARM-BUFFER and seeds/observes the datastores.
+  parm_source: commarea_in.PARM-BUFFER
+  parm_format: "START-KEY,END-KEY,STEP-KEY,RANDOM-SEED"
+  commarea_copybook: null
+  datastores:
+    - { name: CUSTOMER, type: VSAM, access: "W" }
+    - { name: ACCOUNT, type: DB2, access: "D,W" }
+    - { name: CONTROL, type: DB2, access: "D,W" }
+injection_defaults:
+  clock: "2020-01-01T00:00:00Z"
+  random_seed: 1
+  function_random_constant: 0.5   # per-fixture override allowed (see injections)
+  sortcode: "987654"
+cases:
+  - case: happy_path
+    fixture: fixtures/BANKDATA__happy_path.json
+    golden: ../golden/BANKDATA/BANKDATA__happy_path.golden.json
+  - case: boundary_step_skip
+    fixture: fixtures/BANKDATA__boundary_step_skip.json
+    golden: ../golden/BANKDATA/BANKDATA__boundary_step_skip.golden.json
+  - case: reset_delete_existing
+    fixture: fixtures/BANKDATA__reset_delete_existing.json
+    golden: ../golden/BANKDATA/BANKDATA__reset_delete_existing.golden.json
+  - case: loan_negative_balance
+    fixture: fixtures/BANKDATA__loan_negative_balance.json
+    golden: ../golden/BANKDATA/BANKDATA__loan_negative_balance.golden.json
+  - case: fail_end_lt_start
+    fixture: fixtures/BANKDATA__fail_end_lt_start.json
+    golden: ../golden/BANKDATA/BANKDATA__fail_end_lt_start.golden.json
+  - case: fail_zero_step
+    fixture: fixtures/BANKDATA__fail_zero_step.json
+    golden: ../golden/BANKDATA/BANKDATA__fail_zero_step.golden.json
+  - case: fail_vsam_open
+    fixture: fixtures/BANKDATA__fail_vsam_open.json
+    golden: ../golden/BANKDATA/BANKDATA__fail_vsam_open.golden.json

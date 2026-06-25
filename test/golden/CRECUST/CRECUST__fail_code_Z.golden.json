@@ -1,0 +1,31 @@
+{
+  "program": "CRECUST",
+  "case": "fail_code_Z",
+  "commarea_out": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-SORTCODE": "000000",
+    "COMM-NUMBER": "0000000000",
+    "COMM-NAME": "Mr Bob Newman                                               ",
+    "COMM-ADDRESS": "5 Market Square, Riverside                                                                                                                                      ",
+    "COMM-DATE-OF-BIRTH": "31021990",
+    "COMM-CREDIT-SCORE": "500",
+    "COMM-CS-REVIEW-DATE": "02012020",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "Z"
+  },
+  "datastore_after": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-CONTROL-EYECATCHER": "CTRL",
+        "CUSTOMER-CONTROL-SORTCODE": "000000",
+        "CUSTOMER-CONTROL-NUMBER": "9999999999",
+        "NUMBER-OF-CUSTOMERS": "0000000009",
+        "LAST-CUSTOMER-NUMBER": "0000000009",
+        "CUSTOMER-CONTROL-SUCCESS-FLAG": "Y",
+        "CUSTOMER-CONTROL-FAIL-CODE": " "
+      }
+    ],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. CEEDAYS rejects 1990-02-31 -> fail code Z; no customer/PROCTRAN written."
+}

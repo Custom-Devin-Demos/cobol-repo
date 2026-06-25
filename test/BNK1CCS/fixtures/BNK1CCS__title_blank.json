@@ -1,0 +1,26 @@
+{
+  "program": "BNK1CCS",
+  "case": "title_blank",
+  "description": "Validation error -> 'Valid titles are: Mr,Mrs,Miss,Ms,Dr,Professor,Drs,Lord,Sir,Lady'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNO2I": "",
+    "CUSTTITI": "          ",
+    "CHRISTNI": "John                ",
+    "CUSTINSI": "Q         ",
+    "CUSTSNI": "Public              ",
+    "CUSTAD1I": "1 High Street       ",
+    "CUSTAD2I": "Anytown             ",
+    "CUSTAD3I": "County              ",
+    "DOBDDI": "10",
+    "DOBMMI": "05",
+    "DOBYYI": "1980"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

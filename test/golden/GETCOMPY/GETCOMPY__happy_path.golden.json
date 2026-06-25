@@ -1,0 +1,9 @@
+{
+  "program": "GETCOMPY",
+  "case": "happy_path",
+  "commarea_out": {
+    "COMPANY-NAME": "CICS Bank Sample Application            "
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. GETCOMPY moves the 28-character literal 'CICS Bank Sample Application' into the X(40) COMMAREA field COMPANY-NAME, left-justified and right space-padded to 40 characters (12 trailing spaces), then EXEC CICS RETURN. No datastore is touched and no nondeterminism is present."
+}

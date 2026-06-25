@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CCS",
+  "case": "title_invalid",
+  "commarea_out": {
+    "MESSAGEO": "Valid titles are: Mr,Mrs,Miss,Ms,Dr,Drs,Professor,Lord,Sir,Lady"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

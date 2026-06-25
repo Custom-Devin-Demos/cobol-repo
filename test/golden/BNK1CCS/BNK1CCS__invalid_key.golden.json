@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CCS",
+  "case": "invalid_key",
+  "commarea_out": {
+    "MESSAGEO": "Invalid key pressed."
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

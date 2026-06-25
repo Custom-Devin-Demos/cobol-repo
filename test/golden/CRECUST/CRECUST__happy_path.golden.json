@@ -1,0 +1,53 @@
+{
+  "program": "CRECUST",
+  "case": "happy_path",
+  "commarea_out": {
+    "COMM-EYECATCHER": "CUST",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "0000000010",
+    "COMM-NAME": "Mr Bob Newman                                               ",
+    "COMM-ADDRESS": "5 Market Square, Riverside                                                                                                                                      ",
+    "COMM-DATE-OF-BIRTH": "15071985",
+    "COMM-CREDIT-SCORE": "500",
+    "COMM-CS-REVIEW-DATE": "02012020",
+    "COMM-SUCCESS": "Y",
+    "COMM-FAIL-CODE": " "
+  },
+  "datastore_after": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-CONTROL-EYECATCHER": "CTRL",
+        "CUSTOMER-CONTROL-SORTCODE": "000000",
+        "CUSTOMER-CONTROL-NUMBER": "9999999999",
+        "NUMBER-OF-CUSTOMERS": "0000000010",
+        "LAST-CUSTOMER-NUMBER": "0000000010",
+        "CUSTOMER-CONTROL-SUCCESS-FLAG": "Y",
+        "CUSTOMER-CONTROL-FAIL-CODE": " "
+      },
+      {
+        "CUSTOMER-EYECATCHER": "CUST",
+        "CUSTOMER-SORTCODE": "987654",
+        "CUSTOMER-NUMBER": "0000000010",
+        "CUSTOMER-NAME": "Mr Bob Newman                                               ",
+        "CUSTOMER-ADDRESS": "5 Market Square, Riverside                                                                                                                                      ",
+        "CUSTOMER-DATE-OF-BIRTH": "15071985",
+        "CUSTOMER-CREDIT-SCORE": "500",
+        "CUSTOMER-CS-REVIEW-DATE": "02012020"
+      }
+    ],
+    "PROCTRAN": [
+      {
+        "PROCTRAN_EYECATCHER": "PRTR",
+        "PROCTRAN_SORTCODE": "987654",
+        "PROCTRAN_NUMBER": "00000000",
+        "PROCTRAN_DATE": "01.01.20",
+        "PROCTRAN_TIME": "000000",
+        "PROCTRAN_REF": "000000000001",
+        "PROCTRAN_TYPE": "OCC",
+        "PROCTRAN_DESC": "9876540000000010Mr Bob Newman 15/07/1985",
+        "PROCTRAN_AMOUNT": "0000000000.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Next customer number from the control record (seed LAST=0000000009) is 0000000010. Credit score is the stubbed average (500). The credit-score review date is today + ((21-1)*RANDOM(seed=1))+1 days; the offset is the harness's seeded RANDOM(1) draw (recorded here as +1 day = 02012020) and must be confirmed against a live region. PROCTRAN_DATE is the left 8 chars of the X(10) host value '01.01.2020' into the CHAR(8) column."
+}

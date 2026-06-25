@@ -1,0 +1,37 @@
+{
+  "program": "ABNDPROC",
+  "case": "write_failure",
+  "commarea_out": {
+    "ABND-UTIME-KEY": "000000000000000",
+    "ABND-TASKNO-KEY": "0001",
+    "ABND-APPLID": "CICSTEST",
+    "ABND-TRANID": "OCRA",
+    "ABND-DATE": "01.01.2020",
+    "ABND-TIME": "00:00:00",
+    "ABND-CODE": "HWPT",
+    "ABND-PROGRAM": "CREACC  ",
+    "ABND-RESPCODE": "+00000000",
+    "ABND-RESP2CODE": "+00000000",
+    "ABND-SQLCODE": "-00000803",
+    "ABND-FREEFORM": "WPD010  - PROCTRAN DB2 INSERT issue. EIBRESP=+00000000 RESP2=+00000000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  "
+  },
+  "datastore_after": {
+    "ABNDFILE": [
+      {
+        "ABND-UTIME-KEY": "000000000000000",
+        "ABND-TASKNO-KEY": "0001",
+        "ABND-APPLID": "CICSTEST",
+        "ABND-TRANID": "OHEL",
+        "ABND-DATE": "01.01.2020",
+        "ABND-TIME": "00:00:00",
+        "ABND-CODE": "AEXY",
+        "ABND-PROGRAM": "BNKMENU ",
+        "ABND-RESPCODE": "+00000000",
+        "ABND-RESP2CODE": "+00000000",
+        "ABND-SQLCODE": "+00000000",
+        "ABND-FREEFORM": "Pre-existing abend record occupying the same VSAM key.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  "
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The seeded ABNDFILE row shares the RIDFLD key (ABND-UTIME-KEY + ABND-TASKNO-KEY) with the COMMAREA, so EXEC CICS WRITE returns DUPREC; WS-CICS-RESP NOT= DFHRESP(NORMAL) takes the early EXEC CICS RETURN. No record is written, so ABNDFILE is unchanged (the pre-existing row only). ABNDPROC sets no COMMAREA fail code, so commarea_out == commarea_in."
+}

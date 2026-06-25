@@ -1,0 +1,42 @@
+{
+  "program": "DELACC",
+  "case": "fail_code_3_delete_failure",
+  "commarea_out": {
+    "DELACC-EYE": "ACCT",
+    "DELACC-CUSTNO": "0000000001",
+    "DELACC-SCODE": "987654",
+    "DELACC-ACCNO": "00000101",
+    "DELACC-ACC-TYPE": "CURRENT ",
+    "DELACC-INT-RATE": "0001.50",
+    "DELACC-OPENED": "01012020",
+    "DELACC-OVERDRAFT": "00000500",
+    "DELACC-LAST-STMT-DT": "01012020",
+    "DELACC-NEXT-STMT-DT": "31012020",
+    "DELACC-AVAIL-BAL": "0000001000.00",
+    "DELACC-ACTUAL-BAL": "0000001000.00",
+    "DELACC-SUCCESS": " ",
+    "DELACC-FAIL-CD": " ",
+    "DELACC-DEL-SUCCESS": "N",
+    "DELACC-DEL-FAIL-CD": "3"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000101",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "0001.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2020-01-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-31",
+        "ACCOUNT_AVAILABLE_BALANCE": "0000001000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "0000001000.00"
+      }
+    ],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The read populates the DELACC-* output fields, then DELETE fails (SQLCODE != 0) -> DEL-SUCCESS='N', DEL-FAIL-CD='3'. Because DEL-SUCCESS != 'Y', WRITE-PROCTRAN is skipped, and the failing DELETE leaves the ACCOUNT row in place. DELACC-SUCCESS is set to a space by DEL-ACCOUNT-DB2."
+}

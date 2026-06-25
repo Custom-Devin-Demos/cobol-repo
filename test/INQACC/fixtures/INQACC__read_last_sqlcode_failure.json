@@ -1,0 +1,22 @@
+{
+  "program": "INQACC",
+  "case": "read_last_sqlcode_failure",
+  "description": "INQACC-ACCNO=99999999 (READ-ACCOUNT-LAST) but ACCOUNT is empty for the sort code, so the single SELECT returns SQLCODE +100 (non-zero). GET-LAST-ACCOUNT-DB2 links ABNDPROC then EXEC CICS ABEND ABCODE('HNCS'). No SQLCODE injection needed.",
+  "commarea_in": {
+    "INQACC-ACCNO": "99999999",
+    "INQACC-SCODE": "987654",
+    "INQACC-SUCCESS": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "eibtrnid": "ODAC"
+  },
+  "datastore_seed": {
+    "ACCOUNT": [],
+    "ABNDFILE": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "program": "CREACC",
+  "case": "boundary_max_account_number",
+  "description": "CONTROL 987654-ACCOUNT-LAST seeded at 99999998 so the allocated account number is the 8-digit maximum 99999999.",
+  "commarea_in": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000000",
+    "COMM-ACC-TYPE": "LOAN    ",
+    "COMM-INT-RT": "0005.00",
+    "COMM-OVERDR-LIM": "00001000",
+    "COMM-AVAIL-BAL": "0000000000.00",
+    "COMM-ACT-BAL": "0000000000.00",
+    "COMM-SUCCESS": " ",
+    "COMM-FAIL-CODE": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "linked_program_stubs": {
+    "INQCUST": { "INQCUST-INQ-SUCCESS": "Y" },
+    "INQACCCU": { "COMM-SUCCESS": "Y", "NUMBER-OF-ACCOUNTS": "9" }
+  },
+  "datastore_seed": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "99999998", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "9", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [],
+    "PROCTRAN": []
+  }
+}

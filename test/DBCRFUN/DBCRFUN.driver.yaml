@@ -1,0 +1,48 @@
+# Declarative characterization-test driver for DBCRFUN.
+# The concrete runner is owned by the harness session (test/harness/). This file
+# only declares the program under test, how it is invoked, and the fixture ->
+# golden pairs so it can be wired up trivially once the runner lands.
+program: DBCRFUN
+design_doc: doc/design/DBCRFUN.md
+invocation:
+  type: commarea
+  commarea_copybook: src/base/cobol_copy/PAYDBCR.cpy
+  description: >
+    EXEC CICS LINK PROGRAM(DBCRFUN) with the PAYDBCR COMMAREA (note the copybook
+    name differs from the program name). The single ACCOUNT row is SELECTed then
+    UPDATEd in Db2 and, on success, one PROCTRAN row is INSERTed (Db2). COMM-AMT
+    sign selects debit/credit; COMM-FACILTYPE=496 selects payment vs teller.
+datastores:
+  - ACCOUNT
+  - PROCTRAN
+cases:
+  - case: credit_teller
+    fixture: test/DBCRFUN/fixtures/DBCRFUN__credit_teller.json
+    golden: test/golden/DBCRFUN/DBCRFUN__credit_teller.golden.json
+  - case: credit_payment
+    fixture: test/DBCRFUN/fixtures/DBCRFUN__credit_payment.json
+    golden: test/golden/DBCRFUN/DBCRFUN__credit_payment.golden.json
+  - case: debit_payment
+    fixture: test/DBCRFUN/fixtures/DBCRFUN__debit_payment.json
+    golden: test/golden/DBCRFUN/DBCRFUN__debit_payment.golden.json
+  - case: debit_teller_no_funds_check
+    fixture: test/DBCRFUN/fixtures/DBCRFUN__debit_teller_no_funds_check.json
+    golden: test/golden/DBCRFUN/DBCRFUN__debit_teller_no_funds_check.golden.json
+  - case: account_not_found
+    fixture: test/DBCRFUN/fixtures/DBCRFUN__account_not_found.json
+    golden: test/golden/DBCRFUN/DBCRFUN__account_not_found.golden.json
+  - case: insufficient_funds
+    fixture: test/DBCRFUN/fixtures/DBCRFUN__insufficient_funds.json
+    golden: test/golden/DBCRFUN/DBCRFUN__insufficient_funds.golden.json
+  - case: mortgage_loan_payment_restricted
+    fixture: test/DBCRFUN/fixtures/DBCRFUN__mortgage_loan_payment_restricted.json
+    golden: test/golden/DBCRFUN/DBCRFUN__mortgage_loan_payment_restricted.golden.json
+  - case: update_failure
+    fixture: test/DBCRFUN/fixtures/DBCRFUN__update_failure.json
+    golden: test/golden/DBCRFUN/DBCRFUN__update_failure.golden.json
+  - case: proctran_insert_failure
+    fixture: test/DBCRFUN/fixtures/DBCRFUN__proctran_insert_failure.json
+    golden: test/golden/DBCRFUN/DBCRFUN__proctran_insert_failure.golden.json
+  - case: boundary_exact_zero_debit
+    fixture: test/DBCRFUN/fixtures/DBCRFUN__boundary_exact_zero_debit.json
+    golden: test/golden/DBCRFUN/DBCRFUN__boundary_exact_zero_debit.golden.json

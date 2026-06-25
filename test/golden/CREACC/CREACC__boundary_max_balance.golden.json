@@ -1,0 +1,56 @@
+{
+  "program": "CREACC",
+  "case": "boundary_max_balance",
+  "commarea_out": {
+    "COMM-EYECATCHER": "ACCT",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000101",
+    "COMM-ACC-TYPE": "SAVING  ",
+    "COMM-INT-RT": "0012.34",
+    "COMM-OPENED": "01012020",
+    "COMM-OVERDR-LIM": "00000000",
+    "COMM-LAST-STMT-DT": "01012020",
+    "COMM-NEXT-STMT-DT": "31012020",
+    "COMM-AVAIL-BAL": "9999999999.99",
+    "COMM-ACT-BAL": "9999999999.99",
+    "COMM-SUCCESS": "Y",
+    "COMM-FAIL-CODE": " "
+  },
+  "datastore_after": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "101", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "6", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000101",
+        "ACCOUNT_TYPE": "SAVING  ",
+        "ACCOUNT_INTEREST_RATE": "0012.34",
+        "ACCOUNT_OPENED": "01.01.2020",
+        "ACCOUNT_OVERDRAFT_LIMIT": "0",
+        "ACCOUNT_LAST_STATEMENT": "01.01.2020",
+        "ACCOUNT_NEXT_STATEMENT": "31.01.2020",
+        "ACCOUNT_AVAILABLE_BALANCE": "9999999999.99",
+        "ACCOUNT_ACTUAL_BALANCE": "9999999999.99"
+      }
+    ],
+    "PROCTRAN": [
+      {
+        "PROCTRAN_EYECATCHER": "PRTR",
+        "PROCTRAN_SORTCODE": "987654",
+        "PROCTRAN_NUMBER": "00000101",
+        "PROCTRAN_DATE": "01.01.2020",
+        "PROCTRAN_TIME": "000000",
+        "PROCTRAN_REF": "000000000001",
+        "PROCTRAN_TYPE": "OCA",
+        "PROCTRAN_DESC": "0000000001SAVING  0101202031012020      ",
+        "PROCTRAN_AMOUNT": "0000000000.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Same allocation as happy_path (account 101); balances at max S9(10)V99. PROCTRAN_AMOUNT is always 0 for CREACC regardless of opening balance."
+}

@@ -1,0 +1,40 @@
+# Declarative characterization-test driver (see doc/SAFETY_NET_CONVENTIONS.md sec 6).
+# Minimal + declarative: the harness session owns the concrete runner.
+program: BNK1DAC
+role: presentation (BMS)
+links_to: INQACC
+invocation: Driven by txn ODAC; RECEIVE MAP BNK1DA/BNK1DAM; ENTER -> LINK INQACC (inquiry); PF5 -> LINK DELACC (delete).
+cases:
+  - case: inquiry_happy_path
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__inquiry_happy_path.json
+    golden: test/golden/BNK1DAC/BNK1DAC__inquiry_happy_path.golden.json
+  - case: inquiry_account_not_found
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__inquiry_account_not_found.json
+    golden: test/golden/BNK1DAC/BNK1DAC__inquiry_account_not_found.golden.json
+  - case: validation_blank_account
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__validation_blank_account.json
+    golden: test/golden/BNK1DAC/BNK1DAC__validation_blank_account.golden.json
+  - case: validation_non_numeric_account
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__validation_non_numeric_account.json
+    golden: test/golden/BNK1DAC/BNK1DAC__validation_non_numeric_account.golden.json
+  - case: delete_happy_path
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__delete_happy_path.json
+    golden: test/golden/BNK1DAC/BNK1DAC__delete_happy_path.golden.json
+  - case: delete_fail_code_1
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__delete_fail_code_1.json
+    golden: test/golden/BNK1DAC/BNK1DAC__delete_fail_code_1.golden.json
+  - case: delete_fail_code_2
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__delete_fail_code_2.json
+    golden: test/golden/BNK1DAC/BNK1DAC__delete_fail_code_2.golden.json
+  - case: delete_fail_code_3
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__delete_fail_code_3.json
+    golden: test/golden/BNK1DAC/BNK1DAC__delete_fail_code_3.golden.json
+  - case: delete_fail_other
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__delete_fail_other.json
+    golden: test/golden/BNK1DAC/BNK1DAC__delete_fail_other.golden.json
+  - case: pf3_return_menu
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__pf3_return_menu.json
+    golden: test/golden/BNK1DAC/BNK1DAC__pf3_return_menu.golden.json
+  - case: invalid_key
+    fixture: test/BNK1DAC/fixtures/BNK1DAC__invalid_key.json
+    golden: test/golden/BNK1DAC/BNK1DAC__invalid_key.golden.json

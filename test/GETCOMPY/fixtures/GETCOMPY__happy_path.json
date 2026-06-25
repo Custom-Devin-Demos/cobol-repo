@@ -1,0 +1,15 @@
+{
+  "program": "GETCOMPY",
+  "case": "happy_path",
+  "description": "Returns the hard-coded company name. No inputs are read; output is always 'CICS Bank Sample Application'.",
+  "commarea_in": {
+    "COMPANY-NAME": "                                        "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

@@ -1,0 +1,39 @@
+{
+  "program": "DELACC",
+  "case": "abend_hwpt_proctran_insert_failure",
+  "abend": {
+    "abcode": "HWPT",
+    "linked_program": "ABNDPROC",
+    "raised_from": "WRITE-PROCTRAN-DB2"
+  },
+  "commarea_out": {
+    "//": "Program ABENDs; the COMMAREA is not returned normally to the caller. State at the point of abend shown for reference (read populated the account fields; DEL-SUCCESS was 'Y' before the abend).",
+    "DELACC-EYE": "ACCT",
+    "DELACC-CUSTNO": "0000000001",
+    "DELACC-SCODE": "987654",
+    "DELACC-ACCNO": "00000101",
+    "DELACC-ACC-TYPE": "CURRENT ",
+    "DELACC-DEL-SUCCESS": "Y",
+    "DELACC-DEL-FAIL-CD": " "
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000101",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "0001.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2020-01-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-31",
+        "ACCOUNT_AVAILABLE_BALANCE": "0000001000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "0000001000.00"
+      }
+    ],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The DELETE succeeded in-flight (DEL-SUCCESS='Y') but the PROCTRAN INSERT fails; DELACC LINKs ABNDPROC then EXEC CICS ABEND ABCODE('HWPT'). The abend rolls the whole UOW back, so the ACCOUNT row reappears (DELETE undone) and no PROCTRAN row is committed. COMMAREA is not delivered on abend."
+}

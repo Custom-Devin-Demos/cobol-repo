@@ -1,0 +1,12 @@
+{
+  "program": "GETCOMPY",
+  "case": "happy_path",
+  "description": "Harness self-test: GETCOMPY returns the hard-coded company name. No inputs, no datastore.",
+  "commarea_in": {},
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001"
+  },
+  "datastore_seed": {}
+}

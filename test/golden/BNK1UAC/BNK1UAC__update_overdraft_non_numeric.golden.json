@@ -1,0 +1,9 @@
+{
+  "program": "BNK1UAC",
+  "case": "update_overdraft_non_numeric",
+  "commarea_out": {
+    "MESSAGEO": "Overdraft must be numeric. Correct and press PF5."
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

@@ -1,0 +1,34 @@
+{
+  "program": "CRDTAGY2",
+  "case": "happy_path",
+  "description": "Input container present on the channel; program delays (no-op), GETs the container, computes a credit score, PUTs it back, and RETURNs normally.",
+  "channel": "CIPCREDCHANN",
+  "container": "CIPB",
+  "commarea_in": {
+    "WS-CONT-IN-EYECATCHER": "CUST",
+    "WS-CONT-IN-SORTCODE": "987654",
+    "WS-CONT-IN-NUMBER": "0000000001",
+    "WS-CONT-IN-NAME": "JOHN DOE                                                    ",
+    "WS-CONT-IN-ADDRESS": "1 HIGH STREET, ANYTOWN                                                                                                                                          ",
+    "WS-CONT-IN-DATE-OF-BIRTH": "01011990",
+    "WS-CONT-IN-CREDIT-SCORE": "000",
+    "WS-CONT-IN-CS-REVIEW-DATE": "00000000",
+    "WS-CONT-IN-SUCCESS": " ",
+    "WS-CONT-IN-FAIL-CODE": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "delay": "no-op (zero wait)",
+    "applid": "CICSTEST",
+    "credit_score_fixed": 500
+  },
+  "harness": {
+    "get_container_resp": "NORMAL",
+    "put_container_resp": "NORMAL",
+    "delay_resp": "NORMAL",
+    "container_length": 261
+  },
+  "datastore_seed": {}
+}

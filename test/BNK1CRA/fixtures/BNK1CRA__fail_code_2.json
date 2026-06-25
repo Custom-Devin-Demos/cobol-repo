@@ -1,0 +1,26 @@
+{
+  "program": "BNK1CRA",
+  "case": "fail_code_2",
+  "description": "DBCRFUN returns SUCCESS='N' FAIL-CODE='2' -> error.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "ACCNOI": "00000001",
+    "SIGNI": "+",
+    "AMTI": "100.00",
+    "STUB-DBCRFUN": {
+      "SUBPGM-SUCCESS": "N",
+      "SUBPGM-FAIL-CODE": "2",
+      "SUBPGM-SORTC": "987654",
+      "SUBPGM-ACCNO": "00000001",
+      "SUBPGM-ACT-BAL": "0000001000.00",
+      "SUBPGM-AV-BAL": "0000001000.00"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

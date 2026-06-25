@@ -1,0 +1,20 @@
+{
+  "program": "BANKDATA",
+  "case": "loan_negative_balance",
+  "description": "Per-fixture RANDOM override (constant 0.9) so NO-OF-ACCOUNTS reaches 4 and the 4th account is type LOAN, exercising the IF LOAN/MORTGAGE negate-balance branch. Single customer, empty datastores.",
+  "commarea_in": {
+    "PARM-BUFFER": "1,1,1,1"
+  },
+  "injections": {
+    "//": "Override of the standard 0.5 stub: deterministic FUNCTION RANDOM returns constant 0.9 so accounts-per-customer = (4*0.9)+1 truncated = 4.",
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "function_random_constant": 0.9,
+    "sortcode": "987654"
+  },
+  "datastore_seed": {
+    "CUSTOMER": [],
+    "ACCOUNT": [],
+    "CONTROL": []
+  }
+}

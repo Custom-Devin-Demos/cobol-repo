@@ -1,0 +1,19 @@
+{
+  "program": "BNK1CRA",
+  "case": "happy_path",
+  "commarea_out": {
+    "MESSAGEO": "Amount successfully applied to the account.",
+    "ACCNOO": "00000001",
+    "SORTCO": "987654",
+    "ACTBALO": "0000001100.00",
+    "AVBALO": "0000001100.00"
+  },
+  "datastore_after": {
+    "DBCRFUN-COMMAREA-SENT": {
+      "SUBPGM-ACCNO": "00000001",
+      "SUBPGM-AMT": "+0000000100.00",
+      "SUBPGM-APPLID": "CICSTEST"
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

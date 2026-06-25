@@ -1,0 +1,38 @@
+{
+  "program": "INQCUST",
+  "case": "random_customer",
+  "description": "Customer number 0000000000 requests a random existing customer. Seed holds exactly one customer (0000000001) so ((highest-1)*RANDOM)+1 collapses to 1 regardless of the seeded RANDOM draw.",
+  "commarea_in": {
+    "INQCUST-EYE": "    ",
+    "INQCUST-SCODE": "987654",
+    "INQCUST-CUSTNO": "0000000000",
+    "INQCUST-NAME": "                                                            ",
+    "INQCUST-ADDR": "                                                                                                                                                                ",
+    "INQCUST-DOB": "00000000",
+    "INQCUST-CREDIT-SCORE": "000",
+    "INQCUST-CS-REVIEW-DT": "00000000",
+    "INQCUST-INQ-SUCCESS": " ",
+    "INQCUST-INQ-FAIL-CD": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "delay": "no-op"
+  },
+  "datastore_seed": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-EYECATCHER": "CUST",
+        "CUSTOMER-SORTCODE": "987654",
+        "CUSTOMER-NUMBER": "0000000001",
+        "CUSTOMER-NAME": "Dr Emma Stone                                               ",
+        "CUSTOMER-ADDRESS": "1 First Street, Capital City                                                                                                                                    ",
+        "CUSTOMER-DATE-OF-BIRTH": "20121990",
+        "CUSTOMER-CREDIT-SCORE": "700",
+        "CUSTOMER-CS-REVIEW-DATE": "01012020"
+      }
+    ]
+  }
+}

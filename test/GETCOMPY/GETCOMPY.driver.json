@@ -1,0 +1,14 @@
+{
+  "program": "GETCOMPY",
+  "source": "src/base/cobol_src/GETCOMPY.cbl",
+  "invocation": "EXEC CICS LINK with COMMAREA copybook src/base/cobol_copy/GETCOMPY.cpy; no transaction id, no datastore.",
+  "commarea_copybook": "src/base/cobol_copy/GETCOMPY.cpy",
+  "cases": [
+    {
+      "case": "happy_path",
+      "fixture": "test/GETCOMPY/fixtures/GETCOMPY__happy_path.json",
+      "golden": "test/golden/GETCOMPY/GETCOMPY__happy_path.golden.json",
+      "description": "Returns the fixed company name 'CICS Bank Sample Application'."
+    }
+  ]
+}

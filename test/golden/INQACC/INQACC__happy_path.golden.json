@@ -1,0 +1,38 @@
+{
+  "program": "INQACC",
+  "case": "happy_path",
+  "commarea_out": {
+    "INQACC-EYE": "ACCT",
+    "INQACC-CUSTNO": "0000000001",
+    "INQACC-SCODE": "987654",
+    "INQACC-ACCNO": "00000001",
+    "INQACC-ACC-TYPE": "CURRENT ",
+    "INQACC-INT-RATE": "0001.50",
+    "INQACC-OPENED": "01012020",
+    "INQACC-OVERDRAFT": "00000500",
+    "INQACC-LAST-STMT-DT": "01122019",
+    "INQACC-NEXT-STMT-DT": "01012020",
+    "INQACC-AVAIL-BAL": "0000001000.00",
+    "INQACC-ACTUAL-BAL": "0000001000.00",
+    "INQACC-SUCCESS": "Y"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "1.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Read-only path; ACCOUNT unchanged. Dates returned as DDMMYYYY (opened 2020-01-01 -> 01012020). INT-RATE 9(4)V99, balances S9(10)V99 shown with implied decimal and leading zeros."
+}

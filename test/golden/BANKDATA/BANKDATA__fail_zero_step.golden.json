@@ -1,0 +1,14 @@
+{
+  "program": "BANKDATA",
+  "case": "fail_zero_step",
+  "commarea_out": {
+    "RETURN-CODE": "12",
+    "DISPLAY": "Gap between customers cannot be zero"
+  },
+  "datastore_after": {
+    "CUSTOMER": [],
+    "ACCOUNT": [],
+    "CONTROL": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. PARM '1,10,0,1': STEP-KEY = 0 triggers the second validation in A010 -> MOVE 12 TO RETURN-CODE, DISPLAY message, GOBACK. Reached before DELETE-DB2-ROWS and the VSAM OPEN, so all datastores are unchanged."
+}

@@ -1,0 +1,15 @@
+{
+  "program": "BNK1CAC",
+  "case": "invalid_key",
+  "description": "Unmapped key -> 'Invalid key pressed.'",
+  "commarea_in": {
+    "_EIBAID": "DFHPF1"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

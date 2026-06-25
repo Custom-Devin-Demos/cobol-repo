@@ -1,0 +1,17 @@
+{
+  "program": "BNKMENU",
+  "case": "option_3_create_customer",
+  "description": "Operator types '3' + ENTER -> dispatch to OCCS.",
+  "commarea_in": {
+    "_EIBCALEN": "0001",
+    "_EIBAID": "DFHENTER",
+    "ACTIONI": "3"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

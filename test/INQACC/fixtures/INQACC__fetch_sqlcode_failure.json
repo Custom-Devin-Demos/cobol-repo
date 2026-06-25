@@ -1,0 +1,41 @@
+{
+  "program": "INQACC",
+  "case": "fetch_sqlcode_failure",
+  "description": "Forced SQLCODE (not 0, not +100) on EXEC SQL FETCH FROM ACC-CURSOR. Storm-drain check, LINK ABNDPROC, EXEC CICS ABEND ABCODE('HRAC').",
+  "commarea_in": {
+    "INQACC-ACCNO": "00000001",
+    "INQACC-SCODE": "987654",
+    "INQACC-SUCCESS": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "eibtrnid": "ODAC",
+    "sql_force": {
+      "operation": "FETCH ACC-CURSOR",
+      "sqlcode": -911
+    }
+  },
+  "datastore_seed": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "1.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      }
+    ],
+    "ABNDFILE": []
+  }
+}

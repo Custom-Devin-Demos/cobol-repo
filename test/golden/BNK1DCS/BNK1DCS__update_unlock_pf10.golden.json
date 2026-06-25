@@ -1,0 +1,9 @@
+{
+  "program": "BNK1DCS",
+  "case": "update_unlock_pf10",
+  "commarea_out": {
+    "MESSAGEO": "Amend data then press <ENTER>."
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

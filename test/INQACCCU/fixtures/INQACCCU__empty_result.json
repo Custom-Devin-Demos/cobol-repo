@@ -1,0 +1,29 @@
+{
+  "program": "INQACCCU",
+  "case": "empty_result",
+  "description": "Customer exists but owns zero accounts. OPEN ok, first FETCH returns SQLCODE +100 -> COMM-SUCCESS='Y', NUMBER-OF-ACCOUNTS=0, CLOSE ok. COMM-FAIL-CODE='0'.",
+  "commarea_in": {
+    "CUSTOMER-NUMBER": "0000000002",
+    "NUMBER-OF-ACCOUNTS": "00000000"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "eibtrnid": "OCCA"
+  },
+  "datastore_seed": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER_EYECATCHER": "CUST",
+        "CUSTOMER_SORTCODE": "987654",
+        "CUSTOMER_NUMBER": "0000000002",
+        "CUSTOMER_NAME": "MS JANE DOE",
+        "CUSTOMER_CREDIT_SCORE": "500"
+      }
+    ],
+    "ACCOUNT": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "program": "GETSCODE",
+  "source": "src/base/cobol_src/GETSCODE.cbl",
+  "invocation": "EXEC CICS LINK with COMMAREA copybook src/base/cobol_copy/GETSCODE.cpy; no transaction id, no datastore.",
+  "commarea_copybook": "src/base/cobol_copy/GETSCODE.cpy",
+  "cases": [
+    {
+      "case": "happy_path",
+      "fixture": "test/GETSCODE/fixtures/GETSCODE__happy_path.json",
+      "golden": "test/golden/GETSCODE/GETSCODE__happy_path.golden.json",
+      "description": "Returns the fixed sort code 987654."
+    }
+  ]
+}

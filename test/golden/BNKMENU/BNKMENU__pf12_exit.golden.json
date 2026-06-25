@@ -1,0 +1,10 @@
+{
+  "program": "BNKMENU",
+  "case": "pf12_exit",
+  "commarea_out": {
+    "SCREEN-STATE": "Session Ended message sent",
+    "RETURN-TRANSID": ""
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

@@ -1,0 +1,19 @@
+{
+  "program": "BNK1CAC",
+  "case": "custno_blank",
+  "description": "Input-validation error -> 'Please enter a 10 digit Customer Number'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "__________",
+    "ACCTYPI": "CURRENT ",
+    "INTRTI": "0001.50",
+    "OVERDRI": "0000000000"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

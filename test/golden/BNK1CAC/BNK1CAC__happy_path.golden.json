@@ -1,0 +1,25 @@
+{
+  "program": "BNK1CAC",
+  "case": "happy_path",
+  "commarea_out": {
+    "MESSAGEO": "The Account has been successfully created",
+    "SRTCDO": "987654",
+    "ACCNOO": "00000123",
+    "OPENDDO": "01",
+    "OPENMMO": "01",
+    "OPENYYO": "2020",
+    "AVAILO": "0000000000.00",
+    "ACTBALO": "0000000000.00"
+  },
+  "datastore_after": {
+    "CREACC-COMMAREA-SENT": {
+      "SUBPGM-EYECATCHER": "ACCT",
+      "SUBPGM-CUSTOMER-NO": "0000000001",
+      "SUBPGM-ACC-TYPE": "CURRENT ",
+      "SUBPGM-INTEREST-RATE": "0001.50",
+      "SUBPGM-OVERDRAFT-LIMIT": "0000000000",
+      "SUBPGM-FAIL-CODE": " "
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

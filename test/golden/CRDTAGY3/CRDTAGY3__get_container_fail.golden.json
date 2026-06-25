@@ -1,0 +1,21 @@
+{
+  "program": "CRDTAGY3",
+  "case": "get_container_fail",
+  "channel": "CIPCREDCHANN",
+  "container": "CIPC",
+  "outcome": "RETURN (normal) after GET CONTAINER failure; no score computed, no PUT",
+  "commarea_out": {
+    "WS-CONT-IN-EYECATCHER": "CUST",
+    "WS-CONT-IN-SORTCODE": "987654",
+    "WS-CONT-IN-NUMBER": "0000000001",
+    "WS-CONT-IN-NAME": "JOHN DOE                                                    ",
+    "WS-CONT-IN-ADDRESS": "1 HIGH STREET, ANYTOWN                                                                                                                                          ",
+    "WS-CONT-IN-DATE-OF-BIRTH": "01011990",
+    "WS-CONT-IN-CREDIT-SCORE": "000",
+    "WS-CONT-IN-CS-REVIEW-DATE": "00000000",
+    "WS-CONT-IN-SUCCESS": " ",
+    "WS-CONT-IN-FAIL-CODE": " "
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. GET CONTAINER non-NORMAL RESP triggers DISPLAY then GET-ME-OUT-OF-HERE (EXEC CICS RETURN). The channel container is unchanged (credit score remains 000); no PUT occurs."
+}

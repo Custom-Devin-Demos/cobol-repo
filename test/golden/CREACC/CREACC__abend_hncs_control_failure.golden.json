@@ -1,0 +1,28 @@
+{
+  "program": "CREACC",
+  "case": "abend_hncs_control_failure",
+  "abend": {
+    "abcode": "HNCS",
+    "nodump": true,
+    "linked_program": "ABNDPROC",
+    "raised_from": "FIND-NEXT-ACCOUNT"
+  },
+  "commarea_out": {
+    "//": "Program ABENDs; the COMMAREA is not returned normally to the caller. State at the point of abend is shown for reference.",
+    "COMM-EYECATCHER": "    ",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000000",
+    "COMM-ACC-TYPE": "CURRENT ",
+    "COMM-SUCCESS": "Y",
+    "COMM-FAIL-CODE": " "
+  },
+  "datastore_after": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "5", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The 987654-ACCOUNT-LAST CONTROL row is missing so the SELECT returns SQLCODE != 0 (+100); CREACC LINKs ABNDPROC then EXEC CICS ABEND ABCODE('HNCS') NODUMP. No commits occur (CONTROL/ACCOUNT/PROCTRAN unchanged from seed). COMM-SUCCESS shown as 'Y' because ACCOUNT-TYPE-CHECK set it before the abend, but the COMMAREA is not delivered on abend."
+}

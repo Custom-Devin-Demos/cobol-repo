@@ -1,0 +1,38 @@
+{
+  "program": "UPDCUST",
+  "case": "happy_path",
+  "description": "Valid title; both name and address supplied. READ UPDATE succeeds, both fields rewritten on the CUSTOMER record.",
+  "commarea_in": {
+    "COMM-EYE": "    ",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000000005",
+    "COMM-NAME": "Dr Alan Brown                                               ",
+    "COMM-ADDR": "99 New Road, Newtown                                                                                                                                            ",
+    "COMM-DOB": "15071985",
+    "COMM-CREDIT-SCORE": "750",
+    "COMM-CS-REVIEW-DATE": "01012020",
+    "COMM-UPD-SUCCESS": " ",
+    "COMM-UPD-FAIL-CD": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "delay": "no-op"
+  },
+  "datastore_seed": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-EYECATCHER": "CUST",
+        "CUSTOMER-SORTCODE": "987654",
+        "CUSTOMER-NUMBER": "0000000005",
+        "CUSTOMER-NAME": "Mr Alan Brown                                               ",
+        "CUSTOMER-ADDRESS": "12 High Street, Townsville                                                                                                                                      ",
+        "CUSTOMER-DATE-OF-BIRTH": "15071985",
+        "CUSTOMER-CREDIT-SCORE": "750",
+        "CUSTOMER-CS-REVIEW-DATE": "01012020"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "program": "UPDACC",
+  "case": "happy_path",
+  "commarea_out": {
+    "COMM-EYE": "ACCT",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SCODE": "987654",
+    "COMM-ACCNO": "00000001",
+    "COMM-ACC-TYPE": "SAVING  ",
+    "COMM-INT-RATE": "0003.75",
+    "COMM-OPENED": "01012020",
+    "COMM-OVERDRAFT": "00001000",
+    "COMM-LAST-STMT-DT": "01122019",
+    "COMM-NEXT-STMT-DT": "01012020",
+    "COMM-AVAIL-BAL": "0000001000.00",
+    "COMM-ACTUAL-BAL": "0000001000.00",
+    "COMM-SUCCESS": "Y"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "SAVING  ",
+        "ACCOUNT_INTEREST_RATE": "3.75",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "1000",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. UPDATE changes only ACCOUNT_TYPE, ACCOUNT_INTEREST_RATE and ACCOUNT_OVERDRAFT_LIMIT (CURRENT->SAVING, 1.50->3.75, 500->1000). COMMAREA echoes the new type/rate/overdraft plus the unchanged eyecatcher/custno/opened/statement-dates/balances read by the SELECT. COMM-OPENED etc. are DDMMYYYY. No PROCTRAN record is written."
+}

@@ -1,0 +1,21 @@
+{
+  "program": "BNK1UAC",
+  "case": "inquiry_account_not_found",
+  "description": "INQACC returns type spaces + last-stmt 0 -> 'could not be found'.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "ACCNOI": "99999999",
+    "STUB-INQACC": {
+      "COMM-ACC-TYPE": "        ",
+      "COMM-LAST-STMT-DT": "00000000",
+      "COMM-SUCCESS": "N"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

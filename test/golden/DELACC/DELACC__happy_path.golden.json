@@ -1,0 +1,39 @@
+{
+  "program": "DELACC",
+  "case": "happy_path",
+  "commarea_out": {
+    "DELACC-EYE": "ACCT",
+    "DELACC-CUSTNO": "0000000001",
+    "DELACC-SCODE": "987654",
+    "DELACC-ACCNO": "00000101",
+    "DELACC-ACC-TYPE": "CURRENT ",
+    "DELACC-INT-RATE": "0001.50",
+    "DELACC-OPENED": "01012020",
+    "DELACC-OVERDRAFT": "00000500",
+    "DELACC-LAST-STMT-DT": "01012020",
+    "DELACC-NEXT-STMT-DT": "31012020",
+    "DELACC-AVAIL-BAL": "0000001000.00",
+    "DELACC-ACTUAL-BAL": "0000001000.00",
+    "DELACC-SUCCESS": " ",
+    "DELACC-FAIL-CD": " ",
+    "DELACC-DEL-SUCCESS": "Y",
+    "DELACC-DEL-FAIL-CD": " "
+  },
+  "datastore_after": {
+    "ACCOUNT": [],
+    "PROCTRAN": [
+      {
+        "PROCTRAN_EYECATCHER": "PRTR",
+        "PROCTRAN_SORTCODE": "987654",
+        "PROCTRAN_NUMBER": "00000101",
+        "PROCTRAN_DATE": "01.01.2020",
+        "PROCTRAN_TIME": "000000",
+        "PROCTRAN_REF": "000000000001",
+        "PROCTRAN_TYPE": "ODA",
+        "PROCTRAN_DESC": "0000000001CURRENT 0101202031012020DELETE",
+        "PROCTRAN_AMOUNT": "0000001000.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Read succeeds -> DELACC-SUCCESS=' ' (never set to 'Y'), DEL-SUCCESS='Y'. Seeded ACCOUNT dates are DB2 ISO (YYYY-MM-DD); DELACC reformats them to DDMMYYYY in the COMMAREA (01012020 / 31012020). PROCTRAN_DESC = custno(10)+type(8)+last DDMMYYYY(8)+next DDMMYYYY(8)+'DELETE'. PROCTRAN_AMOUNT = deleted account actual balance. PROCTRAN_DATE/TIME from fixed clock; REF from EIBTASKN."
+}

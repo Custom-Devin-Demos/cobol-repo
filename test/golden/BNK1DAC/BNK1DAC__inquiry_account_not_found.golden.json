@@ -1,0 +1,17 @@
+{
+  "program": "BNK1DAC",
+  "case": "inquiry_account_not_found",
+  "commarea_out": {
+    "MESSAGEO": "Sorry, but that account number was not found.",
+    "AVBALO": "0000000000.00",
+    "ACTBALO": "0000000000.00"
+  },
+  "datastore_after": {
+    "INQACC-COMMAREA-SENT": {
+      "INQACC-COMMAREA-SENT": {
+        "INQACC-ACCNO": "99999999"
+      }
+    }
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

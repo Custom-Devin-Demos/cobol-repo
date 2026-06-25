@@ -1,0 +1,43 @@
+{
+  "program": "CRECUST",
+  "case": "fail_code_5",
+  "description": "Valid title and DOB, credit check OK, CUSTOMER written and PROCTRAN inserted, but the final DEQ of the named counter returns non-NORMAL (injected).",
+  "commarea_in": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-SORTCODE": "000000",
+    "COMM-NUMBER": "0000000000",
+    "COMM-NAME": "Mr Bob Newman                                               ",
+    "COMM-ADDRESS": "5 Market Square, Riverside                                                                                                                                      ",
+    "COMM-DATE-OF-BIRTH": "15071985",
+    "COMM-CREDIT-SCORE": "000",
+    "COMM-CS-REVIEW-DATE": "00000000",
+    "COMM-SUCCESS": " ",
+    "COMM-FAIL-CODE": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "delay": "no-op",
+    "credit_check": "all_agencies_return_500",
+    "fault": {
+      "on": "DEQ RESOURCE CBSACUST",
+      "resp": "INVREQ"
+    }
+  },
+  "datastore_seed": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-CONTROL-EYECATCHER": "CTRL",
+        "CUSTOMER-CONTROL-SORTCODE": "000000",
+        "CUSTOMER-CONTROL-NUMBER": "9999999999",
+        "NUMBER-OF-CUSTOMERS": "0000000009",
+        "LAST-CUSTOMER-NUMBER": "0000000009",
+        "CUSTOMER-CONTROL-SUCCESS-FLAG": "Y",
+        "CUSTOMER-CONTROL-FAIL-CODE": " "
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

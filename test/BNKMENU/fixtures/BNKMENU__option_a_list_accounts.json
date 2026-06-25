@@ -1,0 +1,17 @@
+{
+  "program": "BNKMENU",
+  "case": "option_a_list_accounts",
+  "description": "Operator types 'A' + ENTER -> dispatch to OCCA.",
+  "commarea_in": {
+    "_EIBCALEN": "0001",
+    "_EIBAID": "DFHENTER",
+    "ACTIONI": "A"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

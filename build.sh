@@ -14,3 +14,7 @@ yarn build package
 
 cd ../..
 mvn clean package
+
+# Characterization-test safety net: replay committed fixtures against goldens and
+# fail the build on any behavioral diff (test/harness/RUNNER_DECISION.md, sec.7).
+bash test/harness/ci-replay.sh

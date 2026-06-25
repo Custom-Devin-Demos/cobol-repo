@@ -1,0 +1,18 @@
+{
+  "program": "BNK1TFN",
+  "case": "from_account_zero",
+  "description": "Validation error -> 'Account no 00000000 is not valid'. No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "FACCNOI": "00000000",
+    "TACCNOI": "00000002",
+    "AMTI": "100.00"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

@@ -1,0 +1,52 @@
+# Declarative characterization-test driver (see doc/SAFETY_NET_CONVENTIONS.md sec 6).
+# Minimal + declarative: the harness session owns the concrete runner.
+program: BNK1TFN
+role: presentation (BMS)
+links_to: XFRFUN
+invocation: Driven by txn OTFN; RECEIVE MAP BNK1TF/BNK1TFM; validates from/to/amount; EXEC CICS LINK PROGRAM('XFRFUN').
+cases:
+  - case: happy_path
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__happy_path.json
+    golden: test/golden/BNK1TFN/BNK1TFN__happy_path.golden.json
+  - case: from_account_non_numeric
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__from_account_non_numeric.json
+    golden: test/golden/BNK1TFN/BNK1TFN__from_account_non_numeric.golden.json
+  - case: to_account_non_numeric
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__to_account_non_numeric.json
+    golden: test/golden/BNK1TFN/BNK1TFN__to_account_non_numeric.golden.json
+  - case: accounts_equal
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__accounts_equal.json
+    golden: test/golden/BNK1TFN/BNK1TFN__accounts_equal.golden.json
+  - case: from_account_zero
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__from_account_zero.json
+    golden: test/golden/BNK1TFN/BNK1TFN__from_account_zero.golden.json
+  - case: amount_blank
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__amount_blank.json
+    golden: test/golden/BNK1TFN/BNK1TFN__amount_blank.golden.json
+  - case: amount_not_positive
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__amount_not_positive.json
+    golden: test/golden/BNK1TFN/BNK1TFN__amount_not_positive.golden.json
+  - case: fail_code_1
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__fail_code_1.json
+    golden: test/golden/BNK1TFN/BNK1TFN__fail_code_1.golden.json
+  - case: fail_code_2
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__fail_code_2.json
+    golden: test/golden/BNK1TFN/BNK1TFN__fail_code_2.golden.json
+  - case: fail_code_3
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__fail_code_3.json
+    golden: test/golden/BNK1TFN/BNK1TFN__fail_code_3.golden.json
+  - case: fail_code_4
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__fail_code_4.json
+    golden: test/golden/BNK1TFN/BNK1TFN__fail_code_4.golden.json
+  - case: fail_code_other
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__fail_code_other.json
+    golden: test/golden/BNK1TFN/BNK1TFN__fail_code_other.golden.json
+  - case: link_success_indeterminate
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__link_success_indeterminate.json
+    golden: test/golden/BNK1TFN/BNK1TFN__link_success_indeterminate.golden.json
+  - case: pf3_return_menu
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__pf3_return_menu.json
+    golden: test/golden/BNK1TFN/BNK1TFN__pf3_return_menu.golden.json
+  - case: invalid_key
+    fixture: test/BNK1TFN/fixtures/BNK1TFN__invalid_key.json
+    golden: test/golden/BNK1TFN/BNK1TFN__invalid_key.golden.json

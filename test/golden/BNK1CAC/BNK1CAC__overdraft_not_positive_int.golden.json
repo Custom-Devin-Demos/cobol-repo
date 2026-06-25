@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CAC",
+  "case": "overdraft_not_positive_int",
+  "commarea_out": {
+    "MESSAGEO": "Overdraft Limit must be numeric positive int"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}

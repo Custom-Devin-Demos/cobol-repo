@@ -1,0 +1,62 @@
+{
+  "program": "INQACCCU",
+  "case": "fail_code_4",
+  "description": "Customer found, OPEN ok, both accounts FETCHed successfully, but a forced non-zero SQLCODE on EXEC SQL CLOSE ACC-CURSOR. COMM-SUCCESS='N', COMM-FAIL-CODE='4', SYNCPOINT ROLLBACK (succeeds), returns. NOTE: the CLOSE-failure path does NOT reset NUMBER-OF-ACCOUNTS, so the already-fetched ACCOUNT-DETAILS remain populated.",
+  "commarea_in": {
+    "CUSTOMER-NUMBER": "0000000001",
+    "NUMBER-OF-ACCOUNTS": "00000000"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "eibtrnid": "OCCA",
+    "sql_force": {
+      "operation": "CLOSE ACC-CURSOR",
+      "sqlcode": -911
+    }
+  },
+  "datastore_seed": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER_EYECATCHER": "CUST",
+        "CUSTOMER_SORTCODE": "987654",
+        "CUSTOMER_NUMBER": "0000000001",
+        "CUSTOMER_NAME": "MR JOHN SMITH",
+        "CUSTOMER_CREDIT_SCORE": "500"
+      }
+    ],
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "1.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      },
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000002",
+        "ACCOUNT_TYPE": "SAVING  ",
+        "ACCOUNT_INTEREST_RATE": "2.25",
+        "ACCOUNT_OPENED": "2019-03-10",
+        "ACCOUNT_OVERDRAFT_LIMIT": "0",
+        "ACCOUNT_LAST_STATEMENT": "2020-04-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-05-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "250.00",
+        "ACCOUNT_ACTUAL_BALANCE": "250.00"
+      }
+    ]
+  }
+}

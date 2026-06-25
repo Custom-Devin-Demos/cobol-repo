@@ -1,0 +1,94 @@
+{
+  "program": "BNK1CCA",
+  "case": "boundary_max_accounts",
+  "description": "Boundary: 20 accounts, only first 10 rendered on screen.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "0000000001",
+    "STUB-INQACCCU": {
+      "CUSTOMER-FOUND": "Y",
+      "COMM-SUCCESS": "Y",
+      "NUMBER-OF-ACCOUNTS": "020",
+      "CUSTOMER-NUMBER": "0000000001",
+      "ACCOUNTS": [
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000001",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000002",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000003",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000004",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000005",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000006",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000007",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000008",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000009",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        },
+        {
+          "COMM-SCODE": "987654",
+          "COMM-ACCNO": "00000010",
+          "COMM-ACC-TYPE": "CURRENT ",
+          "COMM-AVAIL-BAL": "0000001000.00",
+          "COMM-ACTUAL-BAL": "0000001000.00"
+        }
+      ]
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

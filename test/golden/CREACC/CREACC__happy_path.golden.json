@@ -1,0 +1,56 @@
+{
+  "program": "CREACC",
+  "case": "happy_path",
+  "commarea_out": {
+    "COMM-EYECATCHER": "ACCT",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000101",
+    "COMM-ACC-TYPE": "CURRENT ",
+    "COMM-INT-RT": "0001.50",
+    "COMM-OPENED": "01012020",
+    "COMM-OVERDR-LIM": "00000500",
+    "COMM-LAST-STMT-DT": "01012020",
+    "COMM-NEXT-STMT-DT": "31012020",
+    "COMM-AVAIL-BAL": "0000001000.00",
+    "COMM-ACT-BAL": "0000001000.00",
+    "COMM-SUCCESS": "Y",
+    "COMM-FAIL-CODE": " "
+  },
+  "datastore_after": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "101", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "6", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000101",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "0001.50",
+        "ACCOUNT_OPENED": "01.01.2020",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "01.01.2020",
+        "ACCOUNT_NEXT_STATEMENT": "31.01.2020",
+        "ACCOUNT_AVAILABLE_BALANCE": "0000001000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "0000001000.00"
+      }
+    ],
+    "PROCTRAN": [
+      {
+        "PROCTRAN_EYECATCHER": "PRTR",
+        "PROCTRAN_SORTCODE": "987654",
+        "PROCTRAN_NUMBER": "00000101",
+        "PROCTRAN_DATE": "01.01.2020",
+        "PROCTRAN_TIME": "000000",
+        "PROCTRAN_REF": "000000000001",
+        "PROCTRAN_TYPE": "OCA",
+        "PROCTRAN_DESC": "0000000001CURRENT 0101202031012020      ",
+        "PROCTRAN_AMOUNT": "0000000000.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. New account number 101 = CONTROL 987654-ACCOUNT-LAST (100) + 1; ACCOUNT-COUNT 5 -> 6. Opened/last dates = fixed clock 01.01.2020; next = +30 days = 31.01.2020. PROCTRAN_DESC = custno(10)+type(8)+last DDMMYYYY(8)+next DDMMYYYY(8)+6 spaces. ACCOUNT date columns are DB2 DATE; the program supplies 'dd.mm.yyyy' strings (recorded as-is); a live DB2 may normalize to ISO."
+}

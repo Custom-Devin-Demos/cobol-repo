@@ -1,0 +1,16 @@
+{
+  "program": "BNK1DCS",
+  "case": "validation_non_numeric_customer",
+  "description": "ENTER, non-numeric customer -> 'Please enter a customer number.' No LINK.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNOI": "1234abcdef"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

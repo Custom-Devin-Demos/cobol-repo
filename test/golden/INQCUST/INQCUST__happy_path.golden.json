@@ -1,0 +1,31 @@
+{
+  "program": "INQCUST",
+  "case": "happy_path",
+  "commarea_out": {
+    "INQCUST-EYE": "CUST",
+    "INQCUST-SCODE": "987654",
+    "INQCUST-CUSTNO": "0000000005",
+    "INQCUST-NAME": "Mr Alan Brown                                               ",
+    "INQCUST-ADDR": "12 High Street, Townsville                                                                                                                                      ",
+    "INQCUST-DOB": "15071985",
+    "INQCUST-CREDIT-SCORE": "750",
+    "INQCUST-CS-REVIEW-DT": "01012020",
+    "INQCUST-INQ-SUCCESS": "Y",
+    "INQCUST-INQ-FAIL-CD": "0"
+  },
+  "datastore_after": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-EYECATCHER": "CUST",
+        "CUSTOMER-SORTCODE": "987654",
+        "CUSTOMER-NUMBER": "0000000005",
+        "CUSTOMER-NAME": "Mr Alan Brown                                               ",
+        "CUSTOMER-ADDRESS": "12 High Street, Townsville                                                                                                                                      ",
+        "CUSTOMER-DATE-OF-BIRTH": "15071985",
+        "CUSTOMER-CREDIT-SCORE": "750",
+        "CUSTOMER-CS-REVIEW-DATE": "01012020"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Read-only path; CUSTOMER unchanged from seed."
+}

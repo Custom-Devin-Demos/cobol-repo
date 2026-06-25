@@ -1,0 +1,26 @@
+{
+  "program": "BNK1DCS",
+  "case": "update_fail_code_1",
+  "description": "ENTER; UPDCUST SUCCESS='N' FAIL-CD='1' -> error.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "CUSTNO2I": "0000000001",
+    "CUSTNAMI": "Mr John Q Public",
+    "CUSTAD1I": "2 New Road          ",
+    "CUSTAD2I": "Newtown             ",
+    "CUSTAD3I": "Shire               ",
+    "STUB-UPDCUST": {
+      "COMM-UPD-SUCCESS": "N",
+      "COMM-UPD-FAIL-CD": "1",
+      "COMM-SCODE": "987654",
+      "COMM-CUSTNO": "0000000001"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

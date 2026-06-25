@@ -1,0 +1,30 @@
+{
+  "program": "BNK1UAC",
+  "case": "inquiry_happy_path",
+  "description": "ENTER + valid account; INQACC returns data -> details shown + amend prompt.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "ACCNOI": "00000001",
+    "STUB-INQACC": {
+      "COMM-CUSTNO": "0000000001",
+      "COMM-SCODE": "987654",
+      "COMM-ACCNO": "00000001",
+      "COMM-ACC-TYPE": "CURRENT ",
+      "COMM-INT-RATE": "0001.50",
+      "COMM-OPENED": "01012020",
+      "COMM-OVERDRAFT": "00000000",
+      "COMM-LAST-STMT-DT": "01012020",
+      "COMM-NEXT-STMT-DT": "01022020",
+      "COMM-AVAIL-BAL": "0000001000.00",
+      "COMM-ACTUAL-BAL": "0000001000.00",
+      "COMM-SUCCESS": "Y"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

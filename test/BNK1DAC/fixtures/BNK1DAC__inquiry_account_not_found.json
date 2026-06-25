@@ -1,0 +1,21 @@
+{
+  "program": "BNK1DAC",
+  "case": "inquiry_account_not_found",
+  "description": "INQACC returns empty (type spaces, rate 0, SUCCESS='N') -> 'account number was not found'.",
+  "commarea_in": {
+    "_EIBAID": "DFHENTER",
+    "ACCNOI": "99999999",
+    "STUB-INQACC": {
+      "INQACC-SUCCESS": "N",
+      "INQACC-ACC-TYPE": "        ",
+      "INQACC-INT-RATE": "0000.00"
+    }
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {}
+}

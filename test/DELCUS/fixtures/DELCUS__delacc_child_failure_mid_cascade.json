@@ -1,0 +1,78 @@
+{
+  "program": "DELCUS",
+  "case": "delacc_child_failure_mid_cascade",
+  "description": "Customer 0000001000 owns two accounts. A forced SQL error is injected on the ACCOUNT DELETE for account 00000002 inside the DELACC collaborator, so DELACC sets DELACC-DEL-FAIL-CD='3' and writes no ODA row for it. DELCUS never inspects DELACC's COMMAREA, so it swallows the failure: it still deletes account 00000001, deletes the CUSTOMER, and writes the ODC row, returning COMM-DEL-SUCCESS='Y'. Characterizes that a mid-cascade child failure leaves account 00000002 orphaned while the customer is gone.",
+  "commarea_in": {
+    "COMM-EYE": "CUST",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000001000",
+    "COMM-NAME": "                                                            ",
+    "COMM-ADDR": "                                                                                                                                                                ",
+    "COMM-DOB": "00000000",
+    "COMM-CREDIT-SCORE": "000",
+    "COMM-CS-REVIEW-DATE": "00000000",
+    "COMM-DEL-SUCCESS": " ",
+    "COMM-DEL-FAIL-CD": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "random_seed": 1,
+    "force_sql_error": [
+      {
+        "program": "DELACC",
+        "datastore": "ACCOUNT",
+        "operation": "DELETE",
+        "when": { "account_number": "00000002" },
+        "sqlcode": -911
+      }
+    ]
+  },
+  "datastore_seed": {
+    "CUSTOMER": [
+      {
+        "eyecatcher": "CUST",
+        "sortcode": "987654",
+        "number": "0000001000",
+        "name": "SMITH JOHN                                                  ",
+        "address": "1 HIGH ST, ANYTOWN                                                                                                                                              ",
+        "dob": "19800101",
+        "credit_score": "500",
+        "cs_review_date": "20200101"
+      }
+    ],
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000100.00",
+        "actual_balance": "+0000000100.00"
+      },
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000002",
+        "type": "SAVING  ",
+        "interest_rate": "0001.50",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000250.50",
+        "actual_balance": "+0000000250.50"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

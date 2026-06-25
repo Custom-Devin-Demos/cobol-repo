@@ -1,0 +1,21 @@
+{
+  "program": "INQACCCU",
+  "case": "customer_number_zero",
+  "description": "Boundary: CUSTOMER-NUMBER = 0. CUSTOMER-CHECK short-circuits (no INQCUST LINK) to CUSTOMER-FOUND='N'; same outcome as fail_code_1 (COMM-FAIL-CODE='1'). The 9999999999 sentinel behaves identically.",
+  "commarea_in": {
+    "CUSTOMER-NUMBER": "0000000000",
+    "NUMBER-OF-ACCOUNTS": "00000000"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "eibtrnid": "OCCA"
+  },
+  "datastore_seed": {
+    "CUSTOMER": [],
+    "ACCOUNT": []
+  }
+}

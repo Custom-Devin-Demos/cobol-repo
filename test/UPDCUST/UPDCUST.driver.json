@@ -1,0 +1,52 @@
+{
+  "program": "UPDCUST",
+  "source": "src/base/cobol_src/UPDCUST.cbl",
+  "commarea_copybook": "src/base/cobol_copy/UPDCUST.cpy",
+  "invocation": "EXEC CICS LINK PROGRAM('UPDCUST') COMMAREA(UPDCUST copybook).",
+  "datastores": [
+    "CUSTOMER"
+  ],
+  "cases": [
+    {
+      "case": "happy_path",
+      "fixture": "test/UPDCUST/fixtures/UPDCUST__happy_path.json",
+      "golden": "test/golden/UPDCUST/UPDCUST__happy_path.golden.json"
+    },
+    {
+      "case": "fail_code_T",
+      "fixture": "test/UPDCUST/fixtures/UPDCUST__fail_code_T.json",
+      "golden": "test/golden/UPDCUST/UPDCUST__fail_code_T.golden.json"
+    },
+    {
+      "case": "fail_code_1",
+      "fixture": "test/UPDCUST/fixtures/UPDCUST__fail_code_1.json",
+      "golden": "test/golden/UPDCUST/UPDCUST__fail_code_1.golden.json"
+    },
+    {
+      "case": "fail_code_2",
+      "fixture": "test/UPDCUST/fixtures/UPDCUST__fail_code_2.json",
+      "golden": "test/golden/UPDCUST/UPDCUST__fail_code_2.golden.json"
+    },
+    {
+      "case": "fail_code_3",
+      "fixture": "test/UPDCUST/fixtures/UPDCUST__fail_code_3.json",
+      "golden": "test/golden/UPDCUST/UPDCUST__fail_code_3.golden.json"
+    },
+    {
+      "case": "fail_code_4",
+      "fixture": "test/UPDCUST/fixtures/UPDCUST__fail_code_4.json",
+      "golden": "test/golden/UPDCUST/UPDCUST__fail_code_4.golden.json"
+    },
+    {
+      "case": "update_address_only",
+      "fixture": "test/UPDCUST/fixtures/UPDCUST__update_address_only.json",
+      "golden": "test/golden/UPDCUST/UPDCUST__update_address_only.golden.json"
+    },
+    {
+      "case": "update_name_only",
+      "fixture": "test/UPDCUST/fixtures/UPDCUST__update_name_only.json",
+      "golden": "test/golden/UPDCUST/UPDCUST__update_name_only.golden.json"
+    }
+  ],
+  "note": "Declarative driver. The shared harness (test/harness/) owns the runner; it loads each fixture, applies the injections, seeds the datastores, invokes the program via its COMMAREA, and diffs the emitted commarea_out + datastore_after against the golden."
+}

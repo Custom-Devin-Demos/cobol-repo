@@ -1,0 +1,9 @@
+{
+  "program": "BNK1CCS",
+  "case": "address1_blank",
+  "commarea_out": {
+    "MESSAGEO": "Please supply a valid Address Line 1 "
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}
