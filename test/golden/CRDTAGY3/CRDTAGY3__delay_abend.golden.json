@@ -1,0 +1,12 @@
+{
+  "program": "CRDTAGY3",
+  "case": "delay_abend",
+  "channel": "CIPCREDCHANN",
+  "container": "CIPC",
+  "outcome": "ABEND 'PLOP' (after EXEC CICS LINK PROGRAM('ABNDPROC'))",
+  "commarea_out": null,
+  "datastore_after": {
+    "ABNDFILE": "see ABNDPROC golden — CRDTAGY LINKs ABNDPROC which records the abend; ABNDFILE mutation is characterized in ABNDPROC's own tests"
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. DELAY non-NORMAL RESP path: INITIALIZE ABNDINFO-REC, capture EIBRESP/EIBRESP2, ASSIGN APPLID (CICSTEST) and PROGRAM, build ABND-FREEFORM 'A010  - *** The delay messed up! ***', ABND-CODE='PLOP', LINK ABNDPROC with COMMAREA(ABNDINFO-REC), then EXEC CICS ABEND ABCODE('PLOP'). No container GET/PUT. commarea_out is null because the task abends rather than returning data."
+}

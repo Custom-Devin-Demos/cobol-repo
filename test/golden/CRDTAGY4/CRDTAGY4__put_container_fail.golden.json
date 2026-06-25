@@ -1,0 +1,22 @@
+{
+  "program": "CRDTAGY4",
+  "case": "put_container_fail",
+  "channel": "CIPCREDCHANN",
+  "container": "CIPD",
+  "outcome": "RETURN (normal) after PUT CONTAINER failure",
+  "commarea_out": {
+    "WS-CONT-IN-EYECATCHER": "CUST",
+    "WS-CONT-IN-SORTCODE": "987654",
+    "WS-CONT-IN-NUMBER": "0000000001",
+    "WS-CONT-IN-NAME": "JOHN DOE                                                    ",
+    "WS-CONT-IN-ADDRESS": "1 HIGH STREET, ANYTOWN                                                                                                                                          ",
+    "WS-CONT-IN-DATE-OF-BIRTH": "01011990",
+    "WS-CONT-IN-CREDIT-SCORE": "000",
+    "WS-CONT-IN-CS-REVIEW-DATE": "00000000",
+    "WS-CONT-IN-SUCCESS": " ",
+    "WS-CONT-IN-FAIL-CODE": " "
+  },
+  "computed_credit_score": "500",
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Score is computed in working storage (standard fixed value 500) but PUT CONTAINER returns non-NORMAL, so the channel container is NOT updated and still holds credit score 000. Program DISPLAYs and RETURNs."
+}
