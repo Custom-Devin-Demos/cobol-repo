@@ -1,0 +1,41 @@
+{
+  "program": "INQCUST",
+  "case": "last_customer",
+  "commarea_out": {
+    "INQCUST-EYE": "CUST",
+    "INQCUST-SCODE": "987654",
+    "INQCUST-CUSTNO": "0000000008",
+    "INQCUST-NAME": "Ms Carol Smith                                              ",
+    "INQCUST-ADDR": "8 Oak Avenue, Lakeside                                                                                                                                          ",
+    "INQCUST-DOB": "03031972",
+    "INQCUST-CREDIT-SCORE": "640",
+    "INQCUST-CS-REVIEW-DT": "01012020",
+    "INQCUST-INQ-SUCCESS": "Y",
+    "INQCUST-INQ-FAIL-CD": "0"
+  },
+  "datastore_after": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-EYECATCHER": "CUST",
+        "CUSTOMER-SORTCODE": "987654",
+        "CUSTOMER-NUMBER": "0000000005",
+        "CUSTOMER-NAME": "Mr Alan Brown                                               ",
+        "CUSTOMER-ADDRESS": "12 High Street, Townsville                                                                                                                                      ",
+        "CUSTOMER-DATE-OF-BIRTH": "15071985",
+        "CUSTOMER-CREDIT-SCORE": "750",
+        "CUSTOMER-CS-REVIEW-DATE": "01012020"
+      },
+      {
+        "CUSTOMER-EYECATCHER": "CUST",
+        "CUSTOMER-SORTCODE": "987654",
+        "CUSTOMER-NUMBER": "0000000008",
+        "CUSTOMER-NAME": "Ms Carol Smith                                              ",
+        "CUSTOMER-ADDRESS": "8 Oak Avenue, Lakeside                                                                                                                                          ",
+        "CUSTOMER-DATE-OF-BIRTH": "03031972",
+        "CUSTOMER-CREDIT-SCORE": "640",
+        "CUSTOMER-CS-REVIEW-DATE": "01012020"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Browse resolves highest customer (0000000008); read-only, file unchanged."
+}

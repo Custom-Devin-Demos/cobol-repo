@@ -1,0 +1,31 @@
+{
+  "program": "UPDCUST",
+  "case": "update_address_only",
+  "commarea_out": {
+    "COMM-EYE": "CUST",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000000005",
+    "COMM-NAME": "Mr Alan Brown                                               ",
+    "COMM-ADDR": "55 Updated Lane, Hilltown                                                                                                                                       ",
+    "COMM-DOB": "15071985",
+    "COMM-CREDIT-SCORE": "750",
+    "COMM-CS-REVIEW-DATE": "01012020",
+    "COMM-UPD-SUCCESS": "Y",
+    "COMM-UPD-FAIL-CD": " "
+  },
+  "datastore_after": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-EYECATCHER": "CUST",
+        "CUSTOMER-SORTCODE": "987654",
+        "CUSTOMER-NUMBER": "0000000005",
+        "CUSTOMER-NAME": "Mr Alan Brown                                               ",
+        "CUSTOMER-ADDRESS": "55 Updated Lane, Hilltown                                                                                                                                       ",
+        "CUSTOMER-DATE-OF-BIRTH": "15071985",
+        "CUSTOMER-CREDIT-SCORE": "750",
+        "CUSTOMER-CS-REVIEW-DATE": "01012020"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Address-only update; name and other fields unchanged."
+}

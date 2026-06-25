@@ -1,0 +1,42 @@
+{
+  "program": "INQCUST",
+  "case": "storm_drain",
+  "description": "A VSAM RLS abend (AFCR) is raised on the keyed READ and handled by ABEND-HANDLING (storm-drain): SYNCPOINT ROLLBACK then RETURN.",
+  "commarea_in": {
+    "INQCUST-EYE": "    ",
+    "INQCUST-SCODE": "987654",
+    "INQCUST-CUSTNO": "0000000005",
+    "INQCUST-NAME": "                                                            ",
+    "INQCUST-ADDR": "                                                                                                                                                                ",
+    "INQCUST-DOB": "00000000",
+    "INQCUST-CREDIT-SCORE": "000",
+    "INQCUST-CS-REVIEW-DT": "00000000",
+    "INQCUST-INQ-SUCCESS": " ",
+    "INQCUST-INQ-FAIL-CD": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "delay": "no-op",
+    "fault": {
+      "on": "READ FILE CUSTOMER",
+      "abend": "AFCR"
+    }
+  },
+  "datastore_seed": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-EYECATCHER": "CUST",
+        "CUSTOMER-SORTCODE": "987654",
+        "CUSTOMER-NUMBER": "0000000005",
+        "CUSTOMER-NAME": "Mr Alan Brown                                               ",
+        "CUSTOMER-ADDRESS": "12 High Street, Townsville                                                                                                                                      ",
+        "CUSTOMER-DATE-OF-BIRTH": "15071985",
+        "CUSTOMER-CREDIT-SCORE": "750",
+        "CUSTOMER-CS-REVIEW-DATE": "01012020"
+      }
+    ]
+  }
+}

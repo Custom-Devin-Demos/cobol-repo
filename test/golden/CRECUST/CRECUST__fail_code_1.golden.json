@@ -1,0 +1,31 @@
+{
+  "program": "CRECUST",
+  "case": "fail_code_1",
+  "commarea_out": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-SORTCODE": "000000",
+    "COMM-NUMBER": "0000000010",
+    "COMM-NAME": "Mr Bob Newman                                               ",
+    "COMM-ADDRESS": "5 Market Square, Riverside                                                                                                                                      ",
+    "COMM-DATE-OF-BIRTH": "15071985",
+    "COMM-CREDIT-SCORE": "500",
+    "COMM-CS-REVIEW-DATE": "02012020",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "1"
+  },
+  "datastore_after": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-CONTROL-EYECATCHER": "CTRL",
+        "CUSTOMER-CONTROL-SORTCODE": "000000",
+        "CUSTOMER-CONTROL-NUMBER": "9999999999",
+        "NUMBER-OF-CUSTOMERS": "0000000009",
+        "LAST-CUSTOMER-NUMBER": "0000000010",
+        "CUSTOMER-CONTROL-SUCCESS-FLAG": "Y",
+        "CUSTOMER-CONTROL-FAIL-CODE": " "
+      }
+    ],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. CUSTOMER WRITE failure -> fail code 1, DEQ. The control record's LAST-CUSTOMER-NUMBER was already incremented to 0000000010 by UPD-NCS and committed on RETURN; NUMBER-OF-CUSTOMERS stays 0000000009 and no customer/PROCTRAN row is written. COMM-NUMBER was set to 0000000010 by the counter allocation."
+}
