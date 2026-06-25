@@ -1,0 +1,48 @@
+{
+  "program": "INQACC",
+  "case": "open_cursor_sqlcode_failure",
+  "outcome": "abend",
+  "abend": {
+    "abcode": "HRAC",
+    "cancel": true,
+    "nodump": true
+  },
+  "commarea_out": {
+    "INQACC-ACCNO": "00000001",
+    "INQACC-SCODE": "987654",
+    "INQACC-SUCCESS": " "
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "1.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      }
+    ],
+    "ABNDFILE": [
+      {
+        "ABND-UTIME-KEY": "0",
+        "ABND-TASKNO-KEY": "0001",
+        "ABND-APPLID": "CICSTEST",
+        "ABND-TRANID": "ODAC",
+        "ABND-DATE": "01.01.2020",
+        "ABND-TIME": "00:00:00",
+        "ABND-CODE": "HRAC",
+        "ABND-PROGRAM": "INQACC  ",
+        "ABND-SQLCODE": "-00000911",
+        "ABND-FREEFORM": "RAD010 -Failure when attempting to OPEN DB2 CURSOR. Check SQLCODE. SQLCODE=-00000911"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Requires injected SQLCODE=-911 on OPEN ACC-CURSOR. Program does not RETURN normally (EXEC CICS ABEND 'HRAC'); COMMAREA echoes the caller input unchanged. The ABNDFILE record written by ABNDPROC is shown with deterministic injected fields; ABND-RESPCODE/RESP2CODE, ABND-TIME formatting (note source uses minutes twice) and the exact ABND-FREEFORM text are approximate and to be confirmed against a live region. ABND-TIME shown as 00:00:00 under the fixed clock."
+}

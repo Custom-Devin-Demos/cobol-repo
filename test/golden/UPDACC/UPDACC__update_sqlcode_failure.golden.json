@@ -1,0 +1,38 @@
+{
+  "program": "UPDACC",
+  "case": "update_sqlcode_failure",
+  "commarea_out": {
+    "COMM-EYE": "    ",
+    "COMM-CUSTNO": "          ",
+    "COMM-SCODE": "987654",
+    "COMM-ACCNO": "00000001",
+    "COMM-ACC-TYPE": "SAVING  ",
+    "COMM-INT-RATE": "0003.75",
+    "COMM-OPENED": "00000000",
+    "COMM-OVERDRAFT": "00001000",
+    "COMM-LAST-STMT-DT": "00000000",
+    "COMM-NEXT-STMT-DT": "00000000",
+    "COMM-AVAIL-BAL": "0000000000.00",
+    "COMM-ACTUAL-BAL": "0000000000.00",
+    "COMM-SUCCESS": "N"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "1.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Requires injected SQLCODE=-911 on the UPDATE. The program sets COMM-SUCCESS='N' and returns (no abend, no PROCTRAN). The failed UPDATE is assumed not committed, so ACCOUNT is unchanged; COMM-SCODE overwritten to 987654, other fields echo caller input."
+}

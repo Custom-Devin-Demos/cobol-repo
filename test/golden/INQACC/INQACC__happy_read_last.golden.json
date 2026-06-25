@@ -1,0 +1,52 @@
+{
+  "program": "INQACC",
+  "case": "happy_read_last",
+  "commarea_out": {
+    "INQACC-EYE": "ACCT",
+    "INQACC-CUSTNO": "0000000002",
+    "INQACC-SCODE": "987654",
+    "INQACC-ACCNO": "00000007",
+    "INQACC-ACC-TYPE": "SAVING  ",
+    "INQACC-INT-RATE": "0002.25",
+    "INQACC-OPENED": "15062020",
+    "INQACC-OVERDRAFT": "00000000",
+    "INQACC-LAST-STMT-DT": "01052020",
+    "INQACC-NEXT-STMT-DT": "01062020",
+    "INQACC-AVAIL-BAL": "0000002500.75",
+    "INQACC-ACTUAL-BAL": "0000002500.75",
+    "INQACC-SUCCESS": "Y"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "1.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      },
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000002",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000007",
+        "ACCOUNT_TYPE": "SAVING  ",
+        "ACCOUNT_INTEREST_RATE": "2.25",
+        "ACCOUNT_OPENED": "2020-06-15",
+        "ACCOUNT_OVERDRAFT_LIMIT": "0",
+        "ACCOUNT_LAST_STATEMENT": "2020-05-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-06-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "2500.75",
+        "ACCOUNT_ACTUAL_BALANCE": "2500.75"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. READ-ACCOUNT-LAST path: highest ACCOUNT_NUMBER (00000007) for sort code 987654 is returned, INQACC-SUCCESS='Y'. ACCOUNT unchanged (read-only)."
+}

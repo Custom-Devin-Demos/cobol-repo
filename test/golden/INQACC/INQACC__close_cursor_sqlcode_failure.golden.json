@@ -1,0 +1,48 @@
+{
+  "program": "INQACC",
+  "case": "close_cursor_sqlcode_failure",
+  "outcome": "abend",
+  "abend": {
+    "abcode": "HRAC",
+    "cancel": true,
+    "nodump": true
+  },
+  "commarea_out": {
+    "INQACC-ACCNO": "00000001",
+    "INQACC-SCODE": "987654",
+    "INQACC-SUCCESS": " "
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "1.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      }
+    ],
+    "ABNDFILE": [
+      {
+        "ABND-UTIME-KEY": "0",
+        "ABND-TASKNO-KEY": "0001",
+        "ABND-APPLID": "CICSTEST",
+        "ABND-TRANID": "ODAC",
+        "ABND-DATE": "01.01.2020",
+        "ABND-TIME": "00:00:00",
+        "ABND-CODE": "HRAC",
+        "ABND-PROGRAM": "INQACC  ",
+        "ABND-SQLCODE": "-00000911",
+        "ABND-FREEFORM": "RAD010 -Failure when attempting to CLOSE DB2 CURSOR (ACC-CUSOR). Check SQLCODESQLCODE=-00000911"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Requires injected SQLCODE=-911 on CLOSE (OPEN/FETCH must succeed first, so the account row is fetched into OUTPUT-DATA before the abend). EXEC CICS ABEND 'HRAC'; COMMAREA echoes caller input (success flag never set because A010 RETURN logic is not reached). ABNDFILE non-injected fields are approximate; FREEFORM text reproduces the source literal (incl. its 'ACC-CUSOR' typo)."
+}

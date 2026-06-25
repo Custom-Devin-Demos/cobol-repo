@@ -1,0 +1,37 @@
+# Declarative characterization-test driver for INQACC.
+# The concrete runner is owned by the harness session (test/harness/). This file only
+# declares the program-under-test, its invocation seam, and the fixture/golden pairs.
+program: INQACC
+invocation:
+  type: cics-link
+  commarea_copybook: src/base/cobol_copy/INQACC.cpy
+  description: >
+    EXEC CICS LINK to INQACC with INQACC-COMMAREA. Caller sets INQACC-ACCNO (and SCODE,
+    which the program overrides with the fixed sort code 987654). Reads ACCOUNT (Db2) via
+    ACC-CURSOR, or via a single last-account SELECT when INQACC-ACCNO = 99999999.
+datastores: [ACCOUNT, ABNDFILE]
+cases:
+  - case: happy_path
+    fixture: fixtures/INQACC__happy_path.json
+    golden: ../golden/INQACC/INQACC__happy_path.golden.json
+  - case: account_not_found
+    fixture: fixtures/INQACC__account_not_found.json
+    golden: ../golden/INQACC/INQACC__account_not_found.golden.json
+  - case: happy_read_last
+    fixture: fixtures/INQACC__happy_read_last.json
+    golden: ../golden/INQACC/INQACC__happy_read_last.golden.json
+  - case: boundary_max_balance
+    fixture: fixtures/INQACC__boundary_max_balance.json
+    golden: ../golden/INQACC/INQACC__boundary_max_balance.golden.json
+  - case: open_cursor_sqlcode_failure
+    fixture: fixtures/INQACC__open_cursor_sqlcode_failure.json
+    golden: ../golden/INQACC/INQACC__open_cursor_sqlcode_failure.golden.json
+  - case: fetch_sqlcode_failure
+    fixture: fixtures/INQACC__fetch_sqlcode_failure.json
+    golden: ../golden/INQACC/INQACC__fetch_sqlcode_failure.golden.json
+  - case: close_cursor_sqlcode_failure
+    fixture: fixtures/INQACC__close_cursor_sqlcode_failure.json
+    golden: ../golden/INQACC/INQACC__close_cursor_sqlcode_failure.golden.json
+  - case: read_last_sqlcode_failure
+    fixture: fixtures/INQACC__read_last_sqlcode_failure.json
+    golden: ../golden/INQACC/INQACC__read_last_sqlcode_failure.golden.json

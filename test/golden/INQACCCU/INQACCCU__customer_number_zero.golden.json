@@ -1,0 +1,16 @@
+{
+  "program": "INQACCCU",
+  "case": "customer_number_zero",
+  "commarea_out": {
+    "CUSTOMER-NUMBER": "0000000000",
+    "NUMBER-OF-ACCOUNTS": "00000000",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "1",
+    "CUSTOMER-FOUND": "N",
+    "ACCOUNT-DETAILS": []
+  },
+  "datastore_after": {
+    "ACCOUNT": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. CUSTOMER-NUMBER=0 hits the explicit short-circuit in CUSTOMER-CHECK (CC010): CUSTOMER-FOUND='N', NUMBER-OF-ACCOUNTS=0, no INQCUST LINK. PREMIERE then sets COMM-SUCCESS='N', COMM-FAIL-CODE='1' and returns. Identical handling exists for CUSTOMER-NUMBER=9999999999."
+}

@@ -1,0 +1,50 @@
+{
+  "program": "UPDACC",
+  "case": "update_sqlcode_failure",
+  "description": "Existing account, valid type, SELECT ok, but a forced non-zero SQLCODE on the EXEC SQL UPDATE. COMM-SUCCESS='N', GO TO UAD999. The UPDATE does not commit; ACCOUNT unchanged. UPDACC has no abend handler — it simply returns.",
+  "commarea_in": {
+    "COMM-EYE": "    ",
+    "COMM-CUSTNO": "          ",
+    "COMM-SCODE": "000000",
+    "COMM-ACCNO": "00000001",
+    "COMM-ACC-TYPE": "SAVING  ",
+    "COMM-INT-RATE": "0003.75",
+    "COMM-OPENED": "00000000",
+    "COMM-OVERDRAFT": "00001000",
+    "COMM-LAST-STMT-DT": "00000000",
+    "COMM-NEXT-STMT-DT": "00000000",
+    "COMM-AVAIL-BAL": "0000000000.00",
+    "COMM-ACTUAL-BAL": "0000000000.00",
+    "COMM-SUCCESS": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "eibtrnid": "OUAC",
+    "sql_force": {
+      "operation": "UPDATE ACCOUNT",
+      "sqlcode": -911
+    }
+  },
+  "datastore_seed": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "1.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      }
+    ]
+  }
+}
