@@ -1,0 +1,31 @@
+{
+  "program": "UPDCUST",
+  "case": "fail_code_4",
+  "commarea_out": {
+    "COMM-EYE": "    ",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000000005",
+    "COMM-NAME": "                                                            ",
+    "COMM-ADDR": "                                                                                                                                                                ",
+    "COMM-DOB": "15071985",
+    "COMM-CREDIT-SCORE": "750",
+    "COMM-CS-REVIEW-DATE": "01012020",
+    "COMM-UPD-SUCCESS": "N",
+    "COMM-UPD-FAIL-CD": "4"
+  },
+  "datastore_after": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-EYECATCHER": "CUST",
+        "CUSTOMER-SORTCODE": "987654",
+        "CUSTOMER-NUMBER": "0000000005",
+        "CUSTOMER-NAME": "Mr Alan Brown                                               ",
+        "CUSTOMER-ADDRESS": "12 High Street, Townsville                                                                                                                                      ",
+        "CUSTOMER-DATE-OF-BIRTH": "15071985",
+        "CUSTOMER-CREDIT-SCORE": "750",
+        "CUSTOMER-CS-REVIEW-DATE": "01012020"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Both fields empty -> fail code 4; no REWRITE, file unchanged."
+}

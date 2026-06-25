@@ -1,0 +1,20 @@
+{
+  "program": "INQCUST",
+  "case": "ncs_browse_fail",
+  "commarea_out": {
+    "INQCUST-EYE": "    ",
+    "INQCUST-SCODE": "987654",
+    "INQCUST-CUSTNO": "9999999999",
+    "INQCUST-NAME": "                                                            ",
+    "INQCUST-ADDR": "                                                                                                                                                                ",
+    "INQCUST-DOB": "00000000",
+    "INQCUST-CREDIT-SCORE": "000",
+    "INQCUST-CS-REVIEW-DT": "00000000",
+    "INQCUST-INQ-SUCCESS": "N",
+    "INQCUST-INQ-FAIL-CD": "9"
+  },
+  "datastore_after": {
+    "CUSTOMER": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Empty file -> browse non-NORMAL -> fail code 9; no record returned."
+}

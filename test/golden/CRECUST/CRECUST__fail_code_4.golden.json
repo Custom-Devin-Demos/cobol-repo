@@ -1,0 +1,21 @@
+{
+  "program": "CRECUST",
+  "case": "fail_code_4",
+  "commarea_out": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-SORTCODE": "000000",
+    "COMM-NUMBER": "0000000000",
+    "COMM-NAME": "Mr Bob Newman                                               ",
+    "COMM-ADDRESS": "5 Market Square, Riverside                                                                                                                                      ",
+    "COMM-DATE-OF-BIRTH": "15071985",
+    "COMM-CREDIT-SCORE": "500",
+    "COMM-CS-REVIEW-DATE": "02012020",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "4"
+  },
+  "datastore_after": {
+    "CUSTOMER": [],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Missing control record -> named-counter READ non-NORMAL -> fail code 4 (DEQ issued). No customer/PROCTRAN written."
+}

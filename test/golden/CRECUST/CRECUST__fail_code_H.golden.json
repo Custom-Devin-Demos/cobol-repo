@@ -1,0 +1,31 @@
+{
+  "program": "CRECUST",
+  "case": "fail_code_H",
+  "commarea_out": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-SORTCODE": "000000",
+    "COMM-NUMBER": "0000000000",
+    "COMM-NAME": "Mr Bob Newman                                               ",
+    "COMM-ADDRESS": "5 Market Square, Riverside                                                                                                                                      ",
+    "COMM-DATE-OF-BIRTH": "15071985",
+    "COMM-CREDIT-SCORE": "000",
+    "COMM-CS-REVIEW-DATE": "01012020",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "H"
+  },
+  "datastore_after": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-CONTROL-EYECATCHER": "CTRL",
+        "CUSTOMER-CONTROL-SORTCODE": "000000",
+        "CUSTOMER-CONTROL-NUMBER": "9999999999",
+        "NUMBER-OF-CUSTOMERS": "0000000009",
+        "LAST-CUSTOMER-NUMBER": "0000000009",
+        "CUSTOMER-CONTROL-SUCCESS-FLAG": "Y",
+        "CUSTOMER-CONTROL-FAIL-CODE": " "
+      }
+    ],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Unknown child completion status -> fail code H, credit score 0, review date today. No writes."
+}

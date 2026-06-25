@@ -1,0 +1,103 @@
+{
+  "program": "CRECUST",
+  "source": "src/base/cobol_src/CRECUST.cbl",
+  "commarea_copybook": "src/base/cobol_copy/CRECUST.cpy",
+  "invocation": "EXEC CICS LINK PROGRAM('CRECUST') COMMAREA(CRECUST copybook). The async credit check fans out transactions OCR1-OCR5 over channel CIPCREDCHANN (containers CIPA-CIPE); the harness stubs the CRDTAGY* agencies per the fixture's injections.credit_check directive.",
+  "datastores": [
+    "CUSTOMER",
+    "PROCTRAN"
+  ],
+  "cases": [
+    {
+      "case": "happy_path",
+      "fixture": "test/CRECUST/fixtures/CRECUST__happy_path.json",
+      "golden": "test/golden/CRECUST/CRECUST__happy_path.golden.json"
+    },
+    {
+      "case": "fail_code_T",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_T.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_T.golden.json"
+    },
+    {
+      "case": "fail_code_O",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_O.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_O.golden.json"
+    },
+    {
+      "case": "fail_code_Z",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_Z.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_Z.golden.json"
+    },
+    {
+      "case": "fail_code_Y",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_Y.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_Y.golden.json"
+    },
+    {
+      "case": "fail_code_3",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_3.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_3.golden.json"
+    },
+    {
+      "case": "fail_code_4",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_4.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_4.golden.json"
+    },
+    {
+      "case": "fail_code_1",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_1.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_1.golden.json"
+    },
+    {
+      "case": "fail_code_A",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_A.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_A.golden.json"
+    },
+    {
+      "case": "fail_code_B",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_B.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_B.golden.json"
+    },
+    {
+      "case": "fail_code_C",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_C.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_C.golden.json"
+    },
+    {
+      "case": "fail_code_D",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_D.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_D.golden.json"
+    },
+    {
+      "case": "fail_code_E",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_E.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_E.golden.json"
+    },
+    {
+      "case": "fail_code_F",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_F.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_F.golden.json"
+    },
+    {
+      "case": "fail_code_G",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_G.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_G.golden.json"
+    },
+    {
+      "case": "fail_code_H",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_H.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_H.golden.json"
+    },
+    {
+      "case": "fail_code_5",
+      "fixture": "test/CRECUST/fixtures/CRECUST__fail_code_5.json",
+      "golden": "test/golden/CRECUST/CRECUST__fail_code_5.golden.json"
+    },
+    {
+      "case": "proctran_insert_fail",
+      "fixture": "test/CRECUST/fixtures/CRECUST__proctran_insert_fail.json",
+      "golden": "test/golden/CRECUST/CRECUST__proctran_insert_fail.golden.json"
+    }
+  ],
+  "note": "Declarative driver. The shared harness (test/harness/) owns the runner; it loads each fixture, applies the injections, seeds the datastores, invokes the program via its COMMAREA, and diffs the emitted commarea_out + datastore_after against the golden."
+}

@@ -1,0 +1,42 @@
+{
+  "program": "INQCUST",
+  "source": "src/base/cobol_src/INQCUST.cbl",
+  "commarea_copybook": "src/base/cobol_copy/INQCUST.cpy",
+  "invocation": "EXEC CICS LINK PROGRAM('INQCUST') COMMAREA(INQCUST copybook).",
+  "datastores": [
+    "CUSTOMER"
+  ],
+  "cases": [
+    {
+      "case": "happy_path",
+      "fixture": "test/INQCUST/fixtures/INQCUST__happy_path.json",
+      "golden": "test/golden/INQCUST/INQCUST__happy_path.golden.json"
+    },
+    {
+      "case": "not_found",
+      "fixture": "test/INQCUST/fixtures/INQCUST__not_found.json",
+      "golden": "test/golden/INQCUST/INQCUST__not_found.golden.json"
+    },
+    {
+      "case": "last_customer",
+      "fixture": "test/INQCUST/fixtures/INQCUST__last_customer.json",
+      "golden": "test/golden/INQCUST/INQCUST__last_customer.golden.json"
+    },
+    {
+      "case": "random_customer",
+      "fixture": "test/INQCUST/fixtures/INQCUST__random_customer.json",
+      "golden": "test/golden/INQCUST/INQCUST__random_customer.golden.json"
+    },
+    {
+      "case": "ncs_browse_fail",
+      "fixture": "test/INQCUST/fixtures/INQCUST__ncs_browse_fail.json",
+      "golden": "test/golden/INQCUST/INQCUST__ncs_browse_fail.golden.json"
+    },
+    {
+      "case": "storm_drain",
+      "fixture": "test/INQCUST/fixtures/INQCUST__storm_drain.json",
+      "golden": "test/golden/INQCUST/INQCUST__storm_drain.golden.json"
+    }
+  ],
+  "note": "Declarative driver. The shared harness (test/harness/) owns the runner; it loads each fixture, applies the injections, seeds the datastores, invokes the program via its COMMAREA, and diffs the emitted commarea_out + datastore_after against the golden."
+}

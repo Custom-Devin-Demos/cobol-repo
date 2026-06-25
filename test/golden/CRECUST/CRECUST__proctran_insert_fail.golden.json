@@ -1,0 +1,36 @@
+{
+  "program": "CRECUST",
+  "case": "proctran_insert_fail",
+  "commarea_out": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-SORTCODE": "000000",
+    "COMM-NUMBER": "0000000010",
+    "COMM-NAME": "Mr Bob Newman                                               ",
+    "COMM-ADDRESS": "5 Market Square, Riverside                                                                                                                                      ",
+    "COMM-DATE-OF-BIRTH": "15071985",
+    "COMM-CREDIT-SCORE": "500",
+    "COMM-CS-REVIEW-DATE": "02012020",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": " "
+  },
+  "abend": {
+    "abcode": "HWPT",
+    "linked_program": "ABNDPROC",
+    "note": "EXEC CICS ABEND ABCODE('HWPT') after LINK to ABNDPROC and DEQ of the named counter."
+  },
+  "datastore_after": {
+    "CUSTOMER": [
+      {
+        "CUSTOMER-CONTROL-EYECATCHER": "CTRL",
+        "CUSTOMER-CONTROL-SORTCODE": "000000",
+        "CUSTOMER-CONTROL-NUMBER": "9999999999",
+        "NUMBER-OF-CUSTOMERS": "0000000009",
+        "LAST-CUSTOMER-NUMBER": "0000000009",
+        "CUSTOMER-CONTROL-SUCCESS-FLAG": "Y",
+        "CUSTOMER-CONTROL-FAIL-CODE": " "
+      }
+    ],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. PROCTRAN INSERT SQLCODE<>0 -> abend HWPT. The abend triggers CICS dynamic transaction backout, so the CUSTOMER WRITE, the control-record updates and the (failed) PROCTRAN INSERT are all rolled back; datastores return to the seed state. ABNDFILE receives an abend audit record via ABNDPROC. COMM-SUCCESS is not set to Y; COMM-NUMBER (0000000010) was set during allocation."
+}
