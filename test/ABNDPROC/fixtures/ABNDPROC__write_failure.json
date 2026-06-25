@@ -1,0 +1,43 @@
+{
+  "program": "ABNDPROC",
+  "case": "write_failure",
+  "description": "ABNDFILE already contains a record with the same 12-byte VSAM key, so EXEC CICS WRITE returns DUPREC (RESP NOT= NORMAL); ABNDPROC logs diagnostics and returns without writing.",
+  "commarea_in": {
+    "ABND-UTIME-KEY": "000000000000000",
+    "ABND-TASKNO-KEY": "0001",
+    "ABND-APPLID": "CICSTEST",
+    "ABND-TRANID": "OCRA",
+    "ABND-DATE": "01.01.2020",
+    "ABND-TIME": "00:00:00",
+    "ABND-CODE": "HWPT",
+    "ABND-PROGRAM": "CREACC  ",
+    "ABND-RESPCODE": "+00000000",
+    "ABND-RESP2CODE": "+00000000",
+    "ABND-SQLCODE": "-00000803",
+    "ABND-FREEFORM": "WPD010  - PROCTRAN DB2 INSERT issue. EIBRESP=+00000000 RESP2=+00000000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {
+    "ABNDFILE": [
+      {
+        "ABND-UTIME-KEY": "000000000000000",
+        "ABND-TASKNO-KEY": "0001",
+        "ABND-APPLID": "CICSTEST",
+        "ABND-TRANID": "OHEL",
+        "ABND-DATE": "01.01.2020",
+        "ABND-TIME": "00:00:00",
+        "ABND-CODE": "AEXY",
+        "ABND-PROGRAM": "BNKMENU ",
+        "ABND-RESPCODE": "+00000000",
+        "ABND-RESP2CODE": "+00000000",
+        "ABND-SQLCODE": "+00000000",
+        "ABND-FREEFORM": "Pre-existing abend record occupying the same VSAM key.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  "
+      }
+    ]
+  }
+}

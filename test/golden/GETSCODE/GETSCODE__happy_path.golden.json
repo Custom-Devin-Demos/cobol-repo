@@ -1,0 +1,9 @@
+{
+  "program": "GETSCODE",
+  "case": "happy_path",
+  "commarea_out": {
+    "SORTCODE": "987654"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. GETSCODE moves LITERAL-SORTCODE (PIC 9(6) VALUE 987654, from SORTCODE.cpy) into the X(6) COMMAREA field SORTCODE, yielding the characters \"987654\", then EXEC CICS RETURN. No datastore is touched and no nondeterminism is present."
+}

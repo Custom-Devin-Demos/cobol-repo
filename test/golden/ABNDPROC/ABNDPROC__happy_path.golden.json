@@ -1,0 +1,37 @@
+{
+  "program": "ABNDPROC",
+  "case": "happy_path",
+  "commarea_out": {
+    "ABND-UTIME-KEY": "000000000000000",
+    "ABND-TASKNO-KEY": "0001",
+    "ABND-APPLID": "CICSTEST",
+    "ABND-TRANID": "OCRA",
+    "ABND-DATE": "01.01.2020",
+    "ABND-TIME": "00:00:00",
+    "ABND-CODE": "HWPT",
+    "ABND-PROGRAM": "CREACC  ",
+    "ABND-RESPCODE": "+00000000",
+    "ABND-RESP2CODE": "+00000000",
+    "ABND-SQLCODE": "-00000803",
+    "ABND-FREEFORM": "WPD010  - PROCTRAN DB2 INSERT issue. EIBRESP=+00000000 RESP2=+00000000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  "
+  },
+  "datastore_after": {
+    "ABNDFILE": [
+      {
+        "ABND-UTIME-KEY": "000000000000000",
+        "ABND-TASKNO-KEY": "0001",
+        "ABND-APPLID": "CICSTEST",
+        "ABND-TRANID": "OCRA",
+        "ABND-DATE": "01.01.2020",
+        "ABND-TIME": "00:00:00",
+        "ABND-CODE": "HWPT",
+        "ABND-PROGRAM": "CREACC  ",
+        "ABND-RESPCODE": "+00000000",
+        "ABND-RESP2CODE": "+00000000",
+        "ABND-SQLCODE": "-00000803",
+        "ABND-FREEFORM": "WPD010  - PROCTRAN DB2 INSERT issue. EIBRESP=+00000000 RESP2=+00000000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  "
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. ABNDPROC MOVEs DFHCOMMAREA into WS-ABND-AREA and EXEC CICS WRITE FILE('ABNDFILE') RIDFLD(ABND-VSAM-KEY); RESP=NORMAL so the record is persisted (one new ABNDFILE row) and control returns via GET-ME-OUT-OF-HERE. ABNDPROC does not modify the COMMAREA, so commarea_out == commarea_in. Date/time/applid/utime/taskno were neutralized to the standard fixed injections in the input COMMAREA (these are computed by the caller, not by ABNDPROC)."
+}
