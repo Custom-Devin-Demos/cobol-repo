@@ -1,0 +1,9 @@
+{
+  "program": "GETSCODE",
+  "case": "happy_path",
+  "commarea_out": {
+    "SORTCODE": "987654"
+  },
+  "datastore_after": {},
+  "notes": "Derived from static source analysis / off-platform GnuCOBOL run; to be confirmed against a live CICS/Db2/VSAM region by the harness."
+}
