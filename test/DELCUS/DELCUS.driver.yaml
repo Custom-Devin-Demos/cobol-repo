@@ -1,0 +1,37 @@
+# Declarative characterization-test driver for DELCUS.
+# The concrete runner is owned by the harness session (test/harness/). This file
+# only declares the program under test, how it is invoked, and the fixture ->
+# golden pairs so it can be wired up trivially once the runner lands.
+program: DELCUS
+design_doc: doc/design/DELCUS.md
+invocation:
+  type: commarea
+  commarea_copybook: src/base/cobol_copy/DELCUS.cpy
+  description: >
+    EXEC CICS LINK PROGRAM(DELCUS) with the DELCUS COMMAREA. Collaborators
+    INQCUST, INQACCCU and DELACC are linked in turn and are driven by the seeded
+    CUSTOMER (VSAM) and ACCOUNT (Db2) state; PROCTRAN (Db2) rows are appended.
+collaborators:
+  - INQCUST
+  - INQACCCU
+  - DELACC
+datastores:
+  - CUSTOMER
+  - ACCOUNT
+  - PROCTRAN
+cases:
+  - case: happy_path
+    fixture: test/DELCUS/fixtures/DELCUS__happy_path.json
+    golden: test/golden/DELCUS/DELCUS__happy_path.golden.json
+  - case: happy_path_no_accounts
+    fixture: test/DELCUS/fixtures/DELCUS__happy_path_no_accounts.json
+    golden: test/golden/DELCUS/DELCUS__happy_path_no_accounts.golden.json
+  - case: customer_not_found
+    fixture: test/DELCUS/fixtures/DELCUS__customer_not_found.json
+    golden: test/golden/DELCUS/DELCUS__customer_not_found.golden.json
+  - case: delacc_child_failure_mid_cascade
+    fixture: test/DELCUS/fixtures/DELCUS__delacc_child_failure_mid_cascade.json
+    golden: test/golden/DELCUS/DELCUS__delacc_child_failure_mid_cascade.golden.json
+  - case: proctran_insert_failure
+    fixture: test/DELCUS/fixtures/DELCUS__proctran_insert_failure.json
+    golden: test/golden/DELCUS/DELCUS__proctran_insert_failure.golden.json

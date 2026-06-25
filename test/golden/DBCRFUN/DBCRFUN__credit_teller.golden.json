@@ -1,0 +1,45 @@
+{
+  "program": "DBCRFUN",
+  "case": "credit_teller",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. COMM-AMT>0 so no debit/insufficient-funds guard; account is CURRENT so the MORTGAGE/LOAN check is skipped. Balances: 500.00+75.00=575.00 (avail+actual). UPDATE succeeds; WRITE-TO-PROCTRAN-DB2 writes a teller credit: TYPE='CRE', DESC='COUNTER RECVED' (FACILTYPE not 496), AMOUNT=+75.00, DATE/TIME from the fixed clock, REF from EIBTASKN. COMM-SUCCESS='Y', COMM-FAIL-CODE='0'.",
+  "commarea_out": {
+    "COMM-ACCNO": "00000001",
+    "COMM-AMT": "+0000000075.00",
+    "COMM-SORTC": "987654",
+    "COMM-AV-BAL": "+0000000575.00",
+    "COMM-ACT-BAL": "+0000000575.00",
+    "COMM-SUCCESS": "Y",
+    "COMM-FAIL-CODE": "0"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000575.00",
+        "actual_balance": "+0000000575.00"
+      }
+    ],
+    "PROCTRAN": [
+      {
+        "eyecatcher": "PRTR",
+        "sortcode": "987654",
+        "number": "00000001",
+        "date": "20200101",
+        "time": "000000",
+        "ref": "000000000001",
+        "type": "CRE",
+        "desc": "COUNTER RECVED                          ",
+        "amount": "+0000000075.00"
+      }
+    ]
+  }
+}

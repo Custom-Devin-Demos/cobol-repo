@@ -1,0 +1,33 @@
+{
+  "program": "DBCRFUN",
+  "case": "insufficient_funds",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. COMM-AMT<0 and COMM-FACILTYPE=496; account is CURRENT so the MORTGAGE/LOAN check passes. WS-DIFFERENCE=500.00+(-800.00)=-300.00 which is <0, so UAD010 sets COMM-SUCCESS='N', COMM-FAIL-CODE='3' and GO TO UAD999. No UPDATE / no PROCTRAN; COMM-AV-BAL/COMM-ACT-BAL never assigned. No datastore change.",
+  "commarea_out": {
+    "COMM-ACCNO": "00000001",
+    "COMM-AMT": "-0000000800.00",
+    "COMM-SORTC": "987654",
+    "COMM-AV-BAL": "+0000000000.00",
+    "COMM-ACT-BAL": "+0000000000.00",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "3"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000500.00",
+        "actual_balance": "+0000000500.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

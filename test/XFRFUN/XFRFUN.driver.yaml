@@ -1,0 +1,44 @@
+# Declarative characterization-test driver for XFRFUN.
+# The concrete runner is owned by the harness session (test/harness/). This file
+# only declares the program under test, how it is invoked, and the fixture ->
+# golden pairs so it can be wired up trivially once the runner lands.
+program: XFRFUN
+design_doc: doc/design/XFRFUN.md
+invocation:
+  type: commarea
+  commarea_copybook: src/base/cobol_copy/XFRFUN.cpy
+  description: >
+    EXEC CICS LINK PROGRAM(XFRFUN) with the XFRFUN COMMAREA. The FROM and TO
+    ACCOUNT rows are SELECTed/UPDATEd in Db2 and, on success, a single TFR row is
+    INSERTed into PROCTRAN (Db2).
+datastores:
+  - ACCOUNT
+  - PROCTRAN
+cases:
+  - case: happy_path
+    fixture: test/XFRFUN/fixtures/XFRFUN__happy_path.json
+    golden: test/golden/XFRFUN/XFRFUN__happy_path.golden.json
+  - case: negative_amount
+    fixture: test/XFRFUN/fixtures/XFRFUN__negative_amount.json
+    golden: test/golden/XFRFUN/XFRFUN__negative_amount.golden.json
+  - case: from_account_not_found
+    fixture: test/XFRFUN/fixtures/XFRFUN__from_account_not_found.json
+    golden: test/golden/XFRFUN/XFRFUN__from_account_not_found.golden.json
+  - case: to_account_not_found
+    fixture: test/XFRFUN/fixtures/XFRFUN__to_account_not_found.json
+    golden: test/golden/XFRFUN/XFRFUN__to_account_not_found.golden.json
+  - case: same_account
+    fixture: test/XFRFUN/fixtures/XFRFUN__same_account.json
+    golden: test/golden/XFRFUN/XFRFUN__same_account.golden.json
+  - case: update_failure
+    fixture: test/XFRFUN/fixtures/XFRFUN__update_failure.json
+    golden: test/golden/XFRFUN/XFRFUN__update_failure.golden.json
+  - case: proctran_insert_failure
+    fixture: test/XFRFUN/fixtures/XFRFUN__proctran_insert_failure.json
+    golden: test/golden/XFRFUN/XFRFUN__proctran_insert_failure.golden.json
+  - case: boundary_exact_zero_from_balance
+    fixture: test/XFRFUN/fixtures/XFRFUN__boundary_exact_zero_from_balance.json
+    golden: test/golden/XFRFUN/XFRFUN__boundary_exact_zero_from_balance.golden.json
+  - case: boundary_overdraft_negative
+    fixture: test/XFRFUN/fixtures/XFRFUN__boundary_overdraft_negative.json
+    golden: test/golden/XFRFUN/XFRFUN__boundary_overdraft_negative.golden.json

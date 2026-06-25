@@ -1,0 +1,52 @@
+{
+  "program": "DELCUS",
+  "case": "proctran_insert_failure",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The injected non-zero SQLCODE on the ODC INSERT INTO PROCTRAN drives the SQLCODE-not-0 path in WPCD010, which links to the abend handler and issues EXEC CICS ABEND ABCODE('HWPT') NODUMP. Under CICS the task abend backs out the in-flight UOW, so the account delete, customer delete and the ODA PROCTRAN row written earlier in the same UOW are all rolled back; committed state equals the seed. COMM-DEL-SUCCESS is never set to 'Y' (the abend occurs before the success move) and the COMMAREA is not returned cleanly to the caller.",
+  "abend": {
+    "abcode": "HWPT",
+    "rolled_back": true
+  },
+  "commarea_out": {
+    "COMM-EYE": "CUST",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000001000",
+    "COMM-NAME": "SMITH JOHN                                                  ",
+    "COMM-ADDR": "1 HIGH ST, ANYTOWN                                                                                                                                              ",
+    "COMM-DOB": "19800101",
+    "COMM-CREDIT-SCORE": "500",
+    "COMM-CS-REVIEW-DATE": "20200101",
+    "COMM-DEL-SUCCESS": " ",
+    "COMM-DEL-FAIL-CD": " "
+  },
+  "datastore_after": {
+    "CUSTOMER": [
+      {
+        "eyecatcher": "CUST",
+        "sortcode": "987654",
+        "number": "0000001000",
+        "name": "SMITH JOHN                                                  ",
+        "address": "1 HIGH ST, ANYTOWN                                                                                                                                              ",
+        "dob": "19800101",
+        "credit_score": "500",
+        "cs_review_date": "20200101"
+      }
+    ],
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000100.00",
+        "actual_balance": "+0000000100.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

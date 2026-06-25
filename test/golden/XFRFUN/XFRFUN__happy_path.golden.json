@@ -1,0 +1,63 @@
+{
+  "program": "XFRFUN",
+  "case": "happy_path",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. FROM debit: 500.00-50.00=450.00 (avail+actual). TO credit: 100.00+50.00=150.00. Both COMMAREA balance pairs are populated; COMM-FAIL-CODE is not reset on success so it echoes the space passed in. PROCTRAN TFR row: SORTCODE=COMM-FSCODE, NUMBER=COMM-FACCNO, AMOUNT=COMM-AMT, DESC='TRANSFER' header (26) + COMM-TSCODE (6) + COMM-TACCNO (8); date/time from the fixed clock, ref from EIBTASKN.",
+  "commarea_out": {
+    "COMM-FACCNO": "00000001",
+    "COMM-FSCODE": "987654",
+    "COMM-TACCNO": "00000002",
+    "COMM-TSCODE": "987654",
+    "COMM-AMT": "+0000000050.00",
+    "COMM-FAVBAL": "+0000000450.00",
+    "COMM-FACTBAL": "+0000000450.00",
+    "COMM-TAVBAL": "+0000000150.00",
+    "COMM-TACTBAL": "+0000000150.00",
+    "COMM-FAIL-CODE": " ",
+    "COMM-SUCCESS": "Y"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000450.00",
+        "actual_balance": "+0000000450.00"
+      },
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000002000",
+        "sortcode": "987654",
+        "number": "00000002",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000150.00",
+        "actual_balance": "+0000000150.00"
+      }
+    ],
+    "PROCTRAN": [
+      {
+        "eyecatcher": "PRTR",
+        "sortcode": "987654",
+        "number": "00000001",
+        "date": "20200101",
+        "time": "000000",
+        "ref": "000000000001",
+        "type": "TFR",
+        "desc": "TRANSFER                  98765400000002",
+        "amount": "+0000000050.00"
+      }
+    ]
+  }
+}

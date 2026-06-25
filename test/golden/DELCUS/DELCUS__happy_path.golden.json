@@ -1,0 +1,56 @@
+{
+  "program": "DELCUS",
+  "case": "happy_path",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Two accounts are deleted by the DELACC collaborator (each writing an ODA PROCTRAN row with PROCTRAN_AMOUNT = the account's actual balance), then DELCUS deletes the CUSTOMER VSAM record and writes the ODC row (PROCTRAN_AMOUNT = 0). PROCTRAN_DATE/TIME come from the fixed clock; PROCTRAN_REF from EIBTASKN. ODA desc = customer(10)+acctype(8)+lastDDMMYYYY(8)+nextDDMMYYYY(8)+'DELETE'. ODC desc = sortcode(6)+number(10)+name(14)+dob 'DD/MM/YYYY'(10).",
+  "commarea_out": {
+    "COMM-EYE": "CUST",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000001000",
+    "COMM-NAME": "SMITH JOHN                                                  ",
+    "COMM-ADDR": "1 HIGH ST, ANYTOWN                                                                                                                                              ",
+    "COMM-DOB": "19800101",
+    "COMM-CREDIT-SCORE": "500",
+    "COMM-CS-REVIEW-DATE": "20200101",
+    "COMM-DEL-SUCCESS": "Y",
+    "COMM-DEL-FAIL-CD": " "
+  },
+  "datastore_after": {
+    "CUSTOMER": [],
+    "ACCOUNT": [],
+    "PROCTRAN": [
+      {
+        "eyecatcher": "PRTR",
+        "sortcode": "987654",
+        "number": "00000001",
+        "date": "20200101",
+        "time": "000000",
+        "ref": "000000000001",
+        "type": "ODA",
+        "desc": "0000001000CURRENT 0112201901012020DELETE",
+        "amount": "+0000000100.00"
+      },
+      {
+        "eyecatcher": "PRTR",
+        "sortcode": "987654",
+        "number": "00000002",
+        "date": "20200101",
+        "time": "000000",
+        "ref": "000000000001",
+        "type": "ODA",
+        "desc": "0000001000SAVING  0112201901012020DELETE",
+        "amount": "+0000000250.50"
+      },
+      {
+        "eyecatcher": "PRTR",
+        "sortcode": "987654",
+        "number": "00000000",
+        "date": "20200101",
+        "time": "000000",
+        "ref": "000000000001",
+        "type": "ODC",
+        "desc": "9876540000001000SMITH JOHN    01/01/1980",
+        "amount": "+0000000000.00"
+      }
+    ]
+  }
+}
