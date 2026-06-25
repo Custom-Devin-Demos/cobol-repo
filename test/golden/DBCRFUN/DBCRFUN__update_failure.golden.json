@@ -1,0 +1,33 @@
+{
+  "program": "DBCRFUN",
+  "case": "update_failure",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The SELECT succeeds and funds are sufficient; the new balances (450.00) are computed and the injected non-zero SQLCODE is returned by the ACCOUNT UPDATE. The program moves the computed balances to COMM-AV-BAL/COMM-ACT-BAL (lines before the SQLCODE check), then the SQLCODE-not-0 path sets COMM-SUCCESS='N', COMM-FAIL-CODE='2' and GO TO UAD999. The uncommitted update is not visible; no PROCTRAN row is written, so committed state equals the seed.",
+  "commarea_out": {
+    "COMM-ACCNO": "00000001",
+    "COMM-AMT": "-0000000050.00",
+    "COMM-SORTC": "987654",
+    "COMM-AV-BAL": "+0000000450.00",
+    "COMM-ACT-BAL": "+0000000450.00",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "2"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000500.00",
+        "actual_balance": "+0000000500.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

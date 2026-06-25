@@ -1,0 +1,29 @@
+{
+  "program": "DELCUS",
+  "case": "customer_not_found",
+  "description": "Customer 0000009999 does not exist in CUSTOMER VSAM, so the INQCUST collaborator returns INQ-SUCCESS='N' / INQ-FAIL-CD='1'. Expect an early RETURN with COMM-DEL-SUCCESS='N', COMM-DEL-FAIL-CD='1' and no datastore mutation.",
+  "commarea_in": {
+    "COMM-EYE": "CUST",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000009999",
+    "COMM-NAME": "                                                            ",
+    "COMM-ADDR": "                                                                                                                                                                ",
+    "COMM-DOB": "00000000",
+    "COMM-CREDIT-SCORE": "000",
+    "COMM-CS-REVIEW-DATE": "00000000",
+    "COMM-DEL-SUCCESS": " ",
+    "COMM-DEL-FAIL-CD": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "random_seed": 1
+  },
+  "datastore_seed": {
+    "CUSTOMER": [],
+    "ACCOUNT": [],
+    "PROCTRAN": []
+  }
+}

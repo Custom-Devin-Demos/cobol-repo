@@ -1,0 +1,33 @@
+{
+  "program": "DBCRFUN",
+  "case": "account_not_found",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The ACCOUNT SELECT for sortcode 987654 / account 00000099 returns SQLCODE +100, so UAD010 sets COMM-SUCCESS='N', COMM-FAIL-CODE='1' and GO TO UAD999 without UPDATE or PROCTRAN. COMM-AV-BAL/COMM-ACT-BAL are never assigned (remain the caller's zero input). No datastore change.",
+  "commarea_out": {
+    "COMM-ACCNO": "00000099",
+    "COMM-AMT": "+0000000100.00",
+    "COMM-SORTC": "987654",
+    "COMM-AV-BAL": "+0000000000.00",
+    "COMM-ACT-BAL": "+0000000000.00",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "1"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000500.00",
+        "actual_balance": "+0000000500.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "program": "DBCRFUN",
+  "case": "credit_teller",
+  "description": "Teller credit (COMM-FACILTYPE not 496) of +75.00 to CURRENT account 00000001 (balance 500.00). No payment guards run; balances rise to 575.00 and a PROCTRAN CRE row (desc 'COUNTER RECVED') is written. COMM-SUCCESS='Y'.",
+  "commarea_in": {
+    "COMM-ACCNO": "00000001",
+    "COMM-AMT": "+0000000075.00",
+    "COMM-SORTC": "987654",
+    "COMM-AV-BAL": "+0000000000.00",
+    "COMM-ACT-BAL": "+0000000000.00",
+    "COMM-ORIGIN": {
+      "COMM-APPLID": "CICSTEST",
+      "COMM-USERID": "USER0001",
+      "COMM-FACILITY-NAME": "TELLER  ",
+      "COMM-NETWRK-ID": "        ",
+      "COMM-FACILTYPE": 0
+    },
+    "COMM-SUCCESS": " ",
+    "COMM-FAIL-CODE": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "random_seed": 1
+  },
+  "datastore_seed": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000500.00",
+        "actual_balance": "+0000000500.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

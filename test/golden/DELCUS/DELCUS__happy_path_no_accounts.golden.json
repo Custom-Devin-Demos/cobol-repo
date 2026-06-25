@@ -1,0 +1,34 @@
+{
+  "program": "DELCUS",
+  "case": "happy_path_no_accounts",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. NUMBER-OF-ACCOUNTS = 0 so DELETE-ACCOUNTS is skipped; only the ODC customer-delete PROCTRAN row is written. PROCTRAN_DATE/TIME from the fixed clock; PROCTRAN_REF from EIBTASKN.",
+  "commarea_out": {
+    "COMM-EYE": "CUST",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000001000",
+    "COMM-NAME": "SMITH JOHN                                                  ",
+    "COMM-ADDR": "1 HIGH ST, ANYTOWN                                                                                                                                              ",
+    "COMM-DOB": "19800101",
+    "COMM-CREDIT-SCORE": "500",
+    "COMM-CS-REVIEW-DATE": "20200101",
+    "COMM-DEL-SUCCESS": "Y",
+    "COMM-DEL-FAIL-CD": " "
+  },
+  "datastore_after": {
+    "CUSTOMER": [],
+    "ACCOUNT": [],
+    "PROCTRAN": [
+      {
+        "eyecatcher": "PRTR",
+        "sortcode": "987654",
+        "number": "00000000",
+        "date": "20200101",
+        "time": "000000",
+        "ref": "000000000001",
+        "type": "ODC",
+        "desc": "9876540000001000SMITH JOHN    01/01/1980",
+        "amount": "+0000000000.00"
+      }
+    ]
+  }
+}

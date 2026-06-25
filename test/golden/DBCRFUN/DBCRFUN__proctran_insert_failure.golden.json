@@ -1,0 +1,34 @@
+{
+  "program": "DBCRFUN",
+  "case": "proctran_insert_failure",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The ACCOUNT UPDATE succeeds in-flight so COMM-AV-BAL/COMM-ACT-BAL=600.00. The injected non-zero SQLCODE on the PROCTRAN INSERT drives WTPD010's error path: EXEC CICS SYNCPOINT ROLLBACK (which succeeds here), then 'MOVE 02 TO COMM-FAIL-CODE'. Because COMM-FAIL-CODE is PIC X, only the leading '0' is stored, so the program returns COMM-SUCCESS='N' with COMM-FAIL-CODE='0'. The ROLLBACK backs out the ACCOUNT update, so committed state equals the seed and PROCTRAN stays empty. (Had the ROLLBACK failed, the program would LINK ABNDPROC and EXEC CICS ABEND ABCODE('HROL').)",
+  "abend": null,
+  "commarea_out": {
+    "COMM-ACCNO": "00000001",
+    "COMM-AMT": "+0000000100.00",
+    "COMM-SORTC": "987654",
+    "COMM-AV-BAL": "+0000000600.00",
+    "COMM-ACT-BAL": "+0000000600.00",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "0"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000500.00",
+        "actual_balance": "+0000000500.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

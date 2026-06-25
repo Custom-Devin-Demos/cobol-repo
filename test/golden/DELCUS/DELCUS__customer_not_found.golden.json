@@ -1,0 +1,22 @@
+{
+  "program": "DELCUS",
+  "case": "customer_not_found",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. INQCUST misses on the requested customer number and returns INQ-SUCCESS='N' with INQ-FAIL-CD='1'; DELCUS copies that into COMM-DEL-FAIL-CD and issues EXEC CICS RETURN before any delete. No datastore mutation.",
+  "commarea_out": {
+    "COMM-EYE": "CUST",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000009999",
+    "COMM-NAME": "                                                            ",
+    "COMM-ADDR": "                                                                                                                                                                ",
+    "COMM-DOB": "00000000",
+    "COMM-CREDIT-SCORE": "000",
+    "COMM-CS-REVIEW-DATE": "00000000",
+    "COMM-DEL-SUCCESS": "N",
+    "COMM-DEL-FAIL-CD": "1"
+  },
+  "datastore_after": {
+    "CUSTOMER": [],
+    "ACCOUNT": [],
+    "PROCTRAN": []
+  }
+}

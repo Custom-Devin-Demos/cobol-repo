@@ -1,0 +1,44 @@
+{
+  "program": "XFRFUN",
+  "case": "from_account_not_found",
+  "description": "FROM account 00000001 does not exist; TO account 00000002 does. FROM<TO so FROM is processed first and its SELECT returns +100. Expect ROLLBACK and a clean COMM-SUCCESS='N', COMM-FAIL-CODE='1' return with no datastore change.",
+  "commarea_in": {
+    "COMM-FACCNO": "00000001",
+    "COMM-FSCODE": "987654",
+    "COMM-TACCNO": "00000002",
+    "COMM-TSCODE": "987654",
+    "COMM-AMT": "+0000000050.00",
+    "COMM-FAVBAL": "+0000000000.00",
+    "COMM-FACTBAL": "+0000000000.00",
+    "COMM-TAVBAL": "+0000000000.00",
+    "COMM-TACTBAL": "+0000000000.00",
+    "COMM-FAIL-CODE": " ",
+    "COMM-SUCCESS": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "random_seed": 1
+  },
+  "datastore_seed": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000002000",
+        "sortcode": "987654",
+        "number": "00000002",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000100.00",
+        "actual_balance": "+0000000100.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

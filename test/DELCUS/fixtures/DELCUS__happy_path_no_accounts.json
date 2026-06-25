@@ -1,0 +1,40 @@
+{
+  "program": "DELCUS",
+  "case": "happy_path_no_accounts",
+  "description": "Boundary: customer 0000001000 exists but owns zero accounts (empty INQACCCU result). Expect DELETE-ACCOUNTS skipped, CUSTOMER deleted, only one ODC PROCTRAN row written, COMM-DEL-SUCCESS='Y'.",
+  "commarea_in": {
+    "COMM-EYE": "CUST",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000001000",
+    "COMM-NAME": "                                                            ",
+    "COMM-ADDR": "                                                                                                                                                                ",
+    "COMM-DOB": "00000000",
+    "COMM-CREDIT-SCORE": "000",
+    "COMM-CS-REVIEW-DATE": "00000000",
+    "COMM-DEL-SUCCESS": " ",
+    "COMM-DEL-FAIL-CD": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "random_seed": 1
+  },
+  "datastore_seed": {
+    "CUSTOMER": [
+      {
+        "eyecatcher": "CUST",
+        "sortcode": "987654",
+        "number": "0000001000",
+        "name": "SMITH JOHN                                                  ",
+        "address": "1 HIGH ST, ANYTOWN                                                                                                                                              ",
+        "dob": "19800101",
+        "credit_score": "500",
+        "cs_review_date": "20200101"
+      }
+    ],
+    "ACCOUNT": [],
+    "PROCTRAN": []
+  }
+}

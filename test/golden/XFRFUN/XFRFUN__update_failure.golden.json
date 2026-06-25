@@ -1,0 +1,55 @@
+{
+  "program": "XFRFUN",
+  "case": "update_failure",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The FROM SELECT succeeds; the injected non-zero SQLCODE on the FROM UPDATE drives UADF010's post-UPDATE SQLCODE-not-0 path, setting COMM-SUCCESS='N'/COMM-FAIL-CODE='3' and GO TO UADF999 (COMM-FAVBAL/COMM-FACTBAL never assigned). In UAD010 the FROM-failed branch sees COMM-FAIL-CODE not '1' and issues EXEC CICS ABEND ABCODE('FROM') NODUMP CANCEL. The UOW is backed out; ACCOUNT is unchanged and no PROCTRAN row is written.",
+  "abend": {
+    "abcode": "FROM",
+    "rolled_back": true
+  },
+  "commarea_out": {
+    "COMM-FACCNO": "00000001",
+    "COMM-FSCODE": "987654",
+    "COMM-TACCNO": "00000002",
+    "COMM-TSCODE": "987654",
+    "COMM-AMT": "+0000000050.00",
+    "COMM-FAVBAL": "+0000000000.00",
+    "COMM-FACTBAL": "+0000000000.00",
+    "COMM-TAVBAL": "+0000000000.00",
+    "COMM-TACTBAL": "+0000000000.00",
+    "COMM-FAIL-CODE": "3",
+    "COMM-SUCCESS": "N"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000500.00",
+        "actual_balance": "+0000000500.00"
+      },
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000002000",
+        "sortcode": "987654",
+        "number": "00000002",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000100.00",
+        "actual_balance": "+0000000100.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

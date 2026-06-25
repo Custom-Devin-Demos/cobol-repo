@@ -1,0 +1,41 @@
+{
+  "program": "XFRFUN",
+  "case": "same_account",
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. UAD010 sets COMM-SUCCESS='N', then the COMM-FACCNO=COMM-TACCNO (with equal sort codes) test links the abend handler and issues EXEC CICS ABEND ABCODE('SAME') NODUMP CANCEL before any SELECT/UPDATE. No clean COMMAREA return; the UOW is backed out so ACCOUNT is unchanged.",
+  "abend": {
+    "abcode": "SAME",
+    "rolled_back": true
+  },
+  "commarea_out": {
+    "COMM-FACCNO": "00000001",
+    "COMM-FSCODE": "987654",
+    "COMM-TACCNO": "00000001",
+    "COMM-TSCODE": "987654",
+    "COMM-AMT": "+0000000050.00",
+    "COMM-FAVBAL": "+0000000000.00",
+    "COMM-FACTBAL": "+0000000000.00",
+    "COMM-TAVBAL": "+0000000000.00",
+    "COMM-TACTBAL": "+0000000000.00",
+    "COMM-FAIL-CODE": " ",
+    "COMM-SUCCESS": "N"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000500.00",
+        "actual_balance": "+0000000500.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

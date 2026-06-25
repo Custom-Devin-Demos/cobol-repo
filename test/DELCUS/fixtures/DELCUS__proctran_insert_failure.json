@@ -1,0 +1,64 @@
+{
+  "program": "DELCUS",
+  "case": "proctran_insert_failure",
+  "description": "Customer 0000001000 owns one account. A forced SQL error is injected on the ODC INSERT INTO PROCTRAN in DELCUS (WPCD010). Expect EXEC CICS ABEND 'HWPT'; CICS backs out the whole UOW so the committed datastore state equals the seed (account delete, customer delete and the ODA row are all rolled back).",
+  "commarea_in": {
+    "COMM-EYE": "CUST",
+    "COMM-SCODE": "987654",
+    "COMM-CUSTNO": "0000001000",
+    "COMM-NAME": "                                                            ",
+    "COMM-ADDR": "                                                                                                                                                                ",
+    "COMM-DOB": "00000000",
+    "COMM-CREDIT-SCORE": "000",
+    "COMM-CS-REVIEW-DATE": "00000000",
+    "COMM-DEL-SUCCESS": " ",
+    "COMM-DEL-FAIL-CD": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "random_seed": 1,
+    "force_sql_error": [
+      {
+        "program": "DELCUS",
+        "datastore": "PROCTRAN",
+        "operation": "INSERT",
+        "when": { "type": "ODC" },
+        "sqlcode": -803
+      }
+    ]
+  },
+  "datastore_seed": {
+    "CUSTOMER": [
+      {
+        "eyecatcher": "CUST",
+        "sortcode": "987654",
+        "number": "0000001000",
+        "name": "SMITH JOHN                                                  ",
+        "address": "1 HIGH ST, ANYTOWN                                                                                                                                              ",
+        "dob": "19800101",
+        "credit_score": "500",
+        "cs_review_date": "20200101"
+      }
+    ],
+    "ACCOUNT": [
+      {
+        "eyecatcher": "ACCT",
+        "customer_number": "0000001000",
+        "sortcode": "987654",
+        "number": "00000001",
+        "type": "CURRENT ",
+        "interest_rate": "0000.00",
+        "opened": "20190101",
+        "overdraft_limit": "00000000",
+        "last_statement": "20191201",
+        "next_statement": "20200101",
+        "available_balance": "+0000000100.00",
+        "actual_balance": "+0000000100.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}
