@@ -1,0 +1,44 @@
+{
+  "program": "CREACC",
+  "case": "fail_code_7_account_insert_failure",
+  "commarea_out": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000101",
+    "COMM-ACC-TYPE": "CURRENT ",
+    "COMM-INT-RT": "0001.50",
+    "COMM-OPENED": "00000000",
+    "COMM-OVERDR-LIM": "00000500",
+    "COMM-LAST-STMT-DT": "00000000",
+    "COMM-NEXT-STMT-DT": "00000000",
+    "COMM-AVAIL-BAL": "0000001000.00",
+    "COMM-ACT-BAL": "0000001000.00",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "7"
+  },
+  "datastore_after": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "101", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "6", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000007",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000101",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "0001.50",
+        "ACCOUNT_OPENED": "01.06.2019",
+        "ACCOUNT_OVERDRAFT_LIMIT": "0",
+        "ACCOUNT_LAST_STATEMENT": "01.06.2019",
+        "ACCOUNT_NEXT_STATEMENT": "01.07.2019",
+        "ACCOUNT_AVAILABLE_BALANCE": "0000000050.00",
+        "ACCOUNT_ACTUAL_BALANCE": "0000000050.00"
+      }
+    ],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. ACCOUNT INSERT fails (-803 duplicate of the pre-seeded 00000101) -> COMM-NUMBER already holds the allocated 00000101, COMM-SUCCESS='N', FAIL='7'. The program DEQs and RETURNs normally, so the CONTROL UPDATEs (LAST 100->101, COUNT 5->6) committed earlier persist even though no new ACCOUNT/PROCTRAN row was written. This counter 'leak' on insert failure is the characterized current behavior, not a recommendation."
+}

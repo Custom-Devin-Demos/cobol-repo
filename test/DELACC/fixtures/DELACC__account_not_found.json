@@ -1,0 +1,48 @@
+{
+  "program": "DELACC",
+  "case": "account_not_found",
+  "description": "No ACCOUNT row matches sort code 987654 + the requested account number. SELECT returns SQLCODE +100; DELACC-DEL-SUCCESS='N', DEL-FAIL-CD='1'. No datastore change.",
+  "commarea_in": {
+    "DELACC-EYE": "    ",
+    "DELACC-CUSTNO": "0000000001",
+    "DELACC-SCODE": "987654",
+    "DELACC-ACCNO": "00009999",
+    "DELACC-ACC-TYPE": "        ",
+    "DELACC-INT-RATE": "0000.00",
+    "DELACC-OPENED": "00000000",
+    "DELACC-OVERDRAFT": "00000000",
+    "DELACC-LAST-STMT-DT": "00000000",
+    "DELACC-NEXT-STMT-DT": "00000000",
+    "DELACC-AVAIL-BAL": "0000000000.00",
+    "DELACC-ACTUAL-BAL": "0000000000.00",
+    "DELACC-SUCCESS": " ",
+    "DELACC-FAIL-CD": " ",
+    "DELACC-DEL-SUCCESS": " ",
+    "DELACC-DEL-FAIL-CD": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000101",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "0001.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2020-01-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-31",
+        "ACCOUNT_AVAILABLE_BALANCE": "0000001000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "0000001000.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "program": "CREACC",
+  "case": "fail_code_a_invalid_acc_type",
+  "commarea_out": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000000",
+    "COMM-ACC-TYPE": "PREMIUM ",
+    "COMM-INT-RT": "0001.50",
+    "COMM-OPENED": "00000000",
+    "COMM-OVERDR-LIM": "00000500",
+    "COMM-LAST-STMT-DT": "00000000",
+    "COMM-NEXT-STMT-DT": "00000000",
+    "COMM-AVAIL-BAL": "0000001000.00",
+    "COMM-ACT-BAL": "0000001000.00",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "A"
+  },
+  "datastore_after": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "100", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "5", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Account type 'PREMIUM' is not in the allowed set -> ACCOUNT-TYPE-CHECK sets COMM-SUCCESS='N', FAIL='A'; program returns before ENQ/CONTROL, datastores unchanged."
+}

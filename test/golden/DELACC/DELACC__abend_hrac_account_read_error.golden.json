@@ -1,0 +1,38 @@
+{
+  "program": "DELACC",
+  "case": "abend_hrac_account_read_error",
+  "abend": {
+    "abcode": "HRAC",
+    "nodump": true,
+    "linked_program": "ABNDPROC",
+    "raised_from": "READ-ACCOUNT-DB2"
+  },
+  "commarea_out": {
+    "//": "Program ABENDs; the COMMAREA is not returned normally to the caller. Input state shown for reference.",
+    "DELACC-CUSTNO": "0000000001",
+    "DELACC-SCODE": "987654",
+    "DELACC-ACCNO": "00000101",
+    "DELACC-DEL-SUCCESS": " ",
+    "DELACC-DEL-FAIL-CD": " "
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000101",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "0001.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2020-01-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-31",
+        "ACCOUNT_AVAILABLE_BALANCE": "0000001000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "0000001000.00"
+      }
+    ],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. SELECT returns SQLCODE != 0 and != +100, so DELACC LINKs ABNDPROC then EXEC CICS ABEND ABCODE('HRAC') NODUMP. No DELETE/PROCTRAN occurs; the UOW is rolled back and the seeded ACCOUNT row is unchanged. COMMAREA is not delivered on abend."
+}

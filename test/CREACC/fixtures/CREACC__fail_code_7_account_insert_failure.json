@@ -1,0 +1,52 @@
+{
+  "program": "CREACC",
+  "case": "fail_code_7_account_insert_failure",
+  "description": "INSERT INTO ACCOUNT fails (SQLCODE != 0). Here the allocated number 00000101 already exists, so the insert hits a duplicate key (-803). Program sets FAIL=7, DEQs, and RETURNs normally. NOTE: the two CONTROL UPDATEs done before the insert are committed by the implicit syncpoint on RETURN.",
+  "commarea_in": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000000",
+    "COMM-ACC-TYPE": "CURRENT ",
+    "COMM-INT-RT": "0001.50",
+    "COMM-OVERDR-LIM": "00000500",
+    "COMM-AVAIL-BAL": "0000001000.00",
+    "COMM-ACT-BAL": "0000001000.00",
+    "COMM-SUCCESS": " ",
+    "COMM-FAIL-CODE": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "force_sql_error": { "operation": "INSERT", "table": "ACCOUNT", "sqlcode": -803 }
+  },
+  "linked_program_stubs": {
+    "INQCUST": { "INQCUST-INQ-SUCCESS": "Y" },
+    "INQACCCU": { "COMM-SUCCESS": "Y", "NUMBER-OF-ACCOUNTS": "2" }
+  },
+  "datastore_seed": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "100", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "5", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000007",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000101",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "0001.50",
+        "ACCOUNT_OPENED": "01.06.2019",
+        "ACCOUNT_OVERDRAFT_LIMIT": "0",
+        "ACCOUNT_LAST_STATEMENT": "01.06.2019",
+        "ACCOUNT_NEXT_STATEMENT": "01.07.2019",
+        "ACCOUNT_AVAILABLE_BALANCE": "0000000050.00",
+        "ACCOUNT_ACTUAL_BALANCE": "0000000050.00"
+      }
+    ],
+    "PROCTRAN": []
+  }
+}

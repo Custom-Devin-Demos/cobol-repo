@@ -1,0 +1,56 @@
+{
+  "program": "CREACC",
+  "case": "boundary_max_account_number",
+  "commarea_out": {
+    "COMM-EYECATCHER": "ACCT",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "99999999",
+    "COMM-ACC-TYPE": "LOAN    ",
+    "COMM-INT-RT": "0005.00",
+    "COMM-OPENED": "01012020",
+    "COMM-OVERDR-LIM": "00001000",
+    "COMM-LAST-STMT-DT": "01012020",
+    "COMM-NEXT-STMT-DT": "31012020",
+    "COMM-AVAIL-BAL": "0000000000.00",
+    "COMM-ACT-BAL": "0000000000.00",
+    "COMM-SUCCESS": "Y",
+    "COMM-FAIL-CODE": " "
+  },
+  "datastore_after": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "99999999", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "10", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "99999999",
+        "ACCOUNT_TYPE": "LOAN    ",
+        "ACCOUNT_INTEREST_RATE": "0005.00",
+        "ACCOUNT_OPENED": "01.01.2020",
+        "ACCOUNT_OVERDRAFT_LIMIT": "1000",
+        "ACCOUNT_LAST_STATEMENT": "01.01.2020",
+        "ACCOUNT_NEXT_STATEMENT": "31.01.2020",
+        "ACCOUNT_AVAILABLE_BALANCE": "0000000000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "0000000000.00"
+      }
+    ],
+    "PROCTRAN": [
+      {
+        "PROCTRAN_EYECATCHER": "PRTR",
+        "PROCTRAN_SORTCODE": "987654",
+        "PROCTRAN_NUMBER": "99999999",
+        "PROCTRAN_DATE": "01.01.2020",
+        "PROCTRAN_TIME": "000000",
+        "PROCTRAN_REF": "000000000001",
+        "PROCTRAN_TYPE": "OCA",
+        "PROCTRAN_DESC": "0000000001LOAN    0101202031012020      ",
+        "PROCTRAN_AMOUNT": "0000000000.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Boundary: ACCOUNT-LAST 99999998 + 1 = 99999999 (max 8-digit account number). NUMBER-OF-ACCOUNTS=9 is the boundary that is still allowed (> 9 fails with code 8); ACCOUNT-COUNT 9 -> 10."
+}

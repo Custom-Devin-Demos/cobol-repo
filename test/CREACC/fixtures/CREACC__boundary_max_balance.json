@@ -1,0 +1,36 @@
+{
+  "program": "CREACC",
+  "case": "boundary_max_balance",
+  "description": "Happy path with opening balances at the maximum of S9(10)V99 (9999999999.99) to characterize max decimal scaling.",
+  "commarea_in": {
+    "COMM-EYECATCHER": "    ",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000000",
+    "COMM-ACC-TYPE": "SAVING  ",
+    "COMM-INT-RT": "0012.34",
+    "COMM-OVERDR-LIM": "00000000",
+    "COMM-AVAIL-BAL": "9999999999.99",
+    "COMM-ACT-BAL": "9999999999.99",
+    "COMM-SUCCESS": " ",
+    "COMM-FAIL-CODE": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "linked_program_stubs": {
+    "INQCUST": { "INQCUST-INQ-SUCCESS": "Y" },
+    "INQACCCU": { "COMM-SUCCESS": "Y", "NUMBER-OF-ACCOUNTS": "0" }
+  },
+  "datastore_seed": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "100", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "5", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [],
+    "PROCTRAN": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "program": "CREACC",
+  "case": "abend_hwpt_proctran_insert_failure",
+  "abend": {
+    "abcode": "HWPT",
+    "linked_program": "ABNDPROC",
+    "raised_from": "WRITE-PROCTRAN-DB2"
+  },
+  "commarea_out": {
+    "//": "Program ABENDs; the COMMAREA is not returned normally to the caller. State at the point of abend is shown for reference.",
+    "COMM-EYECATCHER": "    ",
+    "COMM-CUSTNO": "0000000001",
+    "COMM-SORTCODE": "987654",
+    "COMM-NUMBER": "00000101",
+    "COMM-ACC-TYPE": "CURRENT ",
+    "COMM-SUCCESS": "Y",
+    "COMM-FAIL-CODE": " "
+  },
+  "datastore_after": {
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": "100", "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": "5", "CONTROL_VALUE_STR": "" }
+    ],
+    "ACCOUNT": [],
+    "PROCTRAN": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The ACCOUNT insert and CONTROL bumps happened in-flight (COMM-NUMBER = allocated 00000101) but the PROCTRAN insert fails; CREACC DEQs, LINKs ABNDPROC, then EXEC CICS ABEND ABCODE('HWPT'). The abend rolls the whole UOW back, so CONTROL/ACCOUNT/PROCTRAN are unchanged from seed. Contrast with fail_code_7 which RETURNs normally and therefore commits the CONTROL updates."
+}
