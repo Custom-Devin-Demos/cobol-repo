@@ -1,0 +1,49 @@
+{
+  "program": "INQACC",
+  "case": "happy_read_last",
+  "description": "INQACC-ACCNO=99999999 triggers READ-ACCOUNT-LAST: single SELECT ORDER BY ACCOUNT_NUMBER DESC FETCH FIRST 1 ROW ONLY. Returns the highest-numbered account for sort code 987654.",
+  "commarea_in": {
+    "INQACC-ACCNO": "99999999",
+    "INQACC-SCODE": "987654"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "eibtrnid": "ODAC"
+  },
+  "datastore_seed": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "1.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      },
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000002",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000007",
+        "ACCOUNT_TYPE": "SAVING  ",
+        "ACCOUNT_INTEREST_RATE": "2.25",
+        "ACCOUNT_OPENED": "2020-06-15",
+        "ACCOUNT_OVERDRAFT_LIMIT": "0",
+        "ACCOUNT_LAST_STATEMENT": "2020-05-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-06-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "2500.75",
+        "ACCOUNT_ACTUAL_BALANCE": "2500.75"
+      }
+    ]
+  }
+}

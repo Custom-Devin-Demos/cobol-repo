@@ -1,0 +1,33 @@
+{
+  "program": "INQACC",
+  "case": "read_last_sqlcode_failure",
+  "outcome": "abend",
+  "abend": {
+    "abcode": "HNCS",
+    "cancel": true,
+    "nodump": true
+  },
+  "commarea_out": {
+    "INQACC-ACCNO": "99999999",
+    "INQACC-SCODE": "987654",
+    "INQACC-SUCCESS": " "
+  },
+  "datastore_after": {
+    "ACCOUNT": [],
+    "ABNDFILE": [
+      {
+        "ABND-UTIME-KEY": "0",
+        "ABND-TASKNO-KEY": "0001",
+        "ABND-APPLID": "CICSTEST",
+        "ABND-TRANID": "ODAC",
+        "ABND-DATE": "01.01.2020",
+        "ABND-TIME": "00:00:00",
+        "ABND-CODE": "HNCS",
+        "ABND-PROGRAM": "INQACC  ",
+        "ABND-SQLCODE": "+00000100",
+        "ABND-FREEFORM": "GLAD010 -ACCOUNT NCS HBNKACCT         CANNOT be accessed and DB2  SELECT failed. SQLCODE=+00000100"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. The last-account SELECT treats ANY non-zero SQLCODE (incl. +100 not-found) as failure -> abend 'HNCS'. COMMAREA echoes caller input. ABNDFILE non-injected fields (RESPCODE/RESP2CODE, exact FREEFORM spacing around the X(16) NCS name 'HBNKACCT') are approximate."
+}

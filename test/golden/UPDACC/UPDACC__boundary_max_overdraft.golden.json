@@ -1,0 +1,38 @@
+{
+  "program": "UPDACC",
+  "case": "boundary_max_overdraft",
+  "commarea_out": {
+    "COMM-EYE": "ACCT",
+    "COMM-CUSTNO": "0000000003",
+    "COMM-SCODE": "987654",
+    "COMM-ACCNO": "00000002",
+    "COMM-ACC-TYPE": "ISA     ",
+    "COMM-INT-RATE": "9999.99",
+    "COMM-OPENED": "05052018",
+    "COMM-OVERDRAFT": "99999999",
+    "COMM-LAST-STMT-DT": "01032020",
+    "COMM-NEXT-STMT-DT": "01042020",
+    "COMM-AVAIL-BAL": "-0000000250.00",
+    "COMM-ACTUAL-BAL": "-0000000250.00",
+    "COMM-SUCCESS": "Y"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000003",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000002",
+        "ACCOUNT_TYPE": "ISA     ",
+        "ACCOUNT_INTEREST_RATE": "9999.99",
+        "ACCOUNT_OPENED": "2018-05-05",
+        "ACCOUNT_OVERDRAFT_LIMIT": "99999999",
+        "ACCOUNT_LAST_STATEMENT": "2020-03-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-04-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "-250.00",
+        "ACCOUNT_ACTUAL_BALANCE": "-250.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. UPDATE sets ACCOUNT_TYPE=ISA, ACCOUNT_INTEREST_RATE=9999.99, ACCOUNT_OVERDRAFT_LIMIT=99999999 (field maxima). Balances/dates unchanged; the existing negative balance is echoed as S9(10)V99 with a leading '-' (on-host overpunch normalized by the harness). Note HV-ACCOUNT-OVERDRAFT-LIM is S9(9) COMP, wider than COMM-OVERDRAFT 9(8), so 99999999 round-trips intact."
+}

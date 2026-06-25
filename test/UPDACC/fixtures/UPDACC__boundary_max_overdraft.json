@@ -1,0 +1,38 @@
+{
+  "program": "UPDACC",
+  "case": "boundary_max_overdraft",
+  "description": "Existing account updated with the amendable numeric fields at their PIC maxima: COMM-OVERDRAFT=99999999 (9(8)) and COMM-INT-RATE=9999.99 (9(4)V99), type changed to ISA. SELECT ok, UPDATE ok, COMM-SUCCESS='Y'. Existing negative balance is echoed unchanged (UPDACC never touches balances).",
+  "commarea_in": {
+    "COMM-ACCNO": "00000002",
+    "COMM-ACC-TYPE": "ISA     ",
+    "COMM-INT-RATE": "9999.99",
+    "COMM-OVERDRAFT": "99999999",
+    "COMM-SUCCESS": " "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "eibtrnid": "OUAC"
+  },
+  "datastore_seed": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000003",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000002",
+        "ACCOUNT_TYPE": "LOAN    ",
+        "ACCOUNT_INTEREST_RATE": "1.00",
+        "ACCOUNT_OPENED": "2018-05-05",
+        "ACCOUNT_OVERDRAFT_LIMIT": "0",
+        "ACCOUNT_LAST_STATEMENT": "2020-03-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-04-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "-250.00",
+        "ACCOUNT_ACTUAL_BALANCE": "-250.00"
+      }
+    ]
+  }
+}

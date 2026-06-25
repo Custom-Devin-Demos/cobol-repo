@@ -1,0 +1,16 @@
+{
+  "program": "INQACCCU",
+  "case": "fail_code_1",
+  "commarea_out": {
+    "CUSTOMER-NUMBER": "0000000777",
+    "NUMBER-OF-ACCOUNTS": "00000000",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "1",
+    "CUSTOMER-FOUND": "N",
+    "ACCOUNT-DETAILS": []
+  },
+  "datastore_after": {
+    "ACCOUNT": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. INQCUST reports the customer does not exist (no CUSTOMER row). The cursor is never opened; COMM-SUCCESS='N', COMM-FAIL-CODE='1', NUMBER-OF-ACCOUNTS=0. Depends on INQCUST's own characterized not-found behavior."
+}

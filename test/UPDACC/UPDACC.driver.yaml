@@ -1,0 +1,30 @@
+# Declarative characterization-test driver for UPDACC.
+# The concrete runner is owned by the harness session (test/harness/). This file only
+# declares the program-under-test, its invocation seam, and the fixture/golden pairs.
+program: UPDACC
+invocation:
+  type: cics-link
+  commarea_copybook: src/base/cobol_copy/UPDACC.cpy
+  description: >
+    EXEC CICS LINK to UPDACC with UPDACC COMMAREA. Caller sets COMM-ACCNO plus the new
+    COMM-ACC-TYPE / COMM-INT-RATE / COMM-OVERDRAFT. The program overrides COMM-SCODE with the
+    fixed sort code 987654, SELECTs the ACCOUNT row, validates the type, then UPDATEs
+    type/interest-rate/overdraft (Db2). Balances/dates are never modified. The
+    update_sqlcode_failure case requires the harness to force a SQLCODE on the UPDATE.
+datastores: [ACCOUNT]
+cases:
+  - case: happy_path
+    fixture: fixtures/UPDACC__happy_path.json
+    golden: ../golden/UPDACC/UPDACC__happy_path.golden.json
+  - case: account_not_found
+    fixture: fixtures/UPDACC__account_not_found.json
+    golden: ../golden/UPDACC/UPDACC__account_not_found.golden.json
+  - case: invalid_account_type
+    fixture: fixtures/UPDACC__invalid_account_type.json
+    golden: ../golden/UPDACC/UPDACC__invalid_account_type.golden.json
+  - case: update_sqlcode_failure
+    fixture: fixtures/UPDACC__update_sqlcode_failure.json
+    golden: ../golden/UPDACC/UPDACC__update_sqlcode_failure.golden.json
+  - case: boundary_max_overdraft
+    fixture: fixtures/UPDACC__boundary_max_overdraft.json
+    golden: ../golden/UPDACC/UPDACC__boundary_max_overdraft.golden.json

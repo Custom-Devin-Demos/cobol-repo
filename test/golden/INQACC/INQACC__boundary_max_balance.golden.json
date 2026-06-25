@@ -1,0 +1,38 @@
+{
+  "program": "INQACC",
+  "case": "boundary_max_balance",
+  "commarea_out": {
+    "INQACC-EYE": "ACCT",
+    "INQACC-CUSTNO": "0000000003",
+    "INQACC-SCODE": "987654",
+    "INQACC-ACCNO": "00000002",
+    "INQACC-ACC-TYPE": "LOAN    ",
+    "INQACC-INT-RATE": "9999.99",
+    "INQACC-OPENED": "31121999",
+    "INQACC-OVERDRAFT": "99999999",
+    "INQACC-LAST-STMT-DT": "01012020",
+    "INQACC-NEXT-STMT-DT": "01022020",
+    "INQACC-AVAIL-BAL": "9999999999.99",
+    "INQACC-ACTUAL-BAL": "-9999999999.99",
+    "INQACC-SUCCESS": "Y"
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000003",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000002",
+        "ACCOUNT_TYPE": "LOAN    ",
+        "ACCOUNT_INTEREST_RATE": "9999.99",
+        "ACCOUNT_OPENED": "1999-12-31",
+        "ACCOUNT_OVERDRAFT_LIMIT": "99999999",
+        "ACCOUNT_LAST_STATEMENT": "2020-01-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-02-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "9999999999.99",
+        "ACCOUNT_ACTUAL_BALANCE": "-9999999999.99"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Boundary of numeric field widths. INQACC-ACTUAL-BAL is negative S9(10)V99; sign shown here with a leading '-' (the on-host DISPLAY representation uses an overpunch on the last digit — harness normalizes). ACCOUNT unchanged (read-only)."
+}

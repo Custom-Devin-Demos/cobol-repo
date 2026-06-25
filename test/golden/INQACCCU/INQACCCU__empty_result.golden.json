@@ -1,0 +1,16 @@
+{
+  "program": "INQACCCU",
+  "case": "empty_result",
+  "commarea_out": {
+    "CUSTOMER-NUMBER": "0000000002",
+    "NUMBER-OF-ACCOUNTS": "00000000",
+    "COMM-SUCCESS": "Y",
+    "COMM-FAIL-CODE": "0",
+    "CUSTOMER-FOUND": "Y",
+    "ACCOUNT-DETAILS": []
+  },
+  "datastore_after": {
+    "ACCOUNT": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Customer found, but the cursor's first FETCH returns +100: FETCH-DATA sets COMM-SUCCESS='Y' and exits with NUMBER-OF-ACCOUNTS=0; CLOSE succeeds and re-confirms COMM-SUCCESS='Y'. ACCOUNT-DETAILS has zero entries (OCCURS DEPENDING ON = 0)."
+}

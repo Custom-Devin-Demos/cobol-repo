@@ -1,0 +1,41 @@
+# Declarative characterization-test driver for INQACCCU.
+# The concrete runner is owned by the harness session (test/harness/). This file only
+# declares the program-under-test, its invocation seam, and the fixture/golden pairs.
+program: INQACCCU
+invocation:
+  type: cics-link
+  commarea_copybook: src/base/cobol_copy/INQACCCU.cpy
+  description: >
+    EXEC CICS LINK to INQACCCU with INQACCCU COMMAREA. Caller sets CUSTOMER-NUMBER. The program
+    LINKs INQCUST (CUSTOMER existence) then reads ACCOUNT (Db2) for that customer via ACC-CURSOR
+    (OPEN/FETCH loop, max 20/CLOSE). Requires the harness's INQCUST stub/golden and, for the
+    fail_code_2/3/4 cases, the ability to force a SQLCODE on a named cursor operation.
+datastores: [ACCOUNT, CUSTOMER, ABNDFILE]
+depends_on:
+  - program: INQCUST
+    why: customer existence check (CUSTOMER-FOUND) is the result of EXEC CICS LINK PROGRAM('INQCUST').
+cases:
+  - case: happy_path
+    fixture: fixtures/INQACCCU__happy_path.json
+    golden: ../golden/INQACCCU/INQACCCU__happy_path.golden.json
+  - case: empty_result
+    fixture: fixtures/INQACCCU__empty_result.json
+    golden: ../golden/INQACCCU/INQACCCU__empty_result.golden.json
+  - case: boundary_max_accounts
+    fixture: fixtures/INQACCCU__boundary_max_accounts.json
+    golden: ../golden/INQACCCU/INQACCCU__boundary_max_accounts.golden.json
+  - case: fail_code_1
+    fixture: fixtures/INQACCCU__fail_code_1.json
+    golden: ../golden/INQACCCU/INQACCCU__fail_code_1.golden.json
+  - case: customer_number_zero
+    fixture: fixtures/INQACCCU__customer_number_zero.json
+    golden: ../golden/INQACCCU/INQACCCU__customer_number_zero.golden.json
+  - case: fail_code_2
+    fixture: fixtures/INQACCCU__fail_code_2.json
+    golden: ../golden/INQACCCU/INQACCCU__fail_code_2.golden.json
+  - case: fail_code_3
+    fixture: fixtures/INQACCCU__fail_code_3.json
+    golden: ../golden/INQACCCU/INQACCCU__fail_code_3.golden.json
+  - case: fail_code_4
+    fixture: fixtures/INQACCCU__fail_code_4.json
+    golden: ../golden/INQACCCU/INQACCCU__fail_code_4.golden.json

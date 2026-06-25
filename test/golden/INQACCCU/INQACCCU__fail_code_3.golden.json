@@ -1,0 +1,31 @@
+{
+  "program": "INQACCCU",
+  "case": "fail_code_3",
+  "commarea_out": {
+    "CUSTOMER-NUMBER": "0000000001",
+    "NUMBER-OF-ACCOUNTS": "00000000",
+    "COMM-SUCCESS": "N",
+    "COMM-FAIL-CODE": "3",
+    "CUSTOMER-FOUND": "N",
+    "ACCOUNT-DETAILS": []
+  },
+  "datastore_after": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000001",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000001",
+        "ACCOUNT_TYPE": "CURRENT ",
+        "ACCOUNT_INTEREST_RATE": "1.50",
+        "ACCOUNT_OPENED": "2020-01-01",
+        "ACCOUNT_OVERDRAFT_LIMIT": "500",
+        "ACCOUNT_LAST_STATEMENT": "2019-12-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-01-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "1000.00",
+        "ACCOUNT_ACTUAL_BALANCE": "1000.00"
+      }
+    ]
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. Requires injected SQLCODE=-911 on the first FETCH with a normal SYNCPOINT ROLLBACK. FETCH-DATA resets NUMBER-OF-ACCOUNTS to 0 on failure; COMM-SUCCESS='N', COMM-FAIL-CODE='3', CUSTOMER-FOUND forced 'N'. No account entries returned. ACCOUNT unchanged."
+}

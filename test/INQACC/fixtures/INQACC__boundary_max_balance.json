@@ -1,0 +1,35 @@
+{
+  "program": "INQACC",
+  "case": "boundary_max_balance",
+  "description": "Existing account whose numeric fields sit at their PIC maxima (overdraft 9(8)=99999999, interest 9999.99, balances S9(10)V99) incl. a negative actual balance, to characterize sign/scale handling. INQACC-SUCCESS='Y'.",
+  "commarea_in": {
+    "INQACC-ACCNO": "00000002",
+    "INQACC-SCODE": "987654"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "abstime": 0,
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST",
+    "eibtrnid": "ODAC"
+  },
+  "datastore_seed": {
+    "ACCOUNT": [
+      {
+        "ACCOUNT_EYECATCHER": "ACCT",
+        "ACCOUNT_CUSTOMER_NUMBER": "0000000003",
+        "ACCOUNT_SORTCODE": "987654",
+        "ACCOUNT_NUMBER": "00000002",
+        "ACCOUNT_TYPE": "LOAN    ",
+        "ACCOUNT_INTEREST_RATE": "9999.99",
+        "ACCOUNT_OPENED": "1999-12-31",
+        "ACCOUNT_OVERDRAFT_LIMIT": "99999999",
+        "ACCOUNT_LAST_STATEMENT": "2020-01-01",
+        "ACCOUNT_NEXT_STATEMENT": "2020-02-01",
+        "ACCOUNT_AVAILABLE_BALANCE": "9999999999.99",
+        "ACCOUNT_ACTUAL_BALANCE": "-9999999999.99"
+      }
+    ]
+  }
+}
