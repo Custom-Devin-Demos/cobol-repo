@@ -1,0 +1,25 @@
+{
+  "program": "BANKDATA",
+  "case": "fail_vsam_open",
+  "description": "Valid PARM but the CUSTOMER VSAM OPEN OUTPUT returns a non-'00' status (injected '35' = not found). The program sets RETURN-CODE 12 and GOBACKs via PROGRAM-DONE. Because DELETE-DB2-ROWS runs and commits before the OPEN, the seeded 987654 ACCOUNT/CONTROL rows are deleted, but no CUSTOMER/ACCOUNT/CONTROL rows are written.",
+  "commarea_in": {
+    "PARM-BUFFER": "1,1,1,1"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "function_random_constant": 0.5,
+    "sortcode": "987654",
+    "vsam_open_status": "35"
+  },
+  "datastore_seed": {
+    "CUSTOMER": [],
+    "ACCOUNT": [
+      { "ACCOUNT_EYECATCHER": "ACCT", "ACCOUNT_CUSTOMER_NUMBER": "0000000077", "ACCOUNT_SORTCODE": "987654", "ACCOUNT_NUMBER": "00000050", "ACCOUNT_TYPE": "CURRENT", "ACCOUNT_INTEREST_RATE": "0.00", "ACCOUNT_OPENED": "2001-01-01", "ACCOUNT_OVERDRAFT_LIMIT": 100, "ACCOUNT_LAST_STATEMENT": "2021-07-01", "ACCOUNT_NEXT_STATEMENT": "2021-08-01", "ACCOUNT_AVAILABLE_BALANCE": "12345.67", "ACCOUNT_ACTUAL_BALANCE": "12345.67" }
+    ],
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": 50, "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": 1, "CONTROL_VALUE_STR": "" }
+    ]
+  }
+}

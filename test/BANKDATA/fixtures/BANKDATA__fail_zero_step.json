@@ -1,0 +1,19 @@
+{
+  "program": "BANKDATA",
+  "case": "fail_zero_step",
+  "description": "STEP-KEY = 0. The second validation fires: MOVE 12 TO RETURN-CODE and GOBACK before any datastore access. Datastores are unchanged.",
+  "commarea_in": {
+    "PARM-BUFFER": "1,10,0,1"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "function_random_constant": 0.5,
+    "sortcode": "987654"
+  },
+  "datastore_seed": {
+    "CUSTOMER": [],
+    "ACCOUNT": [],
+    "CONTROL": []
+  }
+}
