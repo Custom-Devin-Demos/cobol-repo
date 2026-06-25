@@ -1,0 +1,28 @@
+{
+  "program": "ABNDPROC",
+  "case": "happy_path",
+  "description": "Caller-populated abend info is written as one record to the ABNDFILE VSAM audit file (EXEC CICS WRITE returns NORMAL).",
+  "commarea_in": {
+    "ABND-UTIME-KEY": "000000000000000",
+    "ABND-TASKNO-KEY": "0001",
+    "ABND-APPLID": "CICSTEST",
+    "ABND-TRANID": "OCRA",
+    "ABND-DATE": "01.01.2020",
+    "ABND-TIME": "00:00:00",
+    "ABND-CODE": "HWPT",
+    "ABND-PROGRAM": "CREACC  ",
+    "ABND-RESPCODE": "+00000000",
+    "ABND-RESP2CODE": "+00000000",
+    "ABND-SQLCODE": "-00000803",
+    "ABND-FREEFORM": "WPD010  - PROCTRAN DB2 INSERT issue. EIBRESP=+00000000 RESP2=+00000000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  "
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "eibtaskn": "0000001",
+    "applid": "CICSTEST"
+  },
+  "datastore_seed": {
+    "ABNDFILE": []
+  }
+}
