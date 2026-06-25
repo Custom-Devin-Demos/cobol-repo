@@ -1,0 +1,14 @@
+{
+  "program": "BANKDATA",
+  "case": "fail_end_lt_start",
+  "commarea_out": {
+    "RETURN-CODE": "12",
+    "DISPLAY": "Final customer number cannot be smaller than first customer number"
+  },
+  "datastore_after": {
+    "CUSTOMER": [],
+    "ACCOUNT": [],
+    "CONTROL": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. PARM '5,1,1,1': END-KEY (1) < START-KEY (5) triggers the first validation in A010 -> MOVE 12 TO RETURN-CODE, DISPLAY message, GOBACK. This is reached before DELETE-DB2-ROWS and before the VSAM OPEN, so all datastores are unchanged (empty seed remains empty)."
+}

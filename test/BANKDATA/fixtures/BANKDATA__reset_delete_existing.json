@@ -1,0 +1,25 @@
+{
+  "program": "BANKDATA",
+  "case": "reset_delete_existing",
+  "description": "Pre-populated datastores: existing ACCOUNT + CONTROL rows for sort code 987654 plus one ACCOUNT row for a different sort code (112233). Characterizes the reset/delete-then-insert path: rows for 987654 are deleted and re-generated; the foreign sort-code row survives (DELETE is scoped by ACCOUNT_SORTCODE).",
+  "commarea_in": {
+    "PARM-BUFFER": "1,1,1,1"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "function_random_constant": 0.5,
+    "sortcode": "987654"
+  },
+  "datastore_seed": {
+    "CUSTOMER": [],
+    "ACCOUNT": [
+      { "ACCOUNT_EYECATCHER": "ACCT", "ACCOUNT_CUSTOMER_NUMBER": "0000000077", "ACCOUNT_SORTCODE": "987654", "ACCOUNT_NUMBER": "00000050", "ACCOUNT_TYPE": "CURRENT", "ACCOUNT_INTEREST_RATE": "0.00", "ACCOUNT_OPENED": "2001-01-01", "ACCOUNT_OVERDRAFT_LIMIT": 100, "ACCOUNT_LAST_STATEMENT": "2021-07-01", "ACCOUNT_NEXT_STATEMENT": "2021-08-01", "ACCOUNT_AVAILABLE_BALANCE": "12345.67", "ACCOUNT_ACTUAL_BALANCE": "12345.67" },
+      { "ACCOUNT_EYECATCHER": "ACCT", "ACCOUNT_CUSTOMER_NUMBER": "0000000099", "ACCOUNT_SORTCODE": "112233", "ACCOUNT_NUMBER": "00000001", "ACCOUNT_TYPE": "SAVING", "ACCOUNT_INTEREST_RATE": "1.75", "ACCOUNT_OPENED": "2005-05-05", "ACCOUNT_OVERDRAFT_LIMIT": 0, "ACCOUNT_LAST_STATEMENT": "2021-07-01", "ACCOUNT_NEXT_STATEMENT": "2021-08-01", "ACCOUNT_AVAILABLE_BALANCE": "555.00", "ACCOUNT_ACTUAL_BALANCE": "555.00" }
+    ],
+    "CONTROL": [
+      { "CONTROL_NAME": "987654-ACCOUNT-LAST", "CONTROL_VALUE_NUM": 50, "CONTROL_VALUE_STR": "" },
+      { "CONTROL_NAME": "987654-ACCOUNT-COUNT", "CONTROL_VALUE_NUM": 1, "CONTROL_VALUE_STR": "" }
+    ]
+  }
+}

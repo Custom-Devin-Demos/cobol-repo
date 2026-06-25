@@ -1,0 +1,19 @@
+{
+  "program": "BANKDATA",
+  "case": "boundary_step_skip",
+  "description": "STEP-KEY > 1 so the PERFORM VARYING UNTIL NEXT-KEY > END-KEY generates keys 1, 3, 5 (END-KEY 5 not landed on evenly). Demonstrates the loop boundary and sequential account numbering across multiple customers.",
+  "commarea_in": {
+    "PARM-BUFFER": "1,5,2,1"
+  },
+  "injections": {
+    "clock": "2020-01-01T00:00:00Z",
+    "random_seed": 1,
+    "function_random_constant": 0.5,
+    "sortcode": "987654"
+  },
+  "datastore_seed": {
+    "CUSTOMER": [],
+    "ACCOUNT": [],
+    "CONTROL": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "program": "BANKDATA",
+  "case": "fail_vsam_open",
+  "commarea_out": {
+    "RETURN-CODE": "12",
+    "DISPLAY": "Error opening CUSTOMER file, status=35"
+  },
+  "datastore_after": {
+    "CUSTOMER": [],
+    "ACCOUNT": [],
+    "CONTROL": []
+  },
+  "notes": "Derived from static source analysis; to be confirmed against a live CICS/Db2/VSAM region by the harness. With injected VSAM open status '35', the OPEN OUTPUT CUSTOMER-FILE check (CUSTOMER-VSAM-STATUS NOT = '00') sets RETURN-CODE 12 and PERFORM PROGRAM-DONE (GOBACK). DELETE-DB2-ROWS runs and commits BEFORE the OPEN (source order: validation -> GET-TODAYS-DATE -> DELETE-DB2-ROWS -> seed RANDOM -> OPEN), so the seeded 987654 ACCOUNT row and both seeded 987654 CONTROL rows are already deleted; no CUSTOMER/ACCOUNT/CONTROL rows are written. Net result: the 987654 datastore state is emptied with nothing regenerated."
+}
