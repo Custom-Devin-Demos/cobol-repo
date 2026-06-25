@@ -33,7 +33,11 @@ def normalize(golden: Dict[str, Any]) -> Dict[str, Any]:
 
 def _canon(value: Any) -> Any:
     if isinstance(value, dict):
-        return {k: _canon(value[k]) for k in sorted(value)}
+        # COBOL data names are case-insensitive, but a copybook may spell a field
+        # in mixed case (e.g. ``company-name``) while goldens use upper case
+        # (``COMPANY-NAME``). Fold keys to upper case so the diff reflects only
+        # genuine value/shape changes, not field-name casing.
+        return {k.upper(): _canon(value[k]) for k in sorted(value, key=str.upper)}
     if isinstance(value, list):
         # Datastore rows: order is significant for some stores but the harness
         # cannot know intent, so list order is preserved (record order from the

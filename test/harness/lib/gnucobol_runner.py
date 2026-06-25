@@ -301,16 +301,46 @@ class GnuCobolRunner:
                 num = str(value).strip() or "0"
                 lines.append(f"           MOVE {num} TO {fld.name}")
             else:
-                lit = str(value).replace('"', '""')
-                lines.append(f'           MOVE "{lit}" TO {fld.name}')
+                lines.extend(self._emit_char_move(fld, str(value)))
         lines.append(f"           CALL '{program}' USING WS-COMMAREA")
         for fld in fields:
-            lines.append(
-                f'           DISPLAY "{_SENTINEL}{fld.name}=[<" '
-                f'{fld.name} ">]"'
-            )
+            lines.extend(self._emit_field_display(fld))
         lines.append("           GOBACK.")
         return "\n".join(lines) + "\n"
+
+    # Fixed-format COBOL restricts code to columns 8-72; long character literals
+    # (e.g. a 40-byte COMMAREA field) would overflow and silently truncate the
+    # statement. Emit blanks as MOVE SPACES and split other values into small
+    # reference-modified chunks so every generated line stays within column 72.
+    _CHUNK = 12
+
+    def _emit_char_move(self, fld: "Field", value: str) -> List[str]:
+        if value == "" or value.strip(" ") == "":
+            return [f"           MOVE SPACES TO {fld.name}"]
+        out: List[str] = []
+        pos = 0
+        offset = 1
+        while pos < len(value) and offset <= fld.length:
+            chunk = value[pos : pos + self._CHUNK]
+            take = min(len(chunk), fld.length - offset + 1)
+            chunk = chunk[:take]
+            lit = chunk.replace('"', '""')
+            out.append(
+                f'           MOVE "{lit}" TO {fld.name}({offset}:{take})'
+            )
+            pos += take
+            offset += take
+        return out
+
+    def _emit_field_display(self, fld: "Field") -> List[str]:
+        # Three short statements (NO ADVANCING) produce a single output line the
+        # parser matches, keeping each generated line well within column 72.
+        return [
+            f'           DISPLAY "{_SENTINEL}{fld.name}=[<"',
+            "               WITH NO ADVANCING",
+            f"           DISPLAY {fld.name} WITH NO ADVANCING",
+            '           DISPLAY ">]"',
+        ]
 
     def _parse_output(self, stdout: str, fields: List[Field]) -> Dict[str, Any]:
         out: Dict[str, Any] = {}
